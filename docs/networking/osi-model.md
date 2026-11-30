@@ -1,3 +1,7 @@
+---
+aside: false
+---
+
 # Het OSI-model
 
 Het OSI-model (*Open Systems Interconnection*) verdeelt netwerkcommunicatie in zeven lagen. Het is het referentiekader voor troubleshooting en analyse: je benoemt op welke laag een probleem of aanval zich afspeelt en weet daarmee welk gereedschap past.

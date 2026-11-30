@@ -1,3 +1,7 @@
+---
+aside: false
+---
+
 # Packet Lifecycle: van klik tot server
 
 Een stap-voor-stap uitwerking van het pad van een HTTP-aanvraag (`http://www.voorbeeld.be/index.html`), van de eerste klik tot de verwerking door de server.
@@ -78,9 +82,9 @@ De terugweg volgt hetzelfde proces in omgekeerde volgorde, waarbij de router via
 
 ## Het pakket stap voor stap
 
-Volg het HTTP-verzoek van de laptop naar de webserver. Bij elke stap zie je het pakket met zijn headers: wat wordt toegevoegd, gewijzigd of verwijderd, en waar het zich bevindt.
+Volg het HTTP-verzoek van de laptop naar de webserver, inclusief het ARP- en DNS-verkeer dat eraan voorafgaat. Bij elke stap zie je het pakket met zijn headers: wat wordt toegevoegd, gewijzigd of verwijderd, en waar het zich bevindt. Rechts staan de tabellen van alle apparaten. Die zijn aan het begin leeg, zoals bij net aangesloten apparaten, en vullen zich stap voor stap.
 
-<PacketWizard />
+<PacketWizard scenario="http" />
 
 ## Further reading
 
