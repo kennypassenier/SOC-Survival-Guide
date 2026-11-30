@@ -72,11 +72,42 @@ const deviceKind = (id: string) =>
 const opsAt = (i: number): TableOp[] =>
     scenario.value === 'lab' ? labSteps[i].ops : httpOps[httpSteps[i].id] ?? []
 
-const tableDevices = computed(() => {
-    const order: string[] = []
-    for (const t of tableDefs.value) if (!order.includes(t.device)) order.push(t.device)
-    return order.map(id => ({ id, label: deviceName(id), kind: deviceKind(id), tables: tableDefs.value.filter(t => t.device === id) }))
+/** Tabellen gegroepeerd per soort, zodat alle ARP-tabellen naast elkaar staan, dan de MAC-adrestabellen, enzovoort. */
+const GROUPS: { kind: TableDef['kind']; title: string; sub: string }[] = [
+    { kind: 'arp', title: 'ARP-tabellen', sub: 'IP → MAC' },
+    { kind: 'mac', title: 'MAC-adrestabellen', sub: 'poort → MAC' },
+    { kind: 'route', title: 'Routing tables', sub: 'netwerk → uitgang' },
+    { kind: 'nat', title: 'NAT-tabel', sub: 'intern ↔ extern' },
+    { kind: 'dns', title: 'DNS-caches', sub: 'naam → IP' }
+]
+/** Indeling per scenario: welke tabelgroepen samen op één rij staan en hoe breed een kaart is (relatief). */
+const bands = computed<{ kinds: TableDef['kind'][] }[]>(() =>
+    scenario.value === 'lab'
+        ? [{ kinds: ['arp'] }, { kinds: ['mac', 'route'] }]
+        : [{ kinds: ['arp', 'mac'] }, { kinds: ['route'] }, { kinds: ['nat'] }, { kinds: ['dns'] }])
+const cardWeight = computed<Record<string, number>>(() =>
+    scenario.value === 'lab'
+        ? { arp: 1, mac: 1.1, route: 2.1, nat: 3, dns: 1.5 }
+        : { arp: 1.5, mac: 1.25, route: 1.75, nat: 3, dns: 1.4 })
+
+/** Hoeveel regels elke tabel aan het eind van de reis heeft: zo houden we vooraf ruimte vrij en springt niets. */
+const finalRows = computed<Record<string, number>>(() => {
+    const seen: Record<string, Set<string>> = {}
+    for (const t of tableDefs.value) seen[t.id] = new Set(t.initial.map(r => r.join('|')))
+    for (let i = 0; i < total.value; i++)
+        for (const op of opsAt(i)) if (op.kind === 'new') seen[op.table].add(op.row.join('|'))
+    return Object.fromEntries(Object.entries(seen).map(([id, s]) => [id, s.size]))
 })
+const tableGroups = computed(() =>
+    GROUPS.map(g => {
+        const tables = tableDefs.value.filter(t => t.kind === g.kind)
+        const reserve = Math.max(1, ...tables.map(t => finalRows.value[t.id]))
+        return { ...g, tables, reserve, grow: tables.length * (cardWeight.value[g.kind] ?? 1) }
+    }).filter(g => g.tables.length))
+const tableBands = computed(() =>
+    bands.value
+        .map(b => b.kinds.map(k => tableGroups.value.find(g => g.kind === k)).filter((g): g is NonNullable<typeof g> => !!g))
+        .filter(b => b.length))
 
 /** De stand van alle tabellen na de huidige stap: begintoestand plus alle nieuwe regels tot en met deze stap. */
 const rows = computed<Record<string, string[][]>>(() => {
@@ -100,8 +131,6 @@ const rowKind = (table: string, row: string[]) => marks.value.get(table + '|' + 
 const rowCount = computed(() => Object.values(rows.value).reduce((n, r) => n + r.length, 0))
 const deviceActive = (id: string) =>
     scenario.value === 'lab' ? lab.value.active.includes(id) : http.value.at === id
-const deviceChanged = (id: string) =>
-    opsAt(index.value).some(op => tableDefs.value.find(t => t.id === op.table)?.device === id && op.kind !== 'lookup')
 
 /* ---------- Lab: topologie en frames ---------- */
 const labPos = (id: string) => labDevices.find(d => d.id === id)!
@@ -179,21 +208,38 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 </script>
 
 <template>
-    <div ref="root" :class="['pw', { full }]" @keydown="onKey" aria-label="Reis van een pakket">
+    <div ref="root" :class="['pw', 'is-' + scenario, { full }]" @keydown="onKey" aria-label="Reis van een pakket">
         <div class="pw-top">
             <div class="pw-tabs" role="tablist" aria-label="Scenario">
                 <button v-for="s in scenarios" :key="s.id" role="tab" :aria-selected="scenario === s.id"
                     :class="{ on: scenario === s.id }" :title="s.hint" @click="choose(s.id)">{{ s.label }}</button>
             </div>
+            <div class="pw-top-right">
+                <details class="pw-always">
+                    <summary>Wat verandert onderweg</summary>
+                    <ul v-if="scenario === 'lab'">
+                        <li><i class="pw-dot hop" /><strong>L2-header: nieuw bij elke halte.</strong> Eerst aaaa → ee01, na de router ee02 → dddd.</li>
+                        <li><i class="pw-dot end" /><strong>L3-header: blijft gelijk.</strong> Bron .11 en bestemming .14, alleen de TTL gaat bij r1 van 64 naar 63.</li>
+                        <li><i class="pw-dot nat" /><strong>Tabellen: door verkeer geleerd.</strong> De routing table van r1 bestaat al (DC). ARP en MAC-adrestabellen vullen zich op de heenreis; op de terugreis hoeft niemand te vragen.</li>
+                        <li class="pw-note-small">Gebaseerd op de cursus Netwerken met Linux, stap 1b. aaaa is 02:aa:aa:aa:aa:aa.</li>
+                    </ul>
+                    <ul v-else>
+                        <li><i class="pw-dot end" /><strong>Blijft gelijk:</strong> de payload, Destination IP, Destination port en het protocol.</li>
+                        <li><i class="pw-dot hop" /><strong>Verandert bij elke hop:</strong> Source en Destination MAC, de FCS en de TTL (min 1 per router).</li>
+                        <li><i class="pw-dot nat" /><strong>Verandert bij NAT:</strong> Source IP en Source port, één keer, op de router naar het internet.</li>
+                        <li class="pw-note-small">Poortnummers van de switch en het adres van de ISP-router zijn voorbeeldwaarden.</li>
+                    </ul>
+                </details>
             <button class="pw-full-btn" :aria-pressed="full" @click="setFull(!full)">
                 {{ full ? 'Sluiten (Esc)' : 'Volledig scherm' }}
             </button>
+            </div>
         </div>
 
         <div class="pw-main">
             <!-- ===== Bovenaan: het netwerk, over de volle breedte ===== -->
             <template v-if="scenario === 'lab'">
-            <svg class="pw-topo" viewBox="0 0 900 250" role="img" aria-label="Netwerk met twee switches en een router">
+            <svg class="pw-topo" viewBox="0 0 900 200" role="img" aria-label="Netwerk met twee switches en een router">
                 <g v-for="c in cables" :key="c.seg">
                     <line :x1="c.x1" :y1="c.y1" :x2="c.x2" :y2="c.y2"
                         :class="['pw-cable', { live: c.live, ghost: !c.live && c.ghost, rev: c.rev }]" />
@@ -293,21 +339,6 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
                     </div>
                 </template>
 
-                <details class="pw-always">
-                    <summary>Wat verandert onderweg</summary>
-                    <ul v-if="scenario === 'lab'">
-                        <li><i class="pw-dot hop" /><strong>L2-header: nieuw bij elke halte.</strong> Eerst aaaa → ee01, na de router ee02 → dddd.</li>
-                        <li><i class="pw-dot end" /><strong>L3-header: blijft gelijk.</strong> Bron .11 en bestemming .14, alleen de TTL gaat bij r1 van 64 naar 63.</li>
-                        <li><i class="pw-dot nat" /><strong>Tabellen: door verkeer geleerd.</strong> De routing table van r1 bestaat al (DC). ARP en MAC-adrestabellen vullen zich op de heenreis; op de terugreis hoeft niemand te vragen.</li>
-                        <li class="pw-note-small">Gebaseerd op de cursus Netwerken met Linux, stap 1b. aaaa is 02:aa:aa:aa:aa:aa.</li>
-                    </ul>
-                    <ul v-else>
-                        <li><i class="pw-dot end" /><strong>Blijft gelijk:</strong> de payload, Destination IP, Destination port en het protocol.</li>
-                        <li><i class="pw-dot hop" /><strong>Verandert bij elke hop:</strong> Source en Destination MAC, de FCS en de TTL (min 1 per router).</li>
-                        <li><i class="pw-dot nat" /><strong>Verandert bij NAT:</strong> Source IP en Source port, één keer, op de router naar het internet.</li>
-                        <li class="pw-note-small">Poortnummers van de switch en het adres van de ISP-router zijn voorbeeldwaarden.</li>
-                    </ul>
-                </details>
             </div>
 
             <!-- ===== Rechts: de tabellen van alle apparaten, altijd zichtbaar ===== -->
@@ -316,23 +347,32 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
                     <div class="pw-title">Tabellen per apparaat</div>
                     <div class="pw-tables-sub">Na stap {{ index + 1 }} · {{ rowCount }} regels</div>
                 </div>
-                <div class="pw-devs">
-                    <div v-for="d in tableDevices" :key="d.id"
-                        :class="['pw-dev', d.kind, { active: deviceActive(d.id), changed: deviceChanged(d.id) }]">
-                        <div class="pw-dev-head">{{ d.label }}</div>
-                        <div class="pw-dev-tables">
-                        <div v-for="t in d.tables" :key="t.id" class="pw-tbl">
-                            <div class="pw-tbl-title">{{ t.title }} <small>{{ rows[t.id].length }}</small></div>
-                            <table>
-                                <thead><tr><th v-for="c in t.columns" :key="c">{{ c }}</th></tr></thead>
-                                <tbody>
-                                    <tr v-if="!rows[t.id].length"><td :colspan="t.columns.length" class="pw-empty-row">leeg</td></tr>
-                                    <tr v-for="r in rows[t.id]" :key="r.join('|')" :class="rowKind(t.id, r)">
-                                        <td v-for="(c, i) in r" :key="i">{{ c }}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
+                <div class="pw-tgroups">
+                    <div v-for="(band, bi) in tableBands" :key="bi" class="pw-band"
+                        :style="{ flexGrow: Math.max(...band.map(g => g.reserve)) + 3, maxHeight: (Math.max(...band.map(g => g.reserve)) * 2.7 + 4) + 'em' }">
+                        <div v-for="g in band" :key="g.kind" class="pw-tgroup" :style="{ flexGrow: g.grow }">
+                            <div class="pw-tgroup-title">{{ g.title }} <small>{{ g.sub }}</small></div>
+                            <div class="pw-cards" :style="{ '--n': g.tables.length }">
+                                <div v-for="tb in g.tables" :key="tb.id"
+                                    :class="['pw-card', deviceKind(tb.device), { active: deviceActive(tb.device) }]">
+                                    <div class="pw-card-head">
+                                        <span>{{ deviceName(tb.device) }}</span>
+                                        <small>{{ rows[tb.id].length }}</small>
+                                    </div>
+                                    <div class="pw-grid" :style="{ '--c': tb.columns.length, '--r': g.reserve }" role="table">
+                                        <div v-for="c in tb.columns" :key="c" class="pw-th" role="columnheader">{{ c }}</div>
+                                        <template v-for="i in g.reserve" :key="i">
+                                            <template v-if="rows[tb.id][i - 1]">
+                                                <div v-for="(cell, j) in rows[tb.id][i - 1]" :key="j"
+                                                    :class="['pw-td', rowKind(tb.id, rows[tb.id][i - 1])]" role="cell">{{ cell }}</div>
+                                            </template>
+                                            <template v-else>
+                                                <div v-for="j in tb.columns.length" :key="j" class="pw-td ph" aria-hidden="true">·</div>
+                                            </template>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -363,12 +403,12 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 
 <style scoped>
 /* Vast formaat: de hele kaart heeft een vaste hoogte, zodat je niet hoeft te scrollen */
-.pw { display: flex; flex-direction: column; height: clamp(600px, calc(100vh - 100px), 920px); margin: 1.5rem 0; padding: 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); outline: none; box-sizing: border-box; }
+.pw { display: flex; flex-direction: column; --pw-fs: clamp(11px, calc((100vh - 96px) / 56), 22px); height: calc(var(--pw-fs) * 56); font-size: var(--pw-fs); margin: 1.5rem 0; padding: 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); outline: none; box-sizing: border-box; }
 .pw:focus-visible { border-color: var(--vp-c-brand-1); }
-.pw.full { position: fixed; left: 0; transform: none; width: 100vw; inset: 0; z-index: 200; height: 100vh; margin: 0; border-radius: 0; border: 0; padding: 18px 22px; background: var(--vp-c-bg); font-size: 1.08em; }
+.pw.full { position: fixed; left: 0; transform: none; width: 100vw; inset: 0; z-index: 200; height: 100vh; margin: 0; border-radius: 0; border: 0; padding: 18px 22px; background: var(--vp-c-bg); font-size: calc((100vh - 40px) / 56); }
 .pw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .pw-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-.pw-tabs button, .pw-full-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); color: var(--vp-c-text-2); cursor: pointer; font-size: 13px; }
+.pw-tabs button, .pw-full-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); color: var(--vp-c-text-2); cursor: pointer; font-size: 0.929em; }
 .pw-tabs button.on { background: var(--vp-c-brand-soft); border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); font-weight: 600; }
 .pw-full-btn:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
 
@@ -377,14 +417,14 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
     .pw:not(.full) { position: relative; left: 50%; transform: translateX(-50%); width: min(calc(100vw - var(--vp-sidebar-width) - 72px), 1800px); }
 }
 .pw-main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.pw-lower { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; }
+.pw-lower { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 16px; }
 .pw-left { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
 @media (max-width: 900px) {
     .pw { height: auto; }
     .pw-lower { grid-template-columns: 1fr; }
 }
 
-.pw-topo { width: 100%; height: auto; flex: 0 0 auto; max-height: 28%; margin: 0 auto; }
+.pw-topo { width: 100%; height: auto; flex: 0 0 auto; max-height: 12em; margin: 0 auto; }
 .pw-link { stroke: var(--vp-c-divider); stroke-width: 3; }
 .pw-link.active { stroke: var(--vp-c-brand-1); stroke-dasharray: 8 6; animation: pw-dash 0.8s linear infinite; }
 .pw-cable { stroke: var(--vp-c-divider); stroke-width: 3; }
@@ -407,26 +447,26 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw-packet rect { fill: var(--vp-c-brand-1); }
 .pw-packet-text { text-anchor: middle; font-size: 12px; fill: #fff; font-weight: 700; }
 
-.pw-steprow { display: flex; gap: 8px; align-items: center; margin-top: 4px; font-size: 12px; color: var(--vp-c-text-2); }
-.pw-h { margin: 2px 0 4px; font-size: 16px; line-height: 1.3; }
-.pw-text { margin: 0 0 4px; font-size: 13.5px; line-height: 1.45; }
+.pw-steprow { display: flex; gap: 8px; align-items: center; margin-top: 2px; font-size: 0.857em; color: var(--vp-c-text-2); }
+.pw-h { margin: 1px 0 3px; font-size: 1.143em; line-height: 1.3; }
+.pw-text { margin: 0 0 4px; font-size: 0.964em; line-height: 1.45; }
 .pw-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; flex: 1; min-height: 0; overflow: auto; align-content: start; }
-.pw-frame, .pw-note { display: flex; flex-direction: column; padding: 4px 10px; margin-bottom: 4px; border-radius: 8px; border: 1px solid var(--vp-c-divider); border-left: 5px solid var(--vp-c-yellow-1); background: var(--vp-c-bg); font-size: 12.5px; line-height: 1.4; }
+.pw-frame, .pw-note { display: flex; flex-direction: column; padding: 4px 10px; margin-bottom: 4px; border-radius: 8px; border: 1px solid var(--vp-c-divider); border-left: 5px solid var(--vp-c-yellow-1); background: var(--vp-c-bg); font-size: 0.893em; line-height: 1.4; }
 .pw-frame.ghost { border-left-color: var(--vp-c-gray-2); opacity: .6; }
 .pw-frame .strong { font-weight: 600; }
-.pw-frame-route { font-size: 11px; color: var(--vp-c-text-2); }
+.pw-frame-route { font-size: 0.786em; color: var(--vp-c-text-2); }
 .pw-note { border-left-color: var(--vp-c-gray-2); }
 .pw-note.hold { border-left-color: var(--vp-c-yellow-1); }
 .pw-note.ignore { border-left-color: var(--vp-c-red-1); }
 .pw-note.info { border-left-color: var(--vp-c-green-1); }
-.pw-caption { margin: 4px 0 0; padding: 5px 10px; border-radius: 8px; background: var(--vp-c-default-soft); font-size: 12.5px; line-height: 1.4; flex: 0 0 auto; }
+.pw-caption { margin: 4px 0 0; padding: 5px 10px; border-radius: 8px; background: var(--vp-c-default-soft); font-size: 0.893em; line-height: 1.4; flex: 0 0 auto; }
 
-.pw-title { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--vp-c-text-2); margin-bottom: 4px; }
-.pw-empty { padding: 6px 10px; border: 1px dashed var(--vp-c-divider); border-radius: 8px; color: var(--vp-c-text-2); font-size: 12.5px; }
-.pw-osi { font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--vp-c-default-soft); color: var(--vp-c-text-2); }
+.pw-title { font-size: 0.786em; text-transform: uppercase; letter-spacing: .05em; color: var(--vp-c-text-2); margin-bottom: 4px; }
+.pw-empty { padding: 6px 10px; border: 1px dashed var(--vp-c-divider); border-radius: 8px; color: var(--vp-c-text-2); font-size: 0.893em; }
+.pw-osi { font-size: 0.786em; padding: 0 6px; border-radius: 4px; background: var(--vp-c-default-soft); color: var(--vp-c-text-2); }
 
 .pw-stack { flex: 1; min-height: 0; overflow: auto; }
-.pw-stack > .pw-title { margin-bottom: 2px; line-height: 1.1; }
+.pw-stack > .pw-title { display: none; }
 .pw-layer { padding: 2px 8px; margin-bottom: 2px; border-radius: 8px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); border-left-width: 5px; }
 .pw-layer { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
 .pw-layer-head { flex: 0 0 auto; }
@@ -435,70 +475,67 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw-layer.changed { border-left-color: var(--vp-c-yellow-1); }
 .pw-layer.removed { border-left-color: var(--vp-c-red-1); opacity: .65; text-decoration: line-through; }
 .pw-layer.kept { border-left-color: var(--vp-c-gray-2); }
-.pw-layer-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12.5px; line-height: 1.3; }
-.pw-badge { font-size: 11px; margin-left: auto; color: var(--vp-c-text-2); }
-.pw-fields { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 1px; font-size: 11px; line-height: 1.4; color: var(--vp-c-text-2); }
+.pw-layer-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 0.893em; line-height: 1.3; }
+.pw-badge { font-size: 0.786em; margin-left: auto; color: var(--vp-c-text-2); }
+.pw-fields { display: flex; flex-wrap: wrap; gap: 0 10px; margin-top: 1px; font-size: 0.786em; line-height: 1.4; color: var(--vp-c-text-2); }
 .pw-field.changed { color: var(--vp-c-text-1); font-weight: 600; }
 .pw-field.changed code { background: var(--vp-c-yellow-soft); }
 
 .pw-controls { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; flex: 0 0 auto; }
-.pw-controls > button { padding: 4px 12px; border-radius: 6px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); color: var(--vp-c-text-1); cursor: pointer; font-size: 13px; }
+.pw-controls > button { padding: 4px 12px; border-radius: 6px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); color: var(--vp-c-text-1); cursor: pointer; font-size: 0.929em; }
 .pw-controls > button:hover:not(:disabled) { border-color: var(--vp-c-brand-1); }
 .pw-controls > button:disabled { opacity: .4; cursor: default; }
-.pw-controls > .pw-chip { border-radius: 999px; font-size: 12px; padding: 3px 10px; color: var(--vp-c-text-2); }
+.pw-controls > .pw-chip { border-radius: 999px; font-size: 0.857em; padding: 3px 10px; color: var(--vp-c-text-2); }
 .pw-controls > .pw-chip.on { background: var(--vp-c-brand-soft); color: var(--vp-c-text-1); border-color: var(--vp-c-brand-1); }
 .pw-dots { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .pw-dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); cursor: pointer; }
 .pw-dots button.on { background: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
 
 /* Tabellen per apparaat: rechts, altijd zichtbaar */
-.pw-tables { display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: auto; padding-left: 14px; border-left: 1px solid var(--vp-c-divider); }
+.pw-tables { gap: .5em; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: auto; padding-left: 14px; border-left: 1px solid var(--vp-c-divider); }
 @media (max-width: 900px) { .pw-tables { padding-left: 0; border-left: 0; } }
 .pw-tables-head { line-height: 1.2; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-.pw-tables-sub { font-size: 12px; color: var(--vp-c-text-2); margin-bottom: 2px; }
-.pw-devs { column-width: 165px; column-gap: 6px; }
-.pw-dev { break-inside: avoid; margin-bottom: 5px; --accent: var(--vp-c-gray-1); padding: 3px 8px 4px; border: 1px solid var(--vp-c-divider); border-top: 3px solid var(--accent); border-radius: 8px; background: var(--vp-c-bg); }
-.pw-dev.switch { --accent: var(--vp-c-indigo-1); }
-.pw-dev.router { --accent: var(--vp-c-red-1); }
-.pw-dev.active { box-shadow: 0 0 0 2px var(--vp-c-green-1); }
-.pw-dev-head { font-weight: 700; font-size: 13px; line-height: 1.3; }
-.pw-dev-tables { display: flex; flex-direction: column; gap: 3px; }
-.pw-tbl-title { line-height: 1.2; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--vp-c-text-2); }
-.pw-tbl-title small { text-transform: none; letter-spacing: 0; margin-left: 4px; }
-.pw-tbl table { width: 100%; margin: 2px 0 0; border-collapse: collapse; display: table; }
-.pw-tbl th, .pw-tbl td { padding: 0 4px; border: 0; border-bottom: 1px solid var(--vp-c-divider); text-align: left; background: transparent; font-family: var(--vp-font-family-mono); font-size: 10.5px; line-height: 1.3; word-break: break-word; }
-.pw-tbl th { font-family: var(--vp-font-family-base); font-weight: 600; color: var(--vp-c-text-2); }
-.pw-tbl tr { background: transparent; }
-.pw-tbl .pw-empty-row { color: var(--vp-c-text-3); font-style: italic; font-family: var(--vp-font-family-base); }
-.pw-tbl tr.new td { background: var(--vp-c-green-soft); font-weight: 600; }
-.pw-tbl tr.refreshed td { box-shadow: inset 0 -2px 0 var(--vp-c-green-1); }
-.pw-tbl tr.lookup td { background: var(--vp-c-default-soft); box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
+.pw-tables-sub { font-size: 0.857em; color: var(--vp-c-text-2); margin-bottom: 2px; }
 
-.pw-legend { display: flex; gap: 12px; font-size: 11px; margin-top: 0; color: var(--vp-c-text-2); flex-wrap: wrap; }
+.pw-legend { display: flex; gap: 12px; font-size: 0.786em; margin-top: 0; color: var(--vp-c-text-2); flex-wrap: wrap; }
 .pw-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; }
 .pw-legend .new::before { background: var(--vp-c-green-1); }
 .pw-legend .refreshed::before { border-bottom: 3px solid var(--vp-c-green-1); height: 6px; }
 .pw-legend .lookup::before { border-top: 2px solid var(--vp-c-text-2); border-bottom: 2px solid var(--vp-c-text-2); height: 5px; }
 .pw-legend .hint { margin-left: auto; }
 .pw-legend .hint::before { display: none; }
-.pw-note-small { font-size: 11px; color: var(--vp-c-text-2); }
+.pw-note-small { font-size: 0.786em; color: var(--vp-c-text-2); }
 
 .pw-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--vp-c-gray-2); }
 .pw-dot.end, .pw-field.end .pw-dot { background: var(--vp-c-brand-1); }
 .pw-dot.hop, .pw-field.hop .pw-dot { background: var(--vp-c-yellow-1); }
 .pw-dot.nat, .pw-field.nat .pw-dot { background: var(--vp-c-red-1); }
-.pw-always { margin-top: 6px; font-size: 12.5px; flex: 0 0 auto; }
-.pw-always summary { cursor: pointer; color: var(--vp-c-text-2); font-size: 12px; }
-.pw-always ul { list-style: none; padding: 0; margin: 4px 0 0; }
+.pw-always { position: relative; font-size: 0.9em; }
+.pw-top-right { display: flex; align-items: center; gap: .5em; }
+.pw-always summary { cursor: pointer; color: var(--vp-c-text-2); font-size: 0.857em; padding: .2em .8em; border: 1px solid var(--vp-c-divider); border-radius: 999px; background: var(--vp-c-bg); list-style: none; }
+.pw-always summary::-webkit-details-marker { display: none; }
+.pw-always ul { position: absolute; top: 2.2em; right: 0; z-index: 6; width: 30em; margin: 0; padding: .7em .9em; list-style: none; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-radius: .6em; box-shadow: var(--vp-shadow-3); }
 .pw-always li { padding: 2px 0; line-height: 1.4; }
-@media (min-width: 1200px) {
-    .pw-text { font-size: 15px; }
-    .pw-h { font-size: 18px; }
-    .pw-frame, .pw-note, .pw-caption { font-size: 13.5px; }
-    .pw-layer-head { font-size: 13.5px; }
-    .pw-fields { font-size: 12px; }
-    .pw-tbl th, .pw-tbl td { font-size: 11.5px; }
-    .pw-dev-head { font-size: 14px; }
-    .pw-devs { column-width: 270px; }
-}
+/* Tabellen per apparaat: vaste, uniforme kaarten. De maten volgen uit de volledig ingevulde stand en veranderen niet. */
+.pw-tgroups { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: .35em; }
+.pw-band { flex: 1 1 0; min-height: 0; display: flex; gap: .7em; align-items: stretch; }
+.pw-tgroup { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+.pw-tgroup-title { display: flex; align-items: baseline; gap: .6em; font-size: .72em; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--vp-c-text-2); margin-bottom: .2em; line-height: 1.2; }
+.pw-tgroup-title small { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .8; }
+.pw-cards { flex: 1; display: grid; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); gap: .5em; }
+.pw-card { --accent: var(--vp-c-gray-1); display: flex; flex-direction: column; min-width: 0; padding: .2em .55em .25em; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-top: .24em solid var(--accent); border-radius: .55em; }
+.pw-card.switch { --accent: var(--vp-c-indigo-1); }
+.pw-card.router { --accent: var(--vp-c-red-1); }
+.pw-card.active { box-shadow: 0 0 0 2px var(--vp-c-green-1); }
+.pw-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; font-weight: 700; font-size: .95em; line-height: 1.15; }
+.pw-card-head small { font-weight: 400; color: var(--vp-c-text-2); font-size: .8em; }
+.pw-grid { flex: 1; display: grid; grid-template-columns: repeat(var(--c), auto); justify-content: space-between; column-gap: .5em; grid-template-rows: auto repeat(var(--r), minmax(1.38em, 1fr)); margin-top: .15em; font-size: .8em; }
+.pw-th { padding: 0 .3em; font-weight: 600; font-size: .85em; line-height: 1.5; color: var(--vp-c-text-2); border-bottom: 1px solid var(--vp-c-divider); }
+.pw-td { display: flex; align-items: center; padding: 0 .3em; font-family: var(--vp-font-family-mono); border-bottom: 1px solid var(--vp-c-divider); white-space: nowrap; }
+.pw.is-lab .pw-grid { font-size: .98em; }
+.pw.is-lab .pw-card-head { font-size: 1.1em; }
+.pw-td.ph { color: var(--vp-c-text-3); opacity: .5; }
+.pw-td.new { background: var(--vp-c-green-soft); font-weight: 600; }
+.pw-td.refreshed { box-shadow: inset 0 -2px 0 var(--vp-c-green-1); }
+.pw-td.lookup { background: var(--vp-c-default-soft); box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
 </style>
