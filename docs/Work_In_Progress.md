@@ -201,4 +201,12 @@ fi
 ```
 Als pipes ("|") niet beschikbaar zijn, zoals voor het "du" commando, dan werkt "-exec {} \;" wel
 
-test
+# Network Observables
+
+## Commands
+
+```bash
+
+
+
+```
