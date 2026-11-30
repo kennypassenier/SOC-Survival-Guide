@@ -53,3 +53,6 @@ Parameters staan in de [BASH-referentie](/scripting/bash): [Navigatie](/scriptin
 <<< @/snippets/bash/os-management.sh#disk{bash} [Schijven]
 
 :::
+
+*[FHS]: Filesystem Hierarchy Standard: de standaardindeling van mappen in Linux
+*[SUID]: Een Linux-bit waardoor een programma met de rechten van de eigenaar draait

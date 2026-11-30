@@ -23,3 +23,8 @@ Windows is het meest voorkomende doelwit en tegelijk de belangrijkste bron van t
 - [PowerShell](/scripting/powershell) en [CMD](/scripting/cmd) voor alle commando's.
 - [Access Control](/security/access-control-basics) voor NTFS-rechten.
 - [Antivirus Basics](/security/antivirus-basics) voor Microsoft Defender.
+
+*[AGDLP]: Accounts, Global groups, Domain Local groups, Permissions: de aanbevolen volgorde om rechten via groepen toe te kennen
+*[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
+*[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
+*[OU]: Organizational Unit: een container in Active Directory waaraan beleid kan worden gekoppeld

@@ -21,7 +21,10 @@ Versleuteling met één gedeelde sleutel: werking, nadelen en het gebruik in hyb
    * Elk paar gebruikers dat privé wil communiceren zonder dat anderen kunnen meelezen, heeft een unieke gedeelde sleutel nodig.
    * Het totale aantal benodigde sleutels voor $N$ gebruikers groeit kwadratisch volgens de formule:
      $$\text{Aantal sleutels} = \frac{N \times (N - 1)}{2}$$
-   * *Voorbeeld:* Voor **10 gebruikers** zijn er al $\frac{10 \times (10 - 1)}{2} = 45$ aparte geheime sleutels nodig. In grote organisaties wordt dit onbeheersbaar.
+
+   ::: tip Voorbeeld
+   Voor **10 gebruikers** zijn er al $\frac{10 \times (10 - 1)}{2} = 45$ aparte geheime sleutels nodig. In grote organisaties wordt dit onbeheersbaar.
+   :::
 2. **Key Distribution (Sleuteldistributie):**
    * Voordat twee partijen versleuteld kunnen communiceren, moet de sleutel eerst veilig bij de ontvanger terechtkomen. Het versturen van de sleutel over een onveilig kanaal opent de deur voor onderschepping (*key theft*).
 
@@ -59,7 +62,10 @@ Dit stappenplan laat zien hoe twee lokale gebruikers (`cybrary` en `john`) een s
 
 1. **Genereer en codeer de geheime sleutel (als `cybrary`):**
    <<< @/snippets/bash/symmetric.sh#sym-lab-step1{bash}
-   * *Aandachtspunt:* Omdat het sturen van de sleutel via onversleutelde e-mail gebeurt, illustreert dit direct het **key distribution**-probleem uit de theorie.
+
+   ::: tip Aandachtspunt
+   Omdat het sturen van de sleutel via onversleutelde e-mail gebeurt, illustreert dit direct het **key distribution**-probleem uit de theorie.
+   :::
 2. **Wissel naar de ontvanger, ontvang en decodeer de sleutel (als `john`):**
    <<< @/snippets/bash/symmetric.sh#sym-lab-step2{bash}
    * Open bericht `1`, kopieer uitsluitend de Base64-tekst uit de berichttekst en sluit af met `exit`.
@@ -67,7 +73,10 @@ Dit stappenplan laat zien hoe twee lokale gebruikers (`cybrary` en `john`) een s
 <<< @/snippets/bash/symmetric.sh#sym-lab-step2-decode{bash}
 3. **Versleutel een geheim bericht en verstuur het (als `john`):**
    <<< @/snippets/bash/symmetric.sh#sym-lab-step3{bash}
-   * *Valkuil:* `message.enc` bevat ruwe binaire data (*gibberish*). Als je dit zonder `base64` probeert te kopiëren of te mailen, raakt het bestand beschadigd en mislukt de decryptie.
+
+   ::: warning Valkuil
+   `message.enc` bevat ruwe binaire data (*gibberish*). Als je dit zonder `base64` probeert te kopiëren of te mailen, raakt het bestand beschadigd en mislukt de decryptie.
+   :::
 4. **Ontvang, decodeer en ontsleutel het bericht (terug als `cybrary`):**
    <<< @/snippets/bash/symmetric.sh#sym-lab-step4{bash}
    * Open bericht `2`, kopieer de Base64-payload uit de berichttekst en typ `exit`.
@@ -83,3 +92,6 @@ Dit stappenplan laat zien hoe twee lokale gebruikers (`cybrary` en `john`) een s
   * [OpenSSL `genpkey` Manual](https://docs.openssl.org/master/man1/openssl-genpkey/) & [OpenSSL `pkeyutl` Manual](https://docs.openssl.org/master/man1/openssl-pkeyutl/) — Officiële documentatie van de gebruikte OpenSSL-subcommando's.
   * [NIST FIPS 197: Advanced Encryption Standard (AES)](https://csrc.nist.gov/pubs/fips/197/final) — De officiële standaard voor moderne symmetrische encryptie.
   * [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446) — Technische specificatie van hybride cryptografie in HTTPS.
+
+*[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
+*[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS

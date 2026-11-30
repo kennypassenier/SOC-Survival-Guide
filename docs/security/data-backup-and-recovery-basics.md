@@ -56,3 +56,6 @@ Parameters staan bij [wbadmin](/scripting/cmd#cmd-wbadmin) en [Windows Server Ba
 
 - Verwijderde schaduwkopieën en back-upcatalogi zijn een typisch signaal van ransomware.
 - Controleer na een incident of herstelpunten schoon zijn voordat je erop terugvalt.
+
+*[RPO]: Recovery Point Objective: hoeveel dataverlies, in tijd, acceptabel is
+*[RTO]: Recovery Time Objective: hoe lang herstel mag duren

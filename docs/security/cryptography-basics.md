@@ -46,3 +46,6 @@ In de praktijk gebruikt TLS beide: asymmetrisch om een sleutel af te spreken en 
 Parameters staan bij [base64 & tr](/scripting/bash#sh-base64) en [openssl](/scripting/bash#sh-openssl).
 
 <<< @/snippets/bash/processing.sh#encoding{bash}
+
+*[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
+*[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS

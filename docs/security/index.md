@@ -30,3 +30,7 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 
 - [Nmap](/tools/nmap-basics) om je eigen verdediging te testen.
 - [Windows Services](/windows/windows-services) en [Active Directory](/windows/active-directory-basics) voor attack vectors.
+
+*[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
+*[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
+*[PKI]: Public Key Infrastructure: certificaten, CA's en regels voor vertrouwen

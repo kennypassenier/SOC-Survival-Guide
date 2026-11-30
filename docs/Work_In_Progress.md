@@ -1,13 +1,13 @@
 # Work in progress
 
 ## Openstaande hoofdstukken
-- IDS Basics
-- Vulnerability Scanner Basics
-- Patching Basics
-- PowerShell Basics
-- BASH Scripting Basics
-- Python Basics
-- Firewall Basics (opnieuw)
+- [ ] IDS Basics
+- [ ] Vulnerability Scanner Basics
+- [ ] Patching Basics
+- [ ] PowerShell Basics
+- [ ] BASH Scripting Basics
+- [ ] Python Basics
+- [ ] Firewall Basics (opnieuw)
 
 ## IDS Basics 
 ### Commands used
@@ -191,7 +191,7 @@ echo ${names[@]}  <-- print alles uit de array in één keer uit
 echo ${!names[@]} <-- print enkel de indices
 echo ${#names[@]} <-- print de size van de array
 for name in ${names[@]}; do echo $name; done <-- print alle items uit de array via een for loop
-names[2]='Tom' <-- veranderd item 2 in de array
+names[2]='Tom' <-- verandert item 2 in de array
 mapfile -t fruits < "fruits.txt" <-- zet de info van het txt bestand in de "fruits" variabele
 
 if [ ! -d "$backup" ]
@@ -199,14 +199,126 @@ then
   mkdir "$backup"
 fi 
 ```
+::: tip
 Als pipes ("|") niet beschikbaar zijn, zoals voor het "du" commando, dan werkt "-exec {} \;" wel
+:::
 
 # Network Observables
 
-## Commands
+## Info
+
+::: info Traffic Light Protocol (TLP)
+TLP stands for Traffic Light Protocol. TLP determines with whom you may share information about a given case.
+
+| Niveau | Betekenis |
+| :--- | :--- |
+| <Badge type="info" text="Clear or White" /> | Free to disclose to the public |
+| <Badge type="tip" text="Green" /> | Free to disclose to the community (participating organizations) |
+| <Badge type="warning" text="Amber" /> | Limited disclosure (participants, organization, client) |
+| <Badge type="warning" text="Amber + Strict" /> | Limited disclosure (participants, organization) |
+| <Badge type="danger" text="Red" /> | Disclose to participants only |
+:::
+
+::: info Permissible Actions Protocol (PAP)
+PAP stands for Permissible Actions Protocol. This protocol guides our actions to collect data and interact with a compromised system. The level indicates how entrenched an attacker may be and the risks associated with revealing to the attacker that they have been discovered.
+
+| Niveau | Betekenis |
+| :--- | :--- |
+| <Badge type="info" text="Clear or White" /> | No restrictions |
+| <Badge type="tip" text="Green" /> | Active actions allowed (ping, block traffic, deploy a honey pot) |
+| <Badge type="warning" text="Amber" /> | Passive measures and third-party tools allowed (sniffing, VirusTotal, AnyRun) |
+| <Badge type="danger" text="Red" /> | Non-detectable actions only (read logs) |
+:::
+
+## Stappenplan om TheHive tickets te onderzoeken dmv VirusTotal
+
+### IP
+- [ ] Ga naar virustotal
+- [ ] Gebruik de search functie
+- [ ] Noteer het aantal malicious verdicts in het ticket op TheHive
+- [ ] Check de details tab op virustotal
+- [ ] Identificeer het land en Autonomous System Label en noteer deze ook in het ticket
+- [ ] Check de Relations tab
+- [ ] Bekijk of er domeinen geassocieerd zijn met het IP onder Passive DNS Replication
+- [ ] Als dat er 3 of minder zijn, noteer deze ook in het ticket (defanged)
+- [ ] Noteer het aantal files waarvan VirusTotal denkt dat ze communiceren met de opgelijste IP's
+- [ ] Check de namen van de files die als malicious verdicts zijn gemarkeerd
+- [ ] Evalueer je ticket en maak op basis hiervan de keuze om het als Indicator of Compromise (IoC) te markeren of niet
+- [ ] Doe dit voor elk IP dat opgelijst staat onder observables
+
+Voorbeeld van wat we zouden noteren in ons ticket in tekst:
+```text
+Observable: 8.8.8.8
+Malicious Verdicts: 0
+Details: Land: US, AS: AS15169
+Relations: -
+Communicating Files: 0
+```
+
+### Domain
+- [ ] Ga naar virustotal
+- [ ] Gebruik de search functie
+- [ ] Noteer het aantal malicious verdicts in het ticket op TheHive
+- [ ] Check de details tab op virustotal
+- [ ] Bekijk de Last DNS Records sectie
+- [ ] Identificeer de IP adressen die opgelijst zijn met Record Type A en noteer deze in het ticket
+- [ ] Scroll naar de Whois sectie
+- [ ] Identiticeer de Admin Organization en de creation date voor het domein en noteer deze in het ticket
+- [ ] Als het domein heel recent is aangemaakt, kan dit een IoC zijn, noteer dit als het zo is
+- [ ] Check de Relations tab
+- [ ] Bekijk de Communicating Files sectie
+- [ ] Noteer het aantal files waarvan VirusTotal denkt dat ze communiceren met de opgelijste domeinen
+- [ ] Evalueer je ticket en maak op basis hiervan de keuze om het als Indicator of Compromise (IoC) te markeren of niet
+- [ ] Doe dit voor elk domein dat opgelijst staat onder observables
+
+Voorbeeld van wat we zouden noteren in ons ticket in tekst:
+```text
+Observable: example.com
+Malicious Verdicts: 0
+Details: Land: US, AS: AS15169
+Relations: -
+Communicating Files: 0
+```
+
+# SIEM Detection and Alerting
+
+## Wazuh server verbinden met de Agent op de Windows machine
 
 ```bash
-
-
-
+ip a <-- IP Noteren van de linux machine
 ```
+```powershell
+notepad C:\Windows\System32\drivers\etc\hosts aanpassen met het IP van de linux machine in een elevated PowerShell
+ping [hostname] <-- Controleer of de Windows machine de Linux machine kan bereiken
+net stop wazuh
+net start wazuh
+```
+
+Voorbeeld van filter voor RDP connections in Wazuh:
+> data.win.eventdata.logonType:10
+
+### Lokale regel toevoegen
+
+```bash
+vi /var/ossec/ruleset/rules/0840-win_event_channel.xml <-- Hier de bestaande regels bekijken en eventueel kopieren (te vinden in wazuh onder File en Path)
+sudo nano /var/ossec/etc/rules/local_rules.xml <-- Naar hier kopiëren maar de rule id aanpassen naar een unieke waarde en eventueel andere aanpassingen doen zoals level of description. Ook de filter passen we hier aan. Als de default rule triggert, dan triggert deze nog is apart, met dan de waardes die wij hebben ingesteld.
+```
+
+```xml{1}
+  <rule id="100001" level="10">
+    <if_sid>92653</if_sid>
+    <field name="data.win.eventdata.logonType" type="pcre2">10</field>
+    <description>RDP connection detected</description>
+    <mitre>
+      <id>T1021.001</id>
+      <id>T1078.002</id>
+    </mitre>
+  </rule>
+```
+opslaan en wazuh service herstarten met systemctl
+```bash
+systemctl restart wazuh-manager.service
+```
+
+## Web Activity Logs
+

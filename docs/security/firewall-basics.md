@@ -45,3 +45,7 @@ Parameters staan in de referenties: [iptables & VPN](/scripting/bash#sh-iptables
 - Veel geweigerde pakketten van één bron wijzen op scanning, zie [Nmap](/tools/nmap-basics).
 - Plotseling uitgeschakelde of aangepaste regels zijn een indicator voor aanvallers die zich verbergen.
 - Zie [Poorten & Protocollen](/networking/ports-and-protocols) om geblokkeerd verkeer te duiden.
+
+*[C2]: Command and Control: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt
+*[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk
+*[WAF]: Web Application Firewall: filtert HTTP-verkeer op applicatieniveau

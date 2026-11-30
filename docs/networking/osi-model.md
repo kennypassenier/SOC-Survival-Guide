@@ -79,3 +79,11 @@ flowchart TB
 - [TCP/IP-model](/networking/tcp-ip-model): het praktische model waarop het internet draait.
 - [Packet Lifecycle](/networking/packet-lifecycle): één HTTP-verzoek van klik tot server, laag voor laag.
 - [Network Troubleshooting](/networking/network-troubleshooting-basics): de lagen als diagnosemethode.
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[ICMP]: Internet Control Message Protocol: foutmeldingen en diagnose, onder andere ping
+*[PDU]: Protocol Data Unit: de naam van de data per laag: segment, packet, frame, bits
+*[SIEM]: Security Information and Event Management: platform dat logs verzamelt en correleert
+*[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS
+*[VLAN]: Virtual LAN: een logische scheiding van een netwerk op layer 2

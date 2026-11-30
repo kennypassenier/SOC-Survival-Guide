@@ -6,13 +6,13 @@ Veelvoorkomende poorten, protocollen en TCP-vlaggen.
 
 | Poort | Protocol | Transport | Dienst | SOC-relevantie |
 | :--- | :--- | :--- | :--- | :--- |
-| 20, 21 | FTP | TCP | Bestandsoverdracht | Onversleuteld; inloggegevens zichtbaar in captures |
+| 20, 21 | FTP | TCP | Bestandsoverdracht | <Badge type="danger" text="onversleuteld" /> Inloggegevens zichtbaar in captures |
 | 22 | SSH | TCP | Beveiligde shell en SFTP | Brute-force en laterale beweging |
-| 23 | Telnet | TCP | Externe shell | Onversleuteld; hoort niet meer in productie |
+| 23 | Telnet | TCP | Externe shell | <Badge type="danger" text="onversleuteld" /> Hoort niet meer in productie |
 | 25 | SMTP | TCP | Mail verzenden | Spam en mailrelay-misbruik |
 | 53 | DNS | UDP/TCP | Naamresolutie | Tunneling en exfiltratie via DNS |
 | 67, 68 | DHCP | UDP | Dynamische IP-toewijzing | Rogue DHCP-servers |
-| 80 | HTTP | TCP | Web | Onversleuteld; controleer user-agents en URI's |
+| 80 | HTTP | TCP | Web | <Badge type="danger" text="onversleuteld" /> Controleer user-agents en URI's |
 | 88 | Kerberos | TCP/UDP | Authenticatie in AD | Kerberoasting, ticket-misbruik |
 | 110, 143 | POP3, IMAP | TCP | Mail ophalen | Onversleutelde varianten vermijden |
 | 123 | NTP | UDP | Tijdsynchronisatie | Misbruik voor amplification |
@@ -62,3 +62,12 @@ De TCP 3-way handshake verloopt als `SYN`, `SYN-ACK`, `ACK`. Een groot aantal `S
 | 2 Data Link | Ethernet, ARP, VLAN (802.1Q) |
 
 Zie [OSI-model](/networking/osi-model) en [TCP/IP-model](/networking/tcp-ip-model) voor de lagen zelf en [Wireshark Basics](/tools/wireshark-basics) voor filters op deze poorten.
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[C2]: Command and Control: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt
+*[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[ICMP]: Internet Control Message Protocol: foutmeldingen en diagnose, onder andere ping
+*[SMB]: Server Message Block: het protocol voor bestands- en printerdeling
+*[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS
+*[VLAN]: Virtual LAN: een logische scheiding van een netwerk op layer 2

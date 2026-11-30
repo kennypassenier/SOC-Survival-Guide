@@ -79,3 +79,11 @@ Meer filters staan op [Wireshark Basics](/tools/wireshark-basics).
 ::: tip PDU-terminologie
 Op layer 4 spreek je over **segmenten**, op layer 3 over **pakketten** en op layer 2 over **frames**.
 :::
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[ICMP]: Internet Control Message Protocol: foutmeldingen en diagnose, onder andere ping
+*[PDU]: Protocol Data Unit: de naam van de data per laag: segment, packet, frame, bits
+*[SMB]: Server Message Block: het protocol voor bestands- en printerdeling
+*[TTL]: Time To Live: de teller in een IP-header die bij elke router met 1 daalt

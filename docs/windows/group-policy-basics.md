@@ -30,8 +30,12 @@ Wanneer meerdere GPO's op verschillende niveaus conflicterende instellingen beva
 | **3** | **D**omain Group Policy | Gekoppeld aan het gehele AD-domein (bijv. *Default Domain Policy*). Overschrijft Local en Site GPO's. |
 | **4 (Laatst)** | **O**rganizational **U**nit (OU) | De aanbevolen methode voor granulair beheer. Overschrijft alle bovenliggende niveaus; bij geneste OU's wint de **meest specifieke (diepste) child-OU**. |
 
-* **Belangrijke uitzondering (Account & Password Policies):** Domeinbrede wachtwoord- en accountvergrendelingsinstellingen voor domeinaccounts worden beheerd in de AD-database (niet in de lokale SAM). Daarom heeft de **Default Domain Policy** op domeinniveau voorrang boven een wachtwoordbeleid op OU-niveau (tenzij expliciet *Fine-Grained Password Policies* worden gebruikt).
-* **Enforced & Block Inheritance:** Binnen de GPMC kan een beheerder een bovenliggende GPO markeren als **Enforced** (*No Override*, waardoor onderliggende OU's deze niet kunnen overschrijven) of op een OU **Block Inheritance** inschakelen.
+::: warning Uitzondering: account- en wachtwoordbeleid
+Domeinbrede wachtwoord- en accountvergrendelingsinstellingen voor domeinaccounts worden beheerd in de AD-database (niet in de lokale SAM). Daarom heeft de **Default Domain Policy** op domeinniveau voorrang boven een wachtwoordbeleid op OU-niveau (tenzij expliciet *Fine-Grained Password Policies* worden gebruikt).
+:::
+::: tip Enforced & Block Inheritance
+Binnen de GPMC kan een beheerder een bovenliggende GPO markeren als **Enforced** (*No Override*, waardoor onderliggende OU's deze niet kunnen overschrijven) of op een OU **Block Inheritance** inschakelen.
+:::
 
 ### Visualisatie- & Analysehulpmiddelen
 Vanwege de gelaagde overerving biedt Microsoft vier tools om te achterhalen welke beleidsregels daadwerkelijk actief zijn (*Resultant Set of Policy*):
@@ -87,7 +91,10 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
 3. **Simuleer en controleer de winnende GPO met Group Policy Modeling:**
    * Klik in de GPMC met rechts op **Group Policy Modeling → Group Policy Modeling Wizard**.
    * Selecteer bij *Computer Information* de container van de sub-OU (`OU=Engineering,OU=Cybrary,DC=cybrary,DC=local`) en rond de wizard af.
-   * *Resultaat:* In het *Group Policy Report* is **`Disable-Windows-Update`** de *Winning GPO* voor computers in `Engineering`, omdat een child-OU altijd voorrang heeft op een parent-OU (`Cybrary-All-Desktops`).
+
+   ::: info Resultaat
+   In het *Group Policy Report* is **`Disable-Windows-Update`** de *Winning GPO* voor computers in `Engineering`, omdat een child-OU altijd voorrang heeft op een parent-OU (`Cybrary-All-Desktops`).
+   :::
 
 ## References
 
@@ -97,4 +104,9 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
 * **Officiële Documentatie & Security Referenties:**
   * [Microsoft Learn: Group Policy Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) — Officiële documentatie over GPO-architectuur, `SYSVOL`, LSDOU-verwerkingsvolgorde en RSoP.
   * [Microsoft Security Compliance Toolkit (SCT)](https://www.microsoft.com/en-us/download/details.aspx?id=55319) — Officiële Microsoft Security Baselines (GPO-templates) om Windows-servers en werkstations te hardenen.
-  * [MITRE ATT&CK T1484.001: Domain or Tenant Policy Modification — Group Policy Modification](https://attack.mitre.org/techniques/T1484/001/) — Overzicht van hoe aanvallers kwaadaardige GPO's misbruiken om malware of scripts domeinbreed uit te rollen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1484.001: Domain or Tenant Policy Modification — Group Policy Modification](https://attack.mitre.org/techniques/T1484/001/) — Overzicht van hoe aanvallers kwaadaardige GPO's misbruiken om malware of scripts domeinbreed uit te rollen.
+
+*[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
+*[LSDOU]: Local, Site, Domain, OU: de volgorde waarin GPO's worden toegepast
+*[OU]: Organizational Unit: een container in Active Directory waaraan beleid kan worden gekoppeld
+*[SAM]: Security Account Manager: de lokale database met Windows-accounts en wachtwoordhashes

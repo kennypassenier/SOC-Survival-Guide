@@ -86,3 +86,8 @@ Volg het HTTP-verzoek van de laptop naar de webserver. Bij elke stap zie je het 
 
 - [Het OSI-model](/networking/osi-model) en [het TCP/IP-model](/networking/tcp-ip-model) voor de theorie achter elke stap.
 - [IP-adressering](/networking/ip-addressing-basics) voor ARP, subnets en de default gateway.
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[NAT]: Network Address Translation: vervangt private adressen en poorten door een publiek adres
+*[TTL]: Time To Live: de teller in een IP-header die bij elke router met 1 daalt

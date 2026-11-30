@@ -24,3 +24,5 @@ Linux draait de meeste servers, firewalls en security-appliances. Deze sectie be
 - [BASH Referentie](/scripting/bash) voor alle commando's per taak.
 - [Firewall Basics](/security/firewall-basics) voor `iptables`.
 - [Cryptografie](/security/cryptography-basics) voor OpenSSL.
+
+*[FHS]: Filesystem Hierarchy Standard: de standaardindeling van mappen in Linux

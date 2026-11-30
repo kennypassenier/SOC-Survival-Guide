@@ -23,3 +23,6 @@ Netwerkkennis is de basis van elke analyse: je kunt alleen afwijkend verkeer her
 - [Wireshark](/tools/wireshark-basics) en [Nmap](/tools/nmap-basics) voor analyse en scanning.
 - [Firewall Basics](/security/firewall-basics) voor filtering en regelsets.
 - [CLI Referentie](/scripting/) voor de commando's per platform.
+
+*[PDU]: Protocol Data Unit: de naam van de data per laag: segment, packet, frame, bits
+*[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk

@@ -22,7 +22,9 @@ Een moderne Windows-installatie bevat op het hoogste niveau van `C:\` doorgaans 
 | **`C:\Users`** | **Gebruikersprofielen** | Bevat per lokale gebruiker een persoonlijke profielmap (`Desktop`, `Documents`, `Downloads`, enz.). Deze submappen worden pas aangemaakt nadat een gebruiker **voor het eerst inlogt**. |
 | **`C:\Windows`** | **Het Besturingssysteem** | Bevat alle systeembestanden en core-applicaties:<br>• **`C:\Windows\System32`**: Kern-DLL's (*Dynamic Link Libraries*) en essentiële executables (`cmd.exe`, `eventvwr.exe`, `netstat.exe`, `calc.exe`, `mspaint.exe`).<br>• **`C:\Windows`**: Bevat o.a. `regedit.exe`, `explorer.exe`, `notepad.exe` en `write.exe`.<br>• **`%SystemRoot%`**: Omgevingsvariabele die verwijst naar `C:\Windows`. |
 
-* **Verborgen items & Extensies:** Windows verbergt standaard mappen zoals `ProgramData` en `AppData`, evenals bekende bestandsextensies (`.txt`, `.bat`, `.exe`). In Verkenner maak je deze zichtbaar via het tabblad **View → Hidden items** en **File name extensions**.
+::: tip Verborgen items & extensies
+Windows verbergt standaard mappen zoals `ProgramData` en `AppData`, evenals bekende bestandsextensies (`.txt`, `.bat`, `.exe`). In Verkenner maak je deze zichtbaar via het tabblad **View → Hidden items** en **File name extensions**.
+:::
 
 ### Kritieke Windows-onderdelen voor Beheerders & SOC-analisten
 1. **Startup Folder (Persistence-locatie):**
@@ -57,13 +59,24 @@ Aanvallers kunnen kwaadaardige tekst, scripts of payloads verbergen in een NTFS 
    <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-1{cmd}
 2. **Controleer dat `dir` en `type` geen afwijkingen tonen:**
    <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-2{cmd}
-   * *Valkuil:* De bestandsgrootte blijft gelijk aan die van de originele tekst en `type notasecret.txt` toont de verborgen stream niet.
+
+   ::: warning Valkuil
+   De bestandsgrootte blijft gelijk aan die van de originele tekst en `type notasecret.txt` toont de verborgen stream niet.
+   :::
 3. **Inventariseer alle streams van het bestand in PowerShell:**
    <<< @/snippets/ps/windows-file-system.ps1#scenario-1-stap-1{powershell}
-   * *Resultaat:* Naast de standaard `:$DATA`-stream verschijnt nu de extra stream `secret` met zijn werkelijke grootte in bytes.
+
+   ::: info Resultaat
+   Naast de standaard `:$DATA`-stream verschijnt nu de extra stream `secret` met zijn werkelijke grootte in bytes.
+   :::
 4. **Lees de inhoud van de verborgen stream uit:**
-   <<< @/snippets/ps/windows-file-system.ps1#scenario-1-stap-2{powershell}
-   <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-3{cmd}
+   ::: code-group
+
+   <<< @/snippets/ps/windows-file-system.ps1#scenario-1-stap-2{powershell} [PowerShell]
+
+   <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-3{cmd} [CMD]
+
+   :::
 
 ### Scenario 2: Controle op Persistence & DNS-manipulatie (SOC Triage-check)
 Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controleer je onder meer deze locaties uit dit hoofdstuk:
@@ -72,7 +85,10 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
    * Open `shell:startup` (of controleer `C:\Users\<gebruiker>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`) en **Startup Apps** in Windows Instellingen.
 2. **Controleer het `hosts`-bestand op ongeautoriseerde omleidingen:**
    <<< @/snippets/cmd/windows-file-system.bat#scenario-2-stap-1{cmd}
-   * *Aandachtspunt:* Elke actieve regel zonder `#` die bekende domeinen (zoals banken, Microsoft of Google) laat verwijzen naar een onbekend IP-adres wijst op *hosts file hijacking*.
+
+   ::: tip Aandachtspunt
+   Elke actieve regel zonder `#` die bekende domeinen (zoals banken, Microsoft of Google) laat verwijzen naar een onbekend IP-adres wijst op *hosts file hijacking*.
+   :::
 3. **Controleer de `PATH`-omgevingsvariabele op ongebruikelijke mappen:**
    <<< @/snippets/cmd/windows-file-system.bat#scenario-2-stap-2{cmd}
 
@@ -83,5 +99,10 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
   * Zie `BASH.md` voor de Linux-equivalenten (`ls`, `echo $PATH`, `cat /etc/hosts`).
 * **Officiële Documentatie & Security Referenties:**
   * [Microsoft Learn: NTFS Overview](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview) — Technische documentatie over NTFS, bestandsgrootte-limieten en beveiligingsfuncties.
-  * [MITRE ATT&CK T1564.004: Hide Artifacts — NTFS File Attributes (ADS)](https://attack.mitre.org/techniques/T1564/004/) — Uitleg over hoe aanvallers Alternate Data Streams misbruiken om malware en data te verbergen.
-  * [MITRE ATT&CK T1547.001: Boot or Logon Autostart Execution — Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/) — Overzicht van persistence via de Windows Startup-map en Register-sleutels.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1564.004: Hide Artifacts — NTFS File Attributes (ADS)](https://attack.mitre.org/techniques/T1564/004/) — Uitleg over hoe aanvallers Alternate Data Streams misbruiken om malware en data te verbergen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1547.001: Boot or Logon Autostart Execution — Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/) — Overzicht van persistence via de Windows Startup-map en Register-sleutels.
+
+*[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
+*[SAM]: Security Account Manager: de lokale database met Windows-accounts en wachtwoordhashes

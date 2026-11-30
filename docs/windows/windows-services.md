@@ -17,6 +17,18 @@ Hoe Windows-services werken, hoe je ze beheert en waarom verkeerd geconfigureerd
   * **Paused vs. Stopped:** Een gepauzeerde (*Paused*) service behoudt zijn huidige statusinformatie in het geheugen voor wanneer hij wordt hervat (*Resumed*). Een gestopte (*Stopped*) service verliest alle statusinformatie en begint bij opnieuw starten helemaal "schoon".
   * **Startup Types:** *Automatic*, *Automatic (Delayed Start)* (start kort na het opstarten om de boot-snelheid te verbeteren), *Trigger Start* (sluimert totdat een specifieke gebeurtenis of service hem wekt), *Manual* en *Disabled*.
 
+De toestanden van een service en de overgangen daartussen:
+
+```mermaid
+stateDiagram-v2
+    [*] --> Stopped
+    Stopped --> Running: Start
+    Running --> Paused: Pause
+    Paused --> Running: Resume
+    Running --> Stopped: Stop
+    Paused --> Stopped: Stop
+```
+
 ### Overzicht van Belangrijke Standaard Windows Services
 
 | Display Name | Service Name | Functie |
@@ -62,7 +74,9 @@ Omdat veel Windows-services draaien met verhoogde rechten (`SYSTEM`), vormen ze 
 3. **User-Modifiable Service Path (Weak Service Permissions):**
    * Wanneer een standaardgebruiker rechten heeft om de configuratie van een bestaande service aan te passen (bijv. via `sc config` of het register), kan hij het `BinaryPathName` wijzigen zodat de service voortaan een kwaadaardig programma start.
 
-* **Voorwaarden in de praktijk:** Voor een succesvolle *Unquoted Service Path*-aanval moeten meerdere factoren samenkomen: een kwetsbaar pad met spaties, schrijfrechten op een van de tussenliggende mappen, een kwaadaardige service-binary en de mogelijkheid om de service te herstarten (of te wachten op een systeemherstart).
+::: info Voorwaarden in de praktijk
+Voor een succesvolle *Unquoted Service Path*-aanval moeten meerdere factoren samenkomen: een kwetsbaar pad met spaties, schrijfrechten op een van de tussenliggende mappen, een kwaadaardige service-binary en de mogelijkheid om de service te herstarten (of te wachten op een systeemherstart).
+:::
 
 ## Commands
 
@@ -86,7 +100,10 @@ Een praktisch stappenplan voor systeembeheerders en SOC-analisten om kwetsbare s
    * Controleer via het WMIC-commando uit stap 1 dat `C:\Program Files\my service\WindowsService1.exe` nu als kwetsbaar wordt gedetecteerd.
 3. **Demonstreer de kaping via `C:\Program.exe`:**
    <<< @/snippets/ps/services.ps1#service-lab-hijack{powershell}
-   * *Resultaat:* Bij het starten vindt Windows eerst `C:\Program.exe` vóór de spatie in `Program Files` en voert de kwaadaardige service uit in plaats van `WindowsService1.exe`. Controleer dit in **Event Viewer** (`eventvwr.msc` → *Windows Logs → Application*, EventID `0`, Source `SimpleService`).
+
+   ::: info Resultaat
+   Bij het starten vindt Windows eerst `C:\Program.exe` vóór de spatie in `Program Files` en voert de kwaadaardige service uit in plaats van `WindowsService1.exe`. Controleer dit in **Event Viewer** (`eventvwr.msc` → *Windows Logs → Application*, EventID `0`, Source `SimpleService`).
+   :::
 4. **Remediation (Het lek dichten):**
    * Open `regedit.exe` en navigeer naar `HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\MyService`.
    * Dubbelklik op de waarde **`ImagePath`** en plaats dubbele aanhalingstekens om het volledige pad naar het uitvoerbare bestand:
@@ -108,5 +125,9 @@ Een praktisch stappenplan voor systeembeheerders en SOC-analisten om kwetsbare s
   * Zie `BASH.md` voor de Linux `systemd`-equivalenten (`systemctl`).
 * **Officiële Documentatie & Security Referenties:**
   * [Microsoft Learn: Windows Services Overview](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) — Uitleg over Session Zero, `Win32OwnProcess`, `Win32ShareProcess` en de Service Control Manager.
-  * [MITRE ATT&CK T1574.009: Hijack Execution Flow — Path Interception by Unquoted Path](https://attack.mitre.org/techniques/T1574/009/) — Analyse en detectie van Unquoted Service Path-aanvallen.
-  * [MITRE ATT&CK T1543.003: Create or Modify System Process — Windows Service](https://attack.mitre.org/techniques/T1543/003/) — Overzicht van persistence en privilege escalation via Windows Services.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1574.009: Hijack Execution Flow — Path Interception by Unquoted Path](https://attack.mitre.org/techniques/T1574/009/) — Analyse en detectie van Unquoted Service Path-aanvallen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1543.003: Create or Modify System Process — Windows Service](https://attack.mitre.org/techniques/T1543/003/) — Overzicht van persistence en privilege escalation via Windows Services.
+
+*[SCM]: Service Control Manager: het onderdeel van Windows dat services beheert
+*[SMB]: Server Message Block: het protocol voor bestands- en printerdeling
+*[WMI]: Windows Management Instrumentation: het raamwerk om Windows-systemen te bevragen en te beheren

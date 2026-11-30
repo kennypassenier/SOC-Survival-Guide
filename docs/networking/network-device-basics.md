@@ -22,6 +22,18 @@ Verbindt verschillende netwerken en bepaalt de optimale route voor IP-pakketten.
 - **Bridge:** Verbindt twee LAN-segmenten.
 - **Repeater:** Versterkt elektrische signalen over lange afstanden.
 
+### Typische opbouw
+
+```mermaid
+flowchart TD
+    I["Internet"] --> FW["Firewall met NAT"]
+    FW --> R["Router<br/>default gateway"]
+    R --> SW["Layer 3 switch"]
+    SW --> V10["VLAN 10<br/>werkstations"]
+    SW --> V20["VLAN 20<br/>servers"]
+    SW --> V30["VLAN 30<br/>gasten"]
+```
+
 ## Commands
 
 ### Interface Inspectie
@@ -46,3 +58,6 @@ Wanneer een nieuw subnet (`10.10.10.0/24`) achter een interne router wordt gepla
 ::: warning Asymmetrische Routering
 Zonder statische route bereiken pakketten vanaf het nieuwe subnet de firewall wel, maar weet de firewall niet waar het antwoord heen moet. Het pakket wordt dan naar de ISP gestuurd en gaat verloren.
 :::
+
+*[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
+*[NAT]: Network Address Translation: vervangt private adressen en poorten door een publiek adres

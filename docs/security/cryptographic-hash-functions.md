@@ -53,3 +53,5 @@ Per platform staat de hash-opdracht in de referenties: [sha256sum](/scripting/ba
 
 - Vergelijk de hash van een verdacht bestand met bekende IOC's voordat je het uitvoert.
 - Een andere hash dan de officiële van de leverancier wijst op een gewijzigd bestand.
+
+*[IOC]: Indicator of Compromise: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein

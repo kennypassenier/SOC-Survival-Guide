@@ -65,3 +65,8 @@ Parameters en uitleg staan in de referenties: [icacls](/scripting/cmd#cmd-icacls
 - Onverwachte wijzigingen in rechten op systeemmappen kunnen wijzen op persistence.
 - Leden van `Administrators` of `Domain Admins` horen op een korte, bekende lijst te staan.
 - Zie [Windows Services](/windows/windows-services) voor misbruik van servicepaden en [Active Directory](/windows/active-directory-basics) voor groepsstrategie (AGDLP).
+
+*[AGDLP]: Accounts, Global groups, Domain Local groups, Permissions: de aanbevolen volgorde om rechten via groepen toe te kennen
+*[DAC]: Discretionary Access Control: de eigenaar bepaalt de rechten
+*[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
+*[RBAC]: Role-Based Access Control: rechten volgen uit functierollen

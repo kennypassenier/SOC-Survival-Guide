@@ -44,3 +44,9 @@ Parameters staan bij [tcpdump, tshark, nc & Wireshark](/scripting/bash#sh-captur
 - Een patroon van gelijke pakketten op vaste intervallen kan *beaconing* naar een C2-server zijn.
 - Ongebruikelijke DNS-queries (lange, willekeurige namen) wijzen op DNS-tunneling.
 - Gebruik [Poorten & Protocollen](/networking/ports-and-protocols) om verkeer te duiden.
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[BPF]: Berkeley Packet Filter: de syntax voor capture filters in tcpdump
+*[C2]: Command and Control: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[ICMP]: Internet Control Message Protocol: foutmeldingen en diagnose, onder andere ping

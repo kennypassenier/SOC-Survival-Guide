@@ -15,6 +15,18 @@ Asymmetrische cryptografie gebruikt een key pair: een publieke sleutel die je de
 Versleutelen doe je met de **publieke** sleutel van de ontvanger. Ondertekenen doe je met je **eigen private** sleutel.
 :::
 
+```mermaid
+sequenceDiagram
+    participant A as Verzender
+    participant B as Ontvanger
+    A->>A: Hash van het bericht berekenen
+    A->>A: Hash ondertekenen met de eigen private sleutel
+    A->>B: Bericht en handtekening
+    B->>B: Handtekening controleren met de publieke sleutel van A
+    B->>B: Eigen hash van het bericht vergelijken
+    Note over B: Gelijk: authentiek en ongewijzigd
+```
+
 ### Algoritmen
 
 | Algoritme | Gebruik | Opmerking |
@@ -52,3 +64,7 @@ Dit script probeert een reeks versleutelde bestanden te ontsleutelen met alle be
 
 - Verlopen of zelfondertekende certificaten in TLS-verkeer verdienen aandacht.
 - Een private sleutel die in een repository of op een gedeelde schijf staat, moet als gecompromitteerd worden beschouwd.
+
+*[CA]: Certificate Authority: de partij die certificaten uitgeeft en ondertekent
+*[PKI]: Public Key Infrastructure: certificaten, CA's en regels voor vertrouwen
+*[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS

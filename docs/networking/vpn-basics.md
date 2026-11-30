@@ -66,3 +66,7 @@ Bij het configureren van een tunnel tussen twee locaties:
 ::: warning Firewall Regels
 Zelfs als de tunnel op **Established** staat, zal verkeer falen als de IPsec-firewallregels op de firewall ontbreken.
 :::
+
+*[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
+*[IKE]: Internet Key Exchange: het protocol waarmee IPsec sleutels en parameters afspreekt
+*[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk

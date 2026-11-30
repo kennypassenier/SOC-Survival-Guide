@@ -32,7 +32,9 @@ flowchart TD
 
 ### De Symbiotische Relatie tussen Active Directory en DNS
 * **DNS als fundament van AD:** Domain Name System (DNS) is geen optionele extra dienst, maar diep verweven met de werking van Active Directory. Clients en Domain Controllers gebruiken DNS (specifiek DNS SRV-records) om elkaar te vinden en te authenticeren.
-* **Troubleshooting-vuistregel:** Op tijdsynchronisatieproblemen (Kerberos-tijdsverschil > 5 minuten) na, zijn **vrijwel alle storingen in Active Directory terug te voeren op een verkeerd geconfigureerde DNS**.
+::: tip Troubleshooting-vuistregel
+Op tijdsynchronisatieproblemen (Kerberos-tijdsverschil > 5 minuten) na, zijn **vrijwel alle storingen in Active Directory terug te voeren op een verkeerd geconfigureerde DNS**.
+:::
 
 ### Active Directory Groepen & Best Practice: AGDLP
 
@@ -74,7 +76,11 @@ Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdo
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-1{powershell}
 2. **Promoveer de server tot Domain Controller van een nieuw forest:**
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-2{powershell}
-   * Voer tweemaal het DSRM-herstelwachtwoord in (`P@ssw0rd!`). De server herstart hierna automatisch (dit duurt tot 5 minuten).
+   * Voer tweemaal het DSRM-herstelwachtwoord in. De server herstart hierna automatisch (dit duurt tot 5 minuten).
+
+   ::: warning Alleen voor de lab-omgeving
+   In de oefening is het wachtwoord `P@ssw0rd!`. Gebruik dat nooit buiten een lab: kies in productie een sterk, uniek DSRM-wachtwoord en bewaar het veilig.
+   :::
 3. **Verifieer na herstart de domeinconfiguratie:**
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-3{powershell}
    * Controleer de `DistinguishedName` (`DC=legionofdoom,DC=local`) en controleer of de DNS- en AD-services draaien.
@@ -97,4 +103,11 @@ Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveili
 * **Officiële Documentatie & Security Referenties:**
   * [Microsoft Learn: Active Directory Domain Services Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) — Officiële documentatie over Forests, Domeinen, Schema's en Global Catalogs.
   * [Microsoft Learn: Active Directory PowerShell Module](https://learn.microsoft.com/en-us/powershell/module/activedirectory/) — Volledige cmdlet-referentie voor AD-beheer en automatisering.
-  * [MITRE ATT&CK TA0006 / TA0007: Active Directory Discovery & Credential Access](https://attack.mitre.org/) — Overzicht van hoe SOC-analisten verdachte AD-enumeratie (zoals massale `Get-ADUser` / `Get-ADGroupMember`-queries) herkennen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK TA0006 / TA0007: Active Directory Discovery & Credential Access](https://attack.mitre.org/) — Overzicht van hoe SOC-analisten verdachte AD-enumeratie (zoals massale `Get-ADUser` / `Get-ADGroupMember`-queries) herkennen.
+
+*[AGDLP]: Accounts, Global groups, Domain Local groups, Permissions: de aanbevolen volgorde om rechten via groepen toe te kennen
+*[DC]: Domain Controller: de server die authenticatie en de AD-database beheert
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[DSRM]: Directory Services Restore Mode: de herstelmodus van een domain controller, met een eigen wachtwoord
+*[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
+*[OU]: Organizational Unit: een container in Active Directory waaraan beleid kan worden gekoppeld

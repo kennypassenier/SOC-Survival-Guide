@@ -52,11 +52,11 @@ Als pingen op IP werkt maar op naam niet, ligt het probleem bij de DNS-configura
 ## Scenarios
 
 ### Geen Internet (Linux)
-1. **IP Check:** `ip a` (Heb ik een adres?)
-2. **Gateway Check:** `ip route` (Is de gateway bekend?)
-3. **Ping Gateway:** `ping <gateway-ip>` (Is de router bereikbaar?)
-4. **Ping Extern IP:** `ping 8.8.8.8` (Werkt internet?)
-5. **Ping Naam:** `ping google.com` (Werkt DNS?)
+- [ ] **1. IP Check:** `ip a` (Heb ik een adres?)
+- [ ] **2. Gateway Check:** `ip route` (Is de gateway bekend?)
+- [ ] **3. Ping Gateway:** `ping <gateway-ip>` (Is de router bereikbaar?)
+- [ ] **4. Ping Extern IP:** `ping 8.8.8.8` (Werkt internet?)
+- [ ] **5. Ping Naam:** `ping google.com` (Werkt DNS?)
 
 ### DHCP & DNS op pfSense
 - **DHCP Server:** Controleer of de pool groot genoeg is en de juiste gateway/DNS meegeeft.
@@ -70,3 +70,10 @@ Als verbindingen tussen locaties wegvallen:
 ::: tip DNS Search Domain
 Door een `search` domein toe te voegen in `/etc/resolv.conf` (bijv. `search bedrijf.local`), kun je servers bereiken via hun korte naam (`FILESERVER`) in plaats van de volledige FQDN.
 :::
+
+*[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
+*[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen
+*[FQDN]: Fully Qualified Domain Name: de volledige naam, zoals www.voorbeeld.be
+*[VLAN]: Virtual LAN: een logische scheiding van een netwerk op layer 2
+*[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk

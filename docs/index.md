@@ -14,7 +14,7 @@ hero:
       link: /networking/osi-model
     - theme: alt
       text: Poorten & Protocollen
-      link: /networking/Ports_and_Protocols
+      link: /networking/ports-and-protocols
 
 features:
   - title: CLI Referentie
@@ -53,3 +53,5 @@ features:
 | Wat doet dit pakket op de lijn? | [OSI-model](/networking/osi-model) en [TCP/IP-model](/networking/tcp-ip-model) |
 | Is een service of bestand verdacht? | [Windows Services](/windows/windows-services), [File System](/windows/windows-file-system-basics) |
 | Hoe verifieer ik een bestandshash? | [Hash Functions](/security/cryptographic-hash-functions) |
+
+*[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk
