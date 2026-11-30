@@ -21,8 +21,12 @@
   },
   "homepage": "https://github.com/kennypassenier/SOC-Survival-Guide#readme",
   "devDependencies": {
+    "markdown-it-abbr": "^2.0.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "markdown-it-task-lists": "^2.1.1",
     "mermaid": "^11.4.1",
     "vitepress": "^1.6.4",
+    "vitepress-plugin-group-icons": "^1.8.2",
     "vitepress-plugin-mermaid": "^2.0.17"
   }
 }

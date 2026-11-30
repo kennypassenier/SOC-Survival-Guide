@@ -1,5 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
+import taskLists from 'markdown-it-task-lists'
+import abbr from 'markdown-it-abbr'
+import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 
 const repo = 'https://github.com/kennypassenier/SOC-Survival-Guide'
 
@@ -16,6 +19,17 @@ const cliSidebar = {
 
 export default withMermaid({
     ...defineConfig({
+    vite: {
+        plugins: [groupIconVitePlugin({
+            customIcon: {
+                powershell: 'vscode-icons:file-type-powershell',
+                bash: 'vscode-icons:file-type-shell',
+                linux: 'logos:linux-tux',
+                cmd: 'vscode-icons:file-type-bat'
+            }
+        })],
+        optimizeDeps: { include: ['mermaid > fastdom', 'mermaid > fastdom/extensions/fastdom-promised.js'] }
+    },
     title: 'SOC Survival Guide',
     description: 'Naslagwerk voor de SOC-analist: CLI-referenties, netwerkmodellen, Windows, Linux en security.',
     lang: 'nl-NL',
@@ -26,6 +40,12 @@ export default withMermaid({
     sitemap: { hostname: 'https://kennypassenier.github.io/SOC-Survival-Guide/' },
 
     markdown: {
+        math: true,
+        config: (md) => {
+            md.use(taskLists, { enabled: true })
+            md.use(abbr)
+            md.use(groupIconMdPlugin)
+        },
         lineNumbers: true,
         image: { lazyLoading: true },
         container: {
