@@ -73,6 +73,7 @@ Het lokaal beperken van gebruikersrechten op een losstaand werkstation en het di
      * *System* → **Prevent access to registry editing tools** (`Enabled`)
      * *Windows Components → File Explorer* → **Remove Security tab** (`Enabled`)
 2. **Pas het lokale beleid onmiddellijk toe:**
+
    <<< @/snippets/ps/windows-group-policy.ps1#scenario-1-stap-1{powershell}
 3. **Valideer dat de beperkingen actief zijn:**
    * Probeer `regedit` of `control` te starten vanuit een prompt; Windows blokkeert beide tools met een melding dat deze door de systeembeheerder zijn uitgeschakeld.
@@ -85,6 +86,7 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
    * Open **Group Policy Management (`gpmc.msc`)**, klik met rechts op **Default Domain Policy → Edit**, navigeer naar *User Configuration → Policies → Administrative Templates → Control Panel* en zet dezelfde instelling op **Disabled** (staat toegang expliciet toe; *Not configured* zou de lokale instelling ongemoeid laten).
    * Voer `gpupdate /force` en `gpresult /Z` uit: de **Default Domain Policy** overschrijft de Local GPO, waardoor het Configuratiescherm weer toegankelijk is.
 2. **Bouw een geneste OU-structuur met een algemene en een uitzonderings-GPO:**
+
    <<< @/snippets/ps/windows-group-policy.ps1#scenario-2-stap-1{powershell}
    * **Bovenliggende OU (`Cybrary`):** Maak en koppel via *Create a GPO in this domain, and Link it here...* de GPO **`Cybrary-All-Desktops`**, en zet onder *Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update* de optie **Configure Automatic Updates** op **Enabled**.
    * **Geneste sub-OU (`Engineering`):** Maak en koppel op de OU `Engineering` de GPO **`Disable-Windows-Update`** en zet **Configure Automatic Updates** op **Disabled**.

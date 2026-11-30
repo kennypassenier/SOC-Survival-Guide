@@ -93,12 +93,15 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 Een praktisch stappenplan voor systeembeheerders en SOC-analisten om kwetsbare servicepaden op te sporen, de werking van de exploit te begrijpen en het lek te dichten:
 
 1. **Scan het systeem op kwetsbare, automatisch startende services zonder aanhalingstekens:**
+
    <<< @/snippets/cmd/windows-services.bat#scenario-1-stap-1{cmd}
    *(Of in PowerShell met `Get-CimInstance Win32_Service`).*
 2. **Simuleer een kwetsbare service (`MyService`) in een labomgeving:**
+
    <<< @/snippets/ps/services.ps1#service-lab-setup{powershell}
    * Controleer via het WMIC-commando uit stap 1 dat `C:\Program Files\my service\WindowsService1.exe` nu als kwetsbaar wordt gedetecteerd.
 3. **Demonstreer de kaping via `C:\Program.exe`:**
+
    <<< @/snippets/ps/services.ps1#service-lab-hijack{powershell}
 
    ::: info Resultaat
@@ -112,6 +115,7 @@ Een praktisch stappenplan voor systeembeheerders en SOC-analisten om kwetsbare s
 
 ### Scenario 2: Vastgelopen of Verdachte Services Onderzoeken
 1. **Controleer welke automatische services onverwacht niet draaien:**
+
    <<< @/snippets/ps/services.ps1#service-auto-not-running{powershell}
 2. **Inspecteer de afhankelijkheden en herstelinstellingen:**
    * Open `services.msc`, klik met rechts op de betreffende service → **Properties**.

@@ -115,6 +115,7 @@ Haalt de status, interne servicenaam (`Name`) en weergavenaam (`DisplayName`) op
 * **Modernere PowerShell-alternatieven voor Service-paden (zonder WMIC):**
   * In **PowerShell 7 (`pwsh`)** bevat `Get-Service` wél direct de eigenschap `BinaryPathName`: `Get-Service | Select-Object Name, StartType, BinaryPathName`.
   * In **alle Windows PowerShell-versies** is `Get-CimInstance Win32_Service` de moderne opvolger van `wmic service`:
+
 <<< @/snippets/ps/services.ps1#service-unquoted-path{powershell}
   * **Windows CMD:** `sc qc <servicenaam>` (*Query Config*) toont direct het `BINARY_PATH_NAME` en de `SERVICE_START_NAME` van een specifieke service.
 :::

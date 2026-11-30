@@ -56,14 +56,17 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 Aanvallers kunnen kwaadaardige tekst, scripts of payloads verbergen in een NTFS Alternate Data Stream zonder dat de bestandsgrootte in Verkenner of `dir` verandert. Zo maak en analyseer je een ADS:
 
 1. **Maak een regulier bestand aan en koppel een verborgen stream in CMD:**
+
    <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-1{cmd}
 2. **Controleer dat `dir` en `type` geen afwijkingen tonen:**
+
    <<< @/snippets/cmd/windows-file-system.bat#scenario-1-stap-2{cmd}
 
    ::: warning Valkuil
    De bestandsgrootte blijft gelijk aan die van de originele tekst en `type notasecret.txt` toont de verborgen stream niet.
    :::
 3. **Inventariseer alle streams van het bestand in PowerShell:**
+
    <<< @/snippets/ps/windows-file-system.ps1#scenario-1-stap-1{powershell}
 
    ::: info Resultaat
@@ -84,12 +87,14 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
 1. **Controleer de gebruikers-Startup-map op verdachte scripts (`.bat`, `.vbs`, `.exe`):**
    * Open `shell:startup` (of controleer `C:\Users\<gebruiker>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup`) en **Startup Apps** in Windows Instellingen.
 2. **Controleer het `hosts`-bestand op ongeautoriseerde omleidingen:**
+
    <<< @/snippets/cmd/windows-file-system.bat#scenario-2-stap-1{cmd}
 
    ::: tip Aandachtspunt
    Elke actieve regel zonder `#` die bekende domeinen (zoals banken, Microsoft of Google) laat verwijzen naar een onbekend IP-adres wijst op *hosts file hijacking*.
    :::
 3. **Controleer de `PATH`-omgevingsvariabele op ongebruikelijke mappen:**
+
    <<< @/snippets/cmd/windows-file-system.bat#scenario-2-stap-2{cmd}
 
 ## References

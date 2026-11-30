@@ -1,6 +1,7 @@
 /* Bredere layout: meer ruimte voor content en inhoudsopgave */
 :root {
-    --vp-layout-max-width: 2000px;
+    /* Gelijk aan de vensterbreedte: een vaste waarde boven de schermbreedte laat de sidebar en titelbalk krimpen */
+    --vp-layout-max-width: 100vw;
     --vp-sidebar-width: 280px;
 }
 

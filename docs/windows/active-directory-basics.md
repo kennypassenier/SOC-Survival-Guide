@@ -73,8 +73,10 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdoom.local`) inclusief DNS op een schone Windows Server:
 
 1. **Installeer de AD DS-rol en beheertools:**
+
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-1{powershell}
 2. **Promoveer de server tot Domain Controller van een nieuw forest:**
+
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-2{powershell}
    * Voer tweemaal het DSRM-herstelwachtwoord in. De server herstart hierna automatisch (dit duurt tot 5 minuten).
 
@@ -82,6 +84,7 @@ Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdo
    In de oefening is het wachtwoord `P@ssw0rd!`. Gebruik dat nooit buiten een lab: kies in productie een sterk, uniek DSRM-wachtwoord en bewaar het veilig.
    :::
 3. **Verifieer na herstart de domeinconfiguratie:**
+
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-3{powershell}
    * Controleer de `DistinguishedName` (`DC=legionofdoom,DC=local`) en controleer of de DNS- en AD-services draaien.
 
@@ -89,6 +92,7 @@ Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdo
 Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveiligingsgroepen:
 
 1. **Via PowerShell (snel en reproduceerbaar):**
+
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-2-stap-1{powershell}
 2. **Via Active Directory Users and Computers (`dsa.msc`):**
    * Start `dsa.msc`, klik met rechts op het domein (`superfriends.local`) → **New → Organizational Unit** (`Hall of Justice`).

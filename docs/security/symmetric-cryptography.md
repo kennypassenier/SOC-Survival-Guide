@@ -61,27 +61,33 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 Dit stappenplan laat zien hoe twee lokale gebruikers (`cybrary` en `john`) een sleutel uitwisselen, binaire encryptie uitvoeren en Base64 gebruiken voor transport:
 
 1. **Genereer en codeer de geheime sleutel (als `cybrary`):**
+
    <<< @/snippets/bash/symmetric.sh#sym-lab-step1{bash}
 
    ::: tip Aandachtspunt
    Omdat het sturen van de sleutel via onversleutelde e-mail gebeurt, illustreert dit direct het **key distribution**-probleem uit de theorie.
    :::
 2. **Wissel naar de ontvanger, ontvang en decodeer de sleutel (als `john`):**
+
    <<< @/snippets/bash/symmetric.sh#sym-lab-step2{bash}
    * Open bericht `1`, kopieer uitsluitend de Base64-tekst uit de berichttekst en sluit af met `exit`.
    * Sla de tekst op en decodeer deze terug naar het sleutelbestand:
-<<< @/snippets/bash/symmetric.sh#sym-lab-step2-decode{bash}
+
+   <<< @/snippets/bash/symmetric.sh#sym-lab-step2-decode{bash}
 3. **Versleutel een geheim bericht en verstuur het (als `john`):**
+
    <<< @/snippets/bash/symmetric.sh#sym-lab-step3{bash}
 
    ::: warning Valkuil
    `message.enc` bevat ruwe binaire data (*gibberish*). Als je dit zonder `base64` probeert te kopiëren of te mailen, raakt het bestand beschadigd en mislukt de decryptie.
    :::
 4. **Ontvang, decodeer en ontsleutel het bericht (terug als `cybrary`):**
+
    <<< @/snippets/bash/symmetric.sh#sym-lab-step4{bash}
    * Open bericht `2`, kopieer de Base64-payload uit de berichttekst en typ `exit`.
    * Decodeer eerst van Base64 naar binair, en ontsleutel daarna met de oorspronkelijke sleutel:
-<<< @/snippets/bash/symmetric.sh#sym-lab-step4-decode{bash}
+
+   <<< @/snippets/bash/symmetric.sh#sym-lab-step4-decode{bash}
 
 ## References
 

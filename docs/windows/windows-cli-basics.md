@@ -43,30 +43,37 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 Wanneer je op een Windows-systeem snel specifieke bestanden in een diepe mappenstructuur wilt opsporen zonder Verkenner te gebruiken:
 
 1. **Genereer een kale lijst van alle paden en submappen:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-1-stap-1{cmd}
 2. **Filter de uitvoer stapsgewijs met `findstr`:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-1-stap-2{cmd}
 
    ::: warning Valkuil
    Vergeet niet dat `findstr` hoofdlettergevoelig is; gebruik `findstr /i` als bestandsnamen hoofdletters kunnen bevatten.
    :::
 3. **Tel het aantal gevonden overeenkomsten met `find /c`:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-1-stap-3{cmd}
 
 ### Scenario 2: Lokale Systeem- & Netwerkverkenning (Triage / Red Team "Living off the Land")
 Een gestandaardiseerd overzicht om een Windows-host snel in kaart te brengen met uitsluitend ingebouwde CMD-tools:
 
 1. **Controleer gebruikersidentiteit en systeemdetails:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-2-stap-1{cmd}
 2. **Inventariseer lokale gebruikers, groepen, wachtwoordbeleid en gedeelde mappen:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-2-stap-2{cmd}
 
    ::: tip Aandachtspunt
    Let bij `net share` op standaard administratieve shares (`C$`, `IPC$`, `ADMIN$`) én eventuele niet-standaard shares die door beheerders zijn aangemaakt.
    :::
 3. **Controleer actieve processen, services en netwerkverbindingen:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-2-stap-3{cmd}
 4. **Voer lokale netwerkdiscovery uit op het actieve subnet:**
+
    <<< @/snippets/cmd/windows-cli-basics.bat#scenario-2-stap-4{cmd}
 
 ## References
