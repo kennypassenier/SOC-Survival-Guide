@@ -1,7 +1,7 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 3 (Loops en spanning tree). Drie switches in een driehoek, h1 aan sw1
+// Gemeten: module 3 (Loops en spanning tree). Drie switches in een driehoek, h1 aan sw1
 // en h2 aan sw3. De Linux-bridge draait klassieke STP (802.1D): twee keer 15 s forward delay. Tijden zijn gemeten.
 
 const port = (id: string, device: string, rows: string[][]) => table(id, device, 'Poortstatus', 'port', ['Poort', 'Toestand'], rows)
@@ -90,5 +90,5 @@ export const stp: Scenario = {
         { tone: 'hop', title: 'STP snijdt de lus door op één plek.', text: 'De laagste prioriteit wordt root. Eén poort gaat op blocking en ligt als reserve klaar.' },
         { tone: 'nat', title: 'Klassiek STP is traag.', text: 'Een nieuwe poort doorloopt listening en learning, elk 15 seconden. RSTP op echte switches doet het sneller.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 3. Gemeten op 26 november 2026.'
+    source: 'Gemeten op 26 november 2026.'
 }

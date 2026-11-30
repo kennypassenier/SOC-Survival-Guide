@@ -55,7 +55,7 @@ Sommige symptomen wijzen meteen naar een plek. Dit is een snelle gids; de beslis
 ## References
 
 * **Interne referenties:** [Network troubleshooting](/networking/network-troubleshooting-basics), [OSI-model](/networking/osi-model), [Packet capture](/tools/packet-capture).
-* **Bron:** de cursus *Netwerken met Linux*, module 9 (waarnemen en troubleshooten) en de eindopdracht (storing zoeken met alleen waarnemen).
+* **Werkwijze:** van beneden naar boven, één laag tegelijk, en alleen waarnemen tot je kunt aanwijzen waar de fout zit.
 
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[BGP]: Border Gateway Protocol: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179

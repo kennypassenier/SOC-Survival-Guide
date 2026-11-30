@@ -11,7 +11,7 @@ Hoe een tunnel een pakket in een pakket pakt, wat je er van buiten van ziet en w
 ### Onderlaag en overlay
 Een tunnel werkt over een bestaand netwerk.
 
-- **Onderlaag:** het netwerk waar de tunnel overheen loopt. De twee routers moeten elkaar bereiken (in de cursus `10.150.1.0/30` en `10.150.2.0/30`, met een router in het midden die zich gedraagt als het internet).
+- **Onderlaag:** het netwerk waar de tunnel overheen loopt. De twee routers moeten elkaar bereiken (hier `10.150.1.0/30` en `10.150.2.0/30`, met een router in het midden die zich gedraagt als het internet).
 - **Overlay:** het netwerk dat je eroverheen legt, hier de tunnel `wg0` met `10.200.0.0/30`. Voor de hosts lijkt het of de twee LAN's één router verder liggen.
 
 Zonder tunnel gaat een pakket naar een privé-adres verloren: het internet kent `10.102.0.0/24` niet en gooit het weg, zonder melding (een unreachable zou naar een privé-adres moeten). De onderlaag werkt dus wel, maar alleen tussen de routers zelf. Precies wat een tunnel nodig heeft.
@@ -82,7 +82,7 @@ Een tunnel voegt bytes toe, en zo wordt de grootste pakketgrootte kleiner dan 15
 
 * **Interne referenties:** [VPN-basics](/networking/vpn-basics), [MTU & MSS](/networking/mtu-and-mss), [Routering](/networking/routing-basics) en [Firewalls](/security/firewall-basics).
 * **Standaarden:** [RFC 7296: IKEv2](https://datatracker.ietf.org/doc/html/rfc7296), [RFC 4303: ESP](https://datatracker.ietf.org/doc/html/rfc4303), [RFC 7348: VXLAN](https://datatracker.ietf.org/doc/html/rfc7348) en het [WireGuard-protocol](https://www.wireguard.com/protocol/).
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, module 8 (VXLAN), Advanced A7 (WireGuard) en A9 (IPsec); strongSwan 6.0.1, Debian 13, gemeten op 25 en 26 november 2026.
+* **Meetgegevens:** WireGuard, IPsec en VXLAN; strongSwan 6.0.1, Debian 13, gemeten op 25 en 26 november 2026.
 
 *[SA]: Security Association: de afgesproken sleutels en algoritmen voor één richting of één tunnel.
 *[SPI]: Security Parameter Index: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken.

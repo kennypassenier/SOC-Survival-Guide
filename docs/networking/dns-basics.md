@@ -99,7 +99,7 @@ De commando's met parameters staan in de referenties:
 
 ## SOC use
 
-Dit deel is een aanvulling op de cursus; de cursus behandelt de werking, niet de detectie.
+Dit deel is een aanvulling en niet gemeten: het gaat over detectie, niet over de werking.
 
 - **Het DNS-log vertelt wat een host probeert te bereiken**, nog voor er een verbinding is. Een alert op een IP-adres is zwakker dan een alert op de naam die erachter zat.
 - **Veel `NXDOMAIN`-antwoorden van één host** passen bij malware die willekeurig gegenereerde domeinnamen probeert (DGA) om haar C2-server te vinden.
@@ -112,7 +112,7 @@ Dit deel is een aanvulling op de cursus; de cursus behandelt de werking, niet de
 
 * **Interne referenties:** [DHCP](/networking/dhcp-basics), [Ports & protocols](/networking/ports-and-protocols), [Packet capture](/tools/packet-capture) en [Troubleshooting per laag](/networking/troubleshooting-by-layer).
 * **Standaarden:** [RFC 1035: Domain Names](https://datatracker.ietf.org/doc/html/rfc1035) en [RFC 2308: negatieve caching, met NODATA](https://datatracker.ietf.org/doc/html/rfc2308).
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, module 12 en 12c (dnsmasq 2.91, dig 9.20, Debian 13, gemeten op 26 november 2026).
+* **Meetgegevens:** dnsmasq 2.91, dig 9.20, Debian 13, gemeten op 26 november 2026.
 
 *[DGA]: Domain Generation Algorithm: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden.
 

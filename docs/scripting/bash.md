@@ -302,6 +302,8 @@ Gereedschap om per laag te zien wat er op een Linux-host of -router gebeurt: tab
 | `bridge vlan show` | VLAN's per poort. |
 | `ip route get <adres>` | Welke route en welk bronadres de kernel kiest. Toont ook een geleerde pad-MTU. |
 | `ip -s link show <interface>` | Tellers met fouten en drops. |
+| `ip monitor route` | Toont routewijzigingen live, met `Deleted` bij een verdwenen route. Handig om te zien hoe snel een route na een storing wordt vervangen. |
+| `ss -tlnp` | Luisterende TCP-sockets: `-t` TCP, `-l` listening, `-n` numeriek, `-p` proces. Laat zien of een dienst luistert en op welk adres. |
 
 <<< @/snippets/bash/netdiag.sh#netdiag-l2{bash}
 

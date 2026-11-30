@@ -21,7 +21,7 @@ Een router (of een host) kiest per pakket de **meest specifieke route** die bij 
 Zonder routes kennen routers alleen hun eigen kabels (*directly connected*). Met statische routes of OSPF leren ze ook de netwerken erachter.
 
 ### OSPF in vijf stappen
-OSPF is een *link-state*-protocol: elke router beschrijft zijn eigen kabels en kosten in een **LSA** (*link-state advertisement*), de routers wisselen die uit tot ze allemaal dezelfde database hebben, en elke router rekent daaruit zelf de kortste weg uit. Dit werkt in de cursus met FRR: `ospfd` rekent, `zebra` zet de routes in de kernel.
+OSPF is een *link-state*-protocol: elke router beschrijft zijn eigen kabels en kosten in een **LSA** (*link-state advertisement*), de routers wisselen die uit tot ze allemaal dezelfde database hebben, en elke router rekent daaruit zelf de kortste weg uit. Dit werkt met FRR: `ospfd` rekent, `zebra` zet de routes in de kernel.
 
 Een buur doorloopt vaste toestanden voor hij voor routes wordt gebruikt:
 
@@ -54,7 +54,7 @@ Een router kan meerdere routes naar dezelfde bestemming kennen. Hij kiest de rou
 Een statische route (afstand 1) wint dus van OSPF (110), ook als ze naar dezelfde buur wijst. De OSPF-route blijft in de RIB staan als reserve en komt terug in de kernel zodra de statische route weg is. Op Cisco gelden dezelfde getallen. In `show ip route` betekent `O>*` een OSPF-route die gekozen (`>`) en in de kernel gezet (`*`) is.
 
 ### Wat gebeurt er als een kabel breekt?
-In de cursus stonden drie routers op een rij. Na een breuk verdwenen de routes naar de kabel en de loopback van de overkant uit de tabel van r1, met twee `Deleted`-regels in `ip monitor route`. Een andere weg was er niet. Na het herstel kwamen ze terug: de kabelroute na ongeveer 5 seconden, de loopback na ongeveer 15 seconden, omdat die pas telt als de buren weer op `Full` staan. Had het lab een ring gehad, dan was direct na de `Deleted`-regels de route via de andere weg verschenen.
+In de meting stonden drie routers op een rij. Na een breuk verdwenen de routes naar de kabel en de loopback van de overkant uit de tabel van r1, met twee `Deleted`-regels in `ip monitor route`. Een andere weg was er niet. Na het herstel kwamen ze terug: de kabelroute na ongeveer 5 seconden, de loopback na ongeveer 15 seconden, omdat die pas telt als de buren weer op `Full` staan. Had er een ring gestaan, dan was direct na de `Deleted`-regels de route via de andere weg verschenen.
 
 ## Redundante gateway: VRRP
 Een host heeft één gateway. Valt die router uit, dan is het netwerk weg. Met VRRP (*Virtual Router Redundancy Protocol*) delen twee routers één **virtueel adres** en een **virtueel MAC-adres** (`00:00:5e:00:01:<groep>`). De router met de hoogste prioriteit is de **Master** en beantwoordt ARP voor dat adres. De andere is **Backup**. De Master stuurt elke seconde een advertisement naar `224.0.0.18`. Hoort de Backup 3,6 seconden niets (de *Master Down Interval*: drie maal het interval plus een stukje afhankelijk van de prioriteit), dan neemt hij over en stuurt een **gratuitous ARP** zodat de switch het virtuele MAC achter de nieuwe poort leert. De client hoeft niets te veranderen: zijn ARP-tabel bevat nog steeds hetzelfde MAC.
@@ -82,7 +82,7 @@ De commando's met parameters staan in de referenties:
 
 * **Interne referenties:** [BGP & het internet](/networking/bgp-and-the-internet), [MTU & MSS](/networking/mtu-and-mss), [Netwerkapparatuur](/networking/network-device-basics) en [IP-adressering](/networking/ip-addressing-basics).
 * **Standaarden:** [RFC 2328: OSPF versie 2](https://datatracker.ietf.org/doc/html/rfc2328) en [RFC 5798: VRRP versie 3](https://datatracker.ietf.org/doc/html/rfc5798).
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, module 5 tot en met 7 (FRR 10.3, VRRPv3, Debian 13, gemeten op 26 november 2026).
+* **Meetgegevens:** FRR 10.3, VRRPv3, Debian 13, gemeten op 26 november 2026.
 
 *[RIB]: Routing Information Base: de tabel met alle routes die een router kent, ook de routes die hij niet kiest.
 *[FIB]: Forwarding Information Base: de routes die de router daadwerkelijk gebruikt om pakketten door te sturen.

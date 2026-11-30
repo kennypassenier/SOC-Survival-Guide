@@ -70,7 +70,7 @@ tshark -r bgp-start.pcap -Y 'tcp.flags.syn == 1 || tcp.flags.reset == 1 || bgp' 
   -T fields -e frame.number -e frame.time_relative -e ip.src -e tcp.srcport -e tcp.dstport -e tcp.flags.str -e bgp.type
 ```
 
-De uitvoer in de cursus begon met een SYN naar poort 179 en een RST+ACK (er luisterde niemand), en 5 seconden later de TCP-opbouw, een OPEN (1), een KEEPALIVE (4) en een UPDATE (2). Zo lees je een protocol aan de kabel: eerst TCP, dan de berichten in hun volgorde. Wat een capture niet laat zien, zijn toestanden: die bestaan alleen in het programma (bij BGP in `bgpd`), niet op de kabel.
+De uitvoer begon met een SYN naar poort 179 en een RST+ACK (er luisterde niemand), en 5 seconden later de TCP-opbouw, een OPEN (1), een KEEPALIVE (4) en een UPDATE (2). Zo lees je een protocol aan de kabel: eerst TCP, dan de berichten in hun volgorde. Wat een capture niet laat zien, zijn toestanden: die bestaan alleen in het programma (bij BGP in `bgpd`), niet op de kabel.
 
 ## Commands
 
@@ -100,7 +100,6 @@ De commando's met parameters staan in de referentie:
 ## References
 
 * **Interne referenties:** [Wireshark](/tools/wireshark-basics), [Nmap](/tools/nmap-basics), [DHCP](/networking/dhcp-basics), [DNS](/networking/dns-basics), [BGP](/networking/bgp-and-the-internet) en [Troubleshooting per laag](/networking/troubleshooting-by-layer).
-* **Bron:** de cursus *Netwerken met Linux*, module 10 (captures analyseren) en de metingen in de overige modules.
 
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[BGP]: Border Gateway Protocol: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179

@@ -35,7 +35,7 @@ Het patroon is kenmerkend:
 - **`tracepath` komt niet voorbij** de router vóór de smalle link.
 - **De teller van de firewallregel loopt op**: bewijs dat er meldingen werden verstuurd en weggegooid.
 
-Herstel je de regel, dan komt de melding weer aan, leert de afzender de MTU en loopt de overdracht weer (in de cursus 72,6 Gbit/s). Meer dan de weggevallen melding hoefde niet te veranderen.
+Herstel je de regel, dan komt de melding weer aan, leert de afzender de MTU en loopt de overdracht weer (in de meting 72,6 Gbit/s). Meer dan de weggevallen melding hoefde niet te veranderen.
 
 ### Tunnels maken het pad smaller
 Een tunnel voegt bytes toe en zo wordt de grootste pakketgrootte kleiner dan 1500.
@@ -48,7 +48,7 @@ Een tunnel voegt bytes toe en zo wordt de grootste pakketgrootte kleiner dan 150
 Zie [Tunnels](/networking/tunnels-basics).
 
 ### MSS-clamping
-Een alternatief voor het hopen op een ICMP-melding is **MSS-clamping**. h1 en h2 vragen allebei MSS 1460. Een router die de MTU van het pad kent, zet die waarde in de SYN op de MTU min 40: in de cursus 1380 voor een pad met MTU 1420. Daarna sturen h1 en h2 segmenten van hoogstens 1380 bytes data, dus pakketten van 1420 bytes, die door de tunnel passen. De overdracht slaagt zonder dat een melding nodig is: de teller van de drop-regel bleef op 0. Klopt de MTU van de route niet, dan helpt de regel niet.
+Een alternatief voor het hopen op een ICMP-melding is **MSS-clamping**. h1 en h2 vragen allebei MSS 1460. Een router die de MTU van het pad kent, zet die waarde in de SYN op de MTU min 40: in de meting 1380 voor een pad met MTU 1420. Daarna sturen h1 en h2 segmenten van hoogstens 1380 bytes data, dus pakketten van 1420 bytes, die door de tunnel passen. De overdracht slaagt zonder dat een melding nodig is: de teller van de drop-regel bleef op 0. Klopt de MTU van de route niet, dan helpt de regel niet.
 
 ::: warning ICMP niet blind droppen
 Een firewall die alle ICMP weggooit, breekt Path MTU Discovery. Laat in elk geval `destination unreachable` (type 3, code 4) en `time exceeded` door.
@@ -89,7 +89,7 @@ De commando's met parameters staan in de referenties:
 
 * **Interne referenties:** [Tunnels](/networking/tunnels-basics), [Network troubleshooting](/networking/network-troubleshooting-basics), [Troubleshooting per laag](/networking/troubleshooting-by-layer) en [Packet capture](/tools/packet-capture).
 * **Standaarden:** [RFC 1191: Path MTU Discovery](https://datatracker.ietf.org/doc/html/rfc1191) en [RFC 4821: Packetization Layer PMTUD](https://datatracker.ietf.org/doc/html/rfc4821).
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, module 11 en Advanced A10 (Debian 13, gemeten op 25 en 26 november 2026).
+* **Meetgegevens:** Debian 13, gemeten op 25 en 26 november 2026.
 
 *[MTU]: Maximum Transmission Unit: de grootste pakketgrootte die een link kan dragen.
 *[MSS]: Maximum Segment Size: de grootste hoeveelheid TCP-data in één segment.

@@ -1,6 +1,6 @@
 import type { LabStep } from './wizard-types'
 
-// Bron: de cursus "Netwerken met Linux", stap 1b (De reis van een pakket). Een ping van h1 naar h4 in 30 stappen.
+// Gemeten: stap 1b (De reis van een pakket). Een ping van h1 naar h4 in 30 stappen.
 export const labSteps: LabStep[] = [
     {
         "id": 1,

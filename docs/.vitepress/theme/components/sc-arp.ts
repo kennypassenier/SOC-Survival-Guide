@@ -1,12 +1,12 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Eigen uitwerking voor de kennisbank. De ARP- en MAC-tabellen en de korte MAC-namen (aaaa, ee01) komen uit de cursus
-// "Netwerken met Linux" (module 1 en stap 1b). De aanvallen zelf staan nog niet in de cursus (S2 is gepland).
+// Eigen uitwerking voor de kennisbank. De ARP- en MAC-tabellen en de korte MAC-namen (aaaa, ee01) komen.
+// De aanvallen zelf zijn niet gemeten.
 
 const steps = [
     step(1, 'Normaal', 'ARP vertrouwt iedereen',
-        'In het netwerk van de cursus praat h1 (.11, aaaa) met de gateway r1 (.1, ee01) via sw1. Naast h1 hangt h2 (.12, bbbb) en op dezelfde switch hangt h3 (.13, cccc). ARP heeft geen authenticatie: wie een antwoord stuurt, wordt geloofd. Alle tabellen zijn nog leeg.',
+        'In dit netwerk praat h1 (.11, aaaa) met de gateway r1 (.1, ee01) via sw1. Naast h1 hangt h2 (.12, bbbb) en op dezelfde switch hangt h3 (.13, cccc). ARP heeft geen authenticatie: wie een antwoord stuurt, wordt geloofd. Alle tabellen zijn nog leeg.',
         'Beginstand: niemand heeft iets geleerd. De volgende twee stappen zijn gewoon ARP.',
         { active: ['h1'], notes: [note('h3', ['dit is de aanvaller', 'cccc, .13'], 'ignore')] }),
     step(2, 'Normaal', 'h1 vraagt wie 10.10.0.1 is',
@@ -91,5 +91,5 @@ export const arpSpoof: Scenario = {
         { tone: 'hop', title: 'Man-in-the-middle.', text: 'Met doorsturen aan merkt niemand iets. Alleen de MAC-adressen in de ARP-tabellen verraden de aanvaller.' },
         { tone: 'nat', title: 'De MAC-tabel is eindig.', text: 'Een tabel vol nepregels laat de switch als een hub werken: onbekende bestemmingen gaan naar alle poorten.' }
     ],
-    source: 'Eigen uitwerking, gebaseerd op de ARP- en MAC-tabellen uit de cursus Netwerken met Linux (module 1 en stap 1b). De aanvallen staan nog niet in de cursus.'
+    source: 'Eigen uitwerking op protocolniveau; de aanvallen zelf zijn niet gemeten.'
 }

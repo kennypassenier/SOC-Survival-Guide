@@ -1,7 +1,7 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 8 (VXLAN), Advanced A7 (WireGuard) en A9 (IPsec met IKEv2).
+// Gemeten: module 8 (VXLAN), Advanced A7 (WireGuard) en A9 (IPsec met IKEv2).
 // Twee LAN's (10.101.0.0/24 en 10.102.0.0/24) achter r1 en r2; ertussen een "internet" (isp). De onderlaag is 10.150.1.0/30
 // en 10.150.2.0/30, de WireGuard-tunnel 10.200.0.0/30. Alle bytes en toestanden komen uit de gemeten uitvoer.
 
@@ -88,5 +88,5 @@ export const tunnels: Scenario = {
         { tone: 'hop', title: 'Overhead.', text: 'Een ping van 84 bytes wordt 170 bytes UDP in WireGuard. De MTU van wg0 is 1420 en van een VXLAN-interface 1450.' },
         { tone: 'nat', title: 'Route en beleid moeten kloppen.', text: 'WireGuard gooit een pakket weg dat niet in de AllowedIPs past. IPsec heeft een SA nodig met de juiste traffic selectors.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 8 (VXLAN), A7 (WireGuard) en A9 (IPsec). Gemeten op 26 november 2026.'
+    source: 'Gemeten op 26 november 2026.'
 }

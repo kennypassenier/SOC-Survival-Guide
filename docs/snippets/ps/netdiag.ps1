@@ -7,6 +7,10 @@ Get-NetNeighbor -AddressFamily IPv4
 Get-NetRoute -AddressFamily IPv4
 # MTU per interface
 Get-NetIPInterface -AddressFamily IPv4 | Select-Object InterfaceAlias, NlMtu
+# Tellers met fouten en drops per adapter
+Get-NetAdapterStatistics
+# Luisterende TCP-poorten
+Get-NetTCPConnection -State Listen
 # Een bestemming testen: poort en route
 Test-NetConnection 10.20.0.14 -Port 443 -TraceRoute
 #endregion netdiag-ps-l2

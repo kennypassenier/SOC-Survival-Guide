@@ -1,4 +1,4 @@
-// De beslisboom "van symptoom naar laag". Werkwijze uit de cursus Netwerken met Linux (module 9 en de eindopdracht):
+// De beslisboom "van symptoom naar laag". Werkwijze:
 // werk van beneden naar boven, een laag tegelijk, en verander niets voor je kunt aanwijzen waar de fout zit.
 
 export interface Cmd { label: string; text: string }

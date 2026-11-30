@@ -58,7 +58,7 @@ De MAC-adrestabel is eindig. Een aanvaller stuurt duizenden frames met verzonnen
 <PacketWizard scenario="arp-spoof" />
 
 ::: warning Dit scenario is een eigen uitwerking
-De ARP- en MAC-tabellen en de korte MAC-namen komen uit de cursus *Netwerken met Linux*. De aanvallen zelf staan nog niet in de cursus (Security S2 is gepland), dus deze animatie is een eigen uitwerking op protocolniveau, niet gemeten.
+De aanvallen zelf zijn niet gemeten: deze animatie is een eigen uitwerking op protocolniveau, met dezelfde ARP- en MAC-tabellen en korte MAC-namen (aaaa, ee01) als de ping-animatie.
 :::
 
 ### Wat je ziet en hoe je het stopt
@@ -96,7 +96,7 @@ De commando's met parameters staan in de referenties:
 ## References
 
 * **Interne referenties:** [Netwerkapparatuur](/networking/network-device-basics), [OSI-model](/networking/osi-model) en [Packet lifecycle](/networking/packet-lifecycle).
-* **Bron:** de cursus *Netwerken met Linux*, module 1 tot en met 4 (switch, VLAN's, spanning tree, EtherChannel); de STP-tijden zijn gemeten op Debian 13 (klassiek STP, convergentie ongeveer 32 seconden).
+* **Meetgegevens:** Debian 13, klassiek STP (802.1D), convergentie ongeveer 32 seconden.
 
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[BPDU]: Bridge Protocol Data Unit: het bericht waarmee switches spanning tree onderhandelen

@@ -31,7 +31,7 @@ Tussen twee AS'en ligt meestal een afspraak. BGP zelf vervoert alleen routes; de
 | **IXP** | Een gedeeld switchnetwerk (een *Internet Exchange Point*) waar veel netwerken op aansluiten, zodat ze met één kabel met veel anderen kunnen peeren. |
 
 ### Een BGP-sessie
-BGP draait over **TCP, poort 179**. De berichten hebben een type: **1** OPEN (AS-nummer, hold time, router-ID), **2** UPDATE (routes), **3** NOTIFICATION (een fout; de sessie valt) en **4** KEEPALIVE. Een buur doorloopt de toestanden Idle, Connect, Active, OpenSent, OpenConfirm en Established. In de meting zag de cursus alleen Idle, Active en Established: OpenSent en OpenConfirm duren samen minder dan een milliseconde.
+BGP draait over **TCP, poort 179**. De berichten hebben een type: **1** OPEN (AS-nummer, hold time, router-ID), **2** UPDATE (routes), **3** NOTIFICATION (een fout; de sessie valt) en **4** KEEPALIVE. Een buur doorloopt de toestanden Idle, Connect, Active, OpenSent, OpenConfirm en Established. In de meting zagen we alleen Idle, Active en Established: OpenSent en OpenConfirm duren samen minder dan een milliseconde.
 
 | Toestand | Betekenis |
 | :--- | :--- |
@@ -79,7 +79,7 @@ Een BGP-sessie van begin tot einde in een lab met drie AS'en: een sessie die opk
 <PacketWizard scenario="bgp" />
 
 ::: info Wat is gemeten en wat niet
-De stappen over de sessie, de routes, de ring, het herstel en local-preference zijn gemeten in de cursus (FRR 10.3, 26 november 2026). De laatste twee stappen, de hijack en RPKI, zijn protocol (RFC 6811 en RFC 7908) in hetzelfde lab en niet gemeten.
+De stappen over de sessie, de routes, de ring, het herstel en local-preference zijn gemeten (FRR 10.3, 26 november 2026). De laatste twee stappen, de hijack en RPKI, zijn protocol (RFC 6811 en RFC 7908) in hetzelfde lab en niet gemeten.
 :::
 
 ## Van een IP-adres naar een AS
@@ -123,7 +123,7 @@ De commando's met parameters staan in de referenties:
   * [RFC 4271: BGP-4](https://datatracker.ietf.org/doc/html/rfc4271) en [RFC 8212: standaard-beleid voor eBGP](https://datatracker.ietf.org/doc/html/rfc8212).
   * [RFC 6480: RPKI](https://datatracker.ietf.org/doc/html/rfc6480), [RFC 6811: origin validation](https://datatracker.ietf.org/doc/html/rfc6811) en [RFC 7908: route leaks](https://datatracker.ietf.org/doc/html/rfc7908).
   * [RFC 5398](https://datatracker.ietf.org/doc/html/rfc5398) en [RFC 6996](https://datatracker.ietf.org/doc/html/rfc6996) voor documentatie- en private AS-nummers.
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, Advanced A4 tot A6 en A11 (FRR 10.3, Debian 13, gemeten op 26 november 2026).
+* **Meetgegevens:** FRR 10.3, Debian 13, gemeten op 26 november 2026.
 
 *[ASN]: Autonomous System Number: het nummer van een AS.
 *[IXP]: Internet Exchange Point: een gedeeld switchnetwerk waar netwerken met elkaar peeren.

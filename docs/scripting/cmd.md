@@ -456,7 +456,7 @@ Aanvullende netwerkcommando's.
 ## Netwerkdiagnose
 
 ::: info Windows-tegenhangers
-De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben ook in CMD een tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet uit de cursus *Netwerken met Linux*.
+De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben ook in CMD een tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet gemeten.
 :::
 
 ### ipconfig, arp, route & MTU {#cmd-l2}

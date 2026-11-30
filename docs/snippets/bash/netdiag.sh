@@ -14,6 +14,10 @@ bridge vlan show
 ip route get 10.20.0.14
 # Fouten en drops per interface
 ip -s link show eth0
+# Routewijzigingen live volgen (Ctrl-C stopt)
+ip monitor route
+# Luistert er een dienst op de poort, en op welk adres?
+ss -tlnp
 #endregion netdiag-l2
 
 #region netdiag-capture

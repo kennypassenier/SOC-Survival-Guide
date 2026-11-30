@@ -373,7 +373,7 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 ## Netwerkdiagnose
 
 ::: info Windows-tegenhangers
-De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben op Windows een vaste tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet uit de cursus *Netwerken met Linux*.
+De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben op Windows een vaste tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet gemeten.
 :::
 
 ### IP-configuratie, buurtabel & routes {#ps-l2}
@@ -384,6 +384,8 @@ De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben op Wi
 | `Get-NetNeighbor -AddressFamily IPv4` | ARP- en buurtabel met toestand. Tegenhanger van `ip neigh`. |
 | `Get-NetRoute -AddressFamily IPv4` | Routeringstabel. Tegenhanger van `ip route`. |
 | `Get-NetIPInterface` | Interface-eigenschappen, waaronder `NlMtu`. |
+| `Get-NetAdapterStatistics` | Tellers per adapter: verzonden en ontvangen bytes en pakketten, en fouten en drops. Tegenhanger van `ip -s link`. |
+| `Get-NetTCPConnection -State Listen` | Luisterende TCP-poorten. Tegenhanger van `ss -tlnp`. |
 | `Test-NetConnection <host> -Port <p> -TraceRoute` | Test een poort en toont de route. |
 
 <<< @/snippets/ps/netdiag.ps1#netdiag-ps-l2{powershell}

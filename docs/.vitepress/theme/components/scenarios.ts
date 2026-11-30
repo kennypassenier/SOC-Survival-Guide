@@ -12,7 +12,7 @@ import { tunnels } from './sc-tunnels'
 
 const lab: Scenario = {
     id: 'lab',
-    label: 'Ping door het lab',
+    label: 'Ping door twee switches en een router',
     hint: '30 stappen met ARP, switches en een router',
     devices: labDevices,
     segments: labSegments,
@@ -26,7 +26,7 @@ const lab: Scenario = {
         { tone: 'end', title: 'L3-header: blijft gelijk.', text: 'Bron .11 en bestemming .14, alleen de TTL gaat bij r1 van 64 naar 63.' },
         { tone: 'nat', title: 'Tabellen: door verkeer geleerd.', text: 'De routing table van r1 bestaat al (DC). ARP en MAC-adrestabellen vullen zich op de heenreis; op de terugreis hoeft niemand te vragen.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, stap 1b. aaaa is 02:aa:aa:aa:aa:aa.'
+    source: 'aaaa is 02:aa:aa:aa:aa:aa.'
 }
 
 /** Alle scenario's met kabels en frames. Nieuwe scenario's komen hier bij. */

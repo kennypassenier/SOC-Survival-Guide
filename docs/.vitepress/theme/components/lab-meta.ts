@@ -1,6 +1,6 @@
 import type { DeviceInfo, TableDef } from './wizard-types'
 
-// Lab uit de cursus "Netwerken met Linux", stap 1b. MAC-adressen staan in de korte vorm van de cursus:
+// MAC-adressen staan in de korte vorm:
 // aaaa is 02:aa:aa:aa:aa:aa, ee01 en ee02 zijn de twee kanten van r1.
 export const labDevices: (DeviceInfo & { x: number; y: number })[] = [
     { id: 'h1', label: 'h1', sub: '.11 · aaaa', kind: 'host', x: 70, y: 45 },

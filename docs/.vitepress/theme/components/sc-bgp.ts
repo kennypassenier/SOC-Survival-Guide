@@ -1,9 +1,9 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", Advanced A4 (eerste BGP-sessie), A5 (routes uitwisselen), A6 (ring en routekeuze)
+// Gemeten: Advanced A4 (eerste BGP-sessie), A5 (routes uitwisselen), A6 (ring en routekeuze)
 // en A11.5 (RPKI en route leaks). Adressen, AS-nummers, tijden en toestanden komen uit de gemeten testruns.
-// De hijack en RPKI-stappen aan het einde zijn protocol (RFC 6811, RFC 7908) in het lab van de cursus: niet gemeten.
+// De hijack en RPKI-stappen aan het einde zijn protocol (RFC 6811, RFC 7908): niet gemeten.
 
 const steps = [
     // ---------- Sessie (A4) ----------
@@ -20,7 +20,7 @@ const steps = [
         'De TCP-verbinding staat. BGP zelf is nog niet begonnen.',
         { active: ['r2'], frames: [f('AB', -1, ['TCP SYN', '10.100.12.2:51042 → 10.100.12.1:179']), f('AB', 1, [], true)], ops: [op('r2_nb', ['10.100.12.1', 'Connect'], 'new')] }),
     step(4, 'Sessie', 'OPEN en KEEPALIVE in beide richtingen',
-        'Eerst een OPEN (type 1) met AS-nummer, hold time en router-ID, dan een KEEPALIVE (type 4) als bevestiging. OpenSent en OpenConfirm duren zo kort (samen minder dan een milliseconde in de capture) dat show bgp summary ze niet vangt: Connect, OpenSent en OpenConfirm zag de cursus in de uitvoer nooit.',
+        'Eerst een OPEN (type 1) met AS-nummer, hold time en router-ID, dan een KEEPALIVE (type 4) als bevestiging. OpenSent en OpenConfirm duren zo kort (samen minder dan een milliseconde in de capture) dat show bgp summary ze niet vangt: Connect, OpenSent en OpenConfirm zagen we in de uitvoer nooit.',
         'Na de KEEPALIVE staat de sessie op Established. Daarna sturen de routers om de 3 seconden een KEEPALIVE.',
         { active: ['r1', 'r2'], frames: [f('AB', 1, ['BGP OPEN (1)', 'AS 65000 · router-ID 10.255.1.1']), f('AB', -1, ['BGP OPEN (1)', 'AS 65001 · router-ID 10.255.1.2'])], ops: [op('r1_nb', ['10.100.12.2', 'Established'], 'update'), op('r2_nb', ['10.100.12.1', 'Established'], 'update')] }),
     step(5, 'Sessie', 'Established is nog geen route: (Policy)',
@@ -69,7 +69,7 @@ const steps = [
         { active: ['r1'], ops: [op('r1_bgp', ['10.103.0.0/24·r2', '65001 65002 · LP 200', '*>'], 'update'), op('r1_bgp', ['10.103.0.0/24·r3', '65002', '*'], 'update')] }),
     // ---------- Hijack en RPKI ----------
     step(15, 'Hijack en RPKI', 'Een hijack: AS 65002 kondigt 10.101.0.0/25 aan',
-        'Een voorbeeld op protocolniveau (niet gemeten in de cursus). AS 65002 kondigt een specifieker prefix aan van 10.101.0.0/24, het netwerk van r1: 10.101.0.0/25. BGP kiest bij het doorsturen de meest specifieke route, dus verkeer voor de eerste helft van h1\'s netwerk gaat nu naar r3, ook al staat het hele /24 nog in de tabel.',
+        'Een voorbeeld op protocolniveau (niet gemeten). AS 65002 kondigt een specifieker prefix aan van 10.101.0.0/24, het netwerk van r1: 10.101.0.0/25. BGP kiest bij het doorsturen de meest specifieke route, dus verkeer voor de eerste helft van h1\'s netwerk gaat nu naar r3, ook al staat het hele /24 nog in de tabel.',
         'r1 staat al in zijn eigen tabel, maar zijn buren sturen verkeer weg. De origin (AS 65002) klopt niet voor dit prefix.',
         { active: ['r3'], frames: [f('AC', -1, ['UPDATE 10.101.0.0/25', 'AS_PATH 65002', 'oorsprong: 65002']), f('BC', -1, ['UPDATE 10.101.0.0/25'])], ops: [op('r2_bgp', ['10.101.0.0/25·r3', '65002', '*>'], 'new'), op('r3_bgp', ['10.101.0.0/25·lokaal', 'lokaal', '*>'], 'new')] }),
     step(16, 'Hijack en RPKI', 'RPKI origin validation: Invalid, de route valt weg',
@@ -102,5 +102,5 @@ export const bgp: Scenario = {
         { tone: 'hop', title: 'Keuzevolgorde.', text: 'Local-preference (hoger wint) komt vóór het kortste AS_PATH. Elke router zet zijn eigen AS vooraan, en een router die zijn eigen AS al in het pad ziet, neemt de route niet aan.' },
         { tone: 'nat', title: 'RPKI beoordeelt de origin.', text: 'Valid, Invalid of NotFound. Een route leak met een kloppende origin ziet RPKI niet.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, Advanced A4 tot A6 en A11. FRR 10.3; gemeten op 26 november 2026. Stap 15 en 16 zijn protocol (RFC 6811, 7908), niet gemeten.'
+    source: 'FRR 10.3; gemeten op 26 november 2026. Stap 15 en 16 zijn protocol (RFC 6811, 7908), niet gemeten.'
 }

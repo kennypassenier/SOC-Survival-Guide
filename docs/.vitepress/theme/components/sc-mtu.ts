@@ -1,8 +1,8 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 11 (Een MTU-probleem onderzoeken) en Advanced A10 (MTU en MSS in een tunnel,
-// de MSS-clamping). Adressen, MTU-waarden, tellers en doorvoer komen uit de gemeten testruns van de cursus.
+// Gemeten: module 11 (Een MTU-probleem onderzoeken) en Advanced A10 (MTU en MSS in een tunnel,
+// de MSS-clamping). Adressen, MTU-waarden, tellers en doorvoer komen uit de gemeten testruns.
 
 const steps = [
     step(1, 'Normaal', 'Een ping van 1500 bytes past overal',
@@ -38,11 +38,11 @@ const steps = [
         'Herken het patroon: ping en verbinden werken, grote overdrachten blijven hangen, en tracepath komt niet voorbij de router vóór de smalle link.',
         { active: ['h1'], notes: [note('h1', ['iperf3: 0,00 bits/s', 'herhaalt hetzelfde pakket'], 'hold')] }),
     step(9, 'Herstel', 'De regel gaat weg: de melding komt weer aan',
-        'Zonder de drop-regel komt de melding Frag needed weer bij h1. h1 leert de MTU 1400 en past zijn pakketten aan. In de capture: het verzoek van h1 en het antwoord van r1 met MTU 1400. De overdracht loopt weer: in de cursus 72,6 Gbit/s bij de ontvanger.',
+        'Zonder de drop-regel komt de melding Frag needed weer bij h1. h1 leert de MTU 1400 en past zijn pakketten aan. In de capture: het verzoek van h1 en het antwoord van r1 met MTU 1400. De overdracht loopt weer: in de meting 72,6 Gbit/s bij de ontvanger.',
         'Het enige verschil tussen de twee meetruns is de weggevallen melding. Meer hoefde niet te veranderen.',
         { active: ['r1'], frames: [f('AB', -1, ['need to frag (mtu 1400)', 'komt nu wel aan'])], ops: [op('r1_fw', ['icmp drop', '7 pakketten'], 'remove'), op('h1_pmtu', ['10.98.3.10', '1400 (geleerd, 10 min)'], 'update')] }),
     step(10, 'MSS-clamping', 'Alternatief: de router zet de MSS in de SYN op de juiste waarde',
-        'Een andere aanpak is MSS-clamping (A10.4). h1 en h2 vragen allebei MSS 1460 (1500 min 40). Een router die de MTU van het pad kent, zet die waarde in de SYN op de MTU min 40: in de cursus 1380 voor een pad met MTU 1420. Daarna sturen h1 en h2 segmenten van hoogstens 1380 bytes data, dus pakketten van 1420 bytes.',
+        'Een andere aanpak is MSS-clamping. h1 en h2 vragen allebei MSS 1460 (1500 min 40). Een router die de MTU van het pad kent, zet die waarde in de SYN op de MTU min 40: in de meting 1380 voor een pad met MTU 1420. Daarna sturen h1 en h2 segmenten van hoogstens 1380 bytes data, dus pakketten van 1420 bytes.',
         'Vóór de router staat MSS 1460, erna 1380. De overdracht slaagt zonder dat een melding nodig is: de teller van de drop-regel bleef op 0.',
         { active: ['r1'], frames: [f('AB', 1, ['TCP SYN', 'MSS 1460']), f('BC', 1, ['TCP SYN', 'MSS 1380 (door r1 aangepast)'])], ops: [op('h1_pmtu', ['10.98.3.10', 'MSS 1380 (geklemd)'], 'update')] })
 ]
@@ -74,5 +74,5 @@ export const mtu: Scenario = {
         { tone: 'hop', title: 'Het zwarte gat is een weggevallen melding.', text: 'Ping en het opzetten van een verbinding werken, grote overdrachten niet. De oorzaak is bijna altijd een firewall die ICMP weggooit.' },
         { tone: 'nat', title: 'MSS-clamping voorkomt het.', text: 'De router zet de MSS in de SYN op de MTU min 40, zodat grote pakketten niet ontstaan.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 11 en Advanced A10. Gemeten op 26 november 2026.'
+    source: 'Gemeten op 26 november 2026.'
 }

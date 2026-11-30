@@ -1,8 +1,8 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 12b (DHCP: een adres krijgen) en 12d (DHCP-relay).
-// Alle tijden, adressen, opties en MAC-adressen komen uit de gemeten uitvoer van de cursus (26 november 2026).
+// Gemeten: module 12b (DHCP: een adres krijgen) en 12d (DHCP-relay).
+// Alle tijden, adressen, opties en MAC-adressen komen uit de gemeten uitvoer (26 november 2026).
 
 const H2 = 'f6:74:48:5a:cd:9a'
 const DNS1 = 'aa:ca:d1:b4:0d:85'
@@ -62,7 +62,7 @@ const dhcpSteps = [
           ops: [op('dns1_lease', ['h2', '10.94.0.127', '+120 s'], 'refreshed'), op('h2_lease', ['Lease', '120 s · T1 60 · T2 105'], 'refreshed')] }),
     // ---------- Server weg ----------
     step(11, 'Server weg', 'De server verdwijnt',
-        'In het lab stopt dnsmasq in dns1. De volgende drie stappen zijn gemeten met dhcpcd 10.1.0: de tijden tellen vanaf het moment dat h2 zijn adres zette, niet vanaf het ACK. De leasetabel van de server blijft ongewijzigd: hij weet niet dat h2 niets meer hoort.',
+        'Nu stopt dnsmasq in dns1. De volgende drie stappen zijn gemeten met dhcpcd 10.1.0: de tijden tellen vanaf het moment dat h2 zijn adres zette, niet vanaf het ACK. De leasetabel van de server blijft ongewijzigd: hij weet niet dat h2 niets meer hoort.',
         'Een lease zonder release is voor de server gewoon een lease die afloopt.',
         { ignores: ['dns1'], notes: [note('dns1', ['dnsmasq gestopt', 'lease van h2 blijft staan'], 'ignore')] }),
     step(12, 'Server weg', 'T1 (+60,1 s): verlengen zonder antwoord',
@@ -135,7 +135,7 @@ const dhcp: Scenario = {
         { tone: 'hop', title: 'Lease: T1, T2 en het einde.', text: 'T1 (0,5 × lease) verlengt via unicast, T2 (0,875 × lease) via broadcast, aan het einde is het adres weg. Gemeten vanaf het zetten van het adres.' },
         { tone: 'nat', title: 'Wie wint met twee servers?', text: 'Niemand bepaalt dat. De client neemt de eerste Offer en noemt zijn keuze in optie 54.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 12b. dnsmasq 2.91 als server, dhcpcd 10.1.0 als client; gemeten op 26 november 2026.'
+    source: 'dnsmasq 2.91 als server, dhcpcd 10.1.0 als client; gemeten op 26 november 2026.'
 }
 
 /* ======================================================================== */
@@ -233,7 +233,7 @@ const relay: Scenario = {
         { tone: 'hop', title: 'Het antwoord gaat naar giaddr.', text: 'De server antwoordt aan de relay, die levert af. De server heeft dus een route naar het klantnet nodig.' },
         { tone: 'nat', title: 'T1 gaat niet via de relay.', text: 'De verlenging is een unicast naar de server en vraagt forwarding op de router. T2 is een broadcast en gaat wel via de relay.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 12d. Alle tijden en pakketten zijn gemeten op 26 november 2026.'
+    source: 'Alle tijden en pakketten zijn gemeten op 26 november 2026.'
 }
 
 export const dhcpScenarios: Scenario[] = [dhcp, relay]

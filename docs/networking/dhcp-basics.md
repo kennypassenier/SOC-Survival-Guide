@@ -63,7 +63,7 @@ Volg een host van "geen adres" naar een werkende lease, zie wat er gebeurt als d
 <PacketWizard scenario="dhcp" :tabs="['dhcp','dhcp-relay']" />
 
 ## Vijf storingen herkennen
-De cursus liet vijf storingen maken en legde vast wat je waar ziet.
+Vijf storingen, en wat je waar ziet.
 
 | Storing | Capture bij de client | Log van de server | Wat de client doet |
 | :--- | :--- | :--- | :--- |
@@ -112,7 +112,7 @@ De commando's met parameters staan in de referenties:
 * **Standaarden:**
   * [RFC 2131: Dynamic Host Configuration Protocol](https://datatracker.ietf.org/doc/html/rfc2131) en [RFC 2132: DHCP-opties](https://datatracker.ietf.org/doc/html/rfc2132).
   * [RFC 1542: relay agents](https://datatracker.ietf.org/doc/html/rfc1542) en [RFC 5227: IPv4 Address Conflict Detection](https://datatracker.ietf.org/doc/html/rfc5227).
-* **Bron van de metingen:** de cursus *Netwerken met Linux*, module 12b en 12d (dnsmasq 2.91 als server, dhcpcd 10.1.0 als client, Debian 13, gemeten op 26 november 2026).
+* **Meetgegevens:** dnsmasq 2.91 als server, dhcpcd 10.1.0 als client, Debian 13, gemeten op 26 november 2026.
 
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe

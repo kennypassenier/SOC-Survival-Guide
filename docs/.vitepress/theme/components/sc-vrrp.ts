@@ -1,7 +1,7 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 7 (Een redundante gateway). VRRPv3 met FRR: groep 51, virtueel adres
+// Gemeten: module 7 (Een redundante gateway). VRRPv3 met FRR: groep 51, virtueel adres
 // 192.168.50.1, virtueel MAC 00:00:5e:00:01:33, r1 prioriteit 150 en r2 prioriteit 100. Tijden zijn gemeten.
 
 const VMAC = '00:00:5e:00:01:33'
@@ -72,5 +72,5 @@ export const vrrp: Scenario = {
         { tone: 'hop', title: 'Stilte betekent uitval.', text: 'De Backup merkt een weggevallen Master alleen aan het uitblijven van berichten: 3 maal het interval plus een beetje, hier 3,6 seconden.' },
         { tone: 'nat', title: 'Gratuitous ARP.', text: 'De nieuwe Master meldt zichzelf aan de switch, zodat het verkeer meteen de goede kant op gaat.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 7. VRRPv3 met FRR 10.3; gemeten op 26 november 2026.'
+    source: 'VRRPv3 met FRR 10.3; gemeten op 26 november 2026.'
 }

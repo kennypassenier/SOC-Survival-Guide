@@ -1,8 +1,8 @@
 import type { Scenario } from './wizard-types'
 import { f, note, op, step, table } from './sc-helpers'
 
-// Bron: de cursus "Netwerken met Linux", module 12 (DNS: vraag en antwoord) en 12c (recordtypen, NXDOMAIN en NODATA).
-// Adressen, ID's, tellers en uitvoer komen uit de gemeten testrun van de cursus.
+// Gemeten: module 12 (DNS: vraag en antwoord) en 12c (recordtypen, NXDOMAIN en NODATA).
+// Adressen, ID's, tellers en uitvoer komen uit de gemeten testrun.
 
 const steps = [
     step(1, 'Vraag en antwoord', 'h1 wil weten welk adres bij web.lab.test hoort',
@@ -81,5 +81,5 @@ export const dns: Scenario = {
         { tone: 'hop', title: 'Weigering of stilte.', text: 'ICMP port unreachable betekent: daar luistert niets. Helemaal niets terug betekent bijna altijd een firewall of een weggevallen dienst.' },
         { tone: 'nat', title: 'Het ID koppelt vraag en antwoord.', text: 'Zie je een vraag in een capture, zoek dan het antwoord met hetzelfde ID. Ontbreekt dat, dan heb je het begin van een storing gevonden.' }
     ],
-    source: 'Gebaseerd op de cursus Netwerken met Linux, module 12 en 12c. dnsmasq 2.91 en dig 9.20; gemeten op 26 november 2026.'
+    source: 'dnsmasq 2.91 en dig 9.20; gemeten op 26 november 2026.'
 }
