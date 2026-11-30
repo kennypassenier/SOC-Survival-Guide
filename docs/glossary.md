@@ -12,6 +12,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **AES** | *Advanced Encryption Standard*: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit. |
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
+| **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
 
 ## B
@@ -20,7 +21,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Base64** | Een encoding die binaire data omzet naar tekst. Het is geen encryptie. |
 | **Beaconing** | Regelmatig terugkerend verkeer van een geïnfecteerd systeem naar een C2-server. |
+| **BGP** | *Border Gateway Protocol*: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179. Zie [BGP](/networking/bgp-and-the-internet). |
+| **BPDU** | *Bridge Protocol Data Unit*: het bericht waarmee switches spanning tree onderhandelen. Zie [Switching](/networking/switching-basics). |
 | **BPF** | *Berkeley Packet Filter*: de syntax voor capture filters in `tcpdump`. |
+| **Broadcast storm** | Een broadcast die eindeloos rondgaat in een lus, omdat een Ethernet-frame geen TTL heeft. Zie [Switching](/networking/switching-basics). |
 | **Brute force** | Alle mogelijkheden proberen, bijvoorbeeld wachtwoorden of sleutels. |
 
 ## C
@@ -41,8 +45,11 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
 | **Default gateway** | De router waarnaar een host verkeer stuurt dat buiten het eigen subnet bestemd is. |
+| **DF** | *Don't Fragment*: een IP-vlag die verbiedt dat een router een pakket knipt. Zie [MTU & MSS](/networking/mtu-and-mss). |
+| **DGA** | *Domain Generation Algorithm*: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden. Laat zich zien als veel NXDOMAIN-antwoorden. |
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
+| **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
 | **DSRM** | *Directory Services Restore Mode*: de herstelmodus van een domain controller, met een eigen wachtwoord. |
 
 ## E
@@ -50,6 +57,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
+| **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
 | **Exclusion** | Een map of proces dat een antivirusprogramma niet scant. |
 
@@ -68,7 +76,9 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **giaddr** | *Gateway IP address*: het veld waarin een DHCP-relay zijn eigen adres zet, zodat de server weet uit welk netwerk de vraag komt. Zie [DHCP](/networking/dhcp-basics). |
 | **GPO** | *Group Policy Object*: een verzameling instellingen die centraal wordt afgedwongen. Zie [Group Policy](/windows/group-policy-basics). |
+| **Gratuitous ARP** | Een ARP-bericht dat niemand vroeg. Het wordt gebruikt om anderen een nieuwe koppeling te laten leren (bij VRRP), en misbruikt bij ARP-spoofing. |
 
 ## H
 
@@ -77,6 +87,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Handshake** | De uitwisseling waarmee twee partijen een verbinding opzetten, bij TCP `SYN`, `SYN-ACK`, `ACK`. |
 | **Hash** | De vaste uitvoer van een hashfunctie. Zie [Hash Functions](/security/cryptographic-hash-functions). |
 | **Header** | De besturingsinformatie die een laag voor de data plaatst. |
+| **Hijack (BGP)** | Een AS dat een prefix aankondigt dat niet van hem is, bijvoorbeeld een specifieker prefix, zodat verkeer naar hem toe loopt. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Hop** | Eén router op de route van een pakket. |
 
 ## I
@@ -87,12 +98,15 @@ Afkortingen en vaktermen uit de kennisbank.
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
+| **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
 ## L
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
+| **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
 | **LSDOU** | *Local, Site, Domain, OU*: de volgorde waarin GPO's worden toegepast. |
 
 ## M
@@ -101,19 +115,25 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **MAC (access control)** | *Mandatory Access Control*: het systeem bepaalt toegang op basis van labels. |
 | **MAC address** | Het hardwareadres van een netwerkkaart, geldig binnen het lokale netwerk. |
+| **Man-in-the-middle** | Een aanvaller die zich tussen twee partijen plaatst en meeleest of wijzigt, bijvoorbeeld via ARP-spoofing. Zie [Switching](/networking/switching-basics). |
 | **MITRE ATT&CK** | Een kennisbank van tactieken en technieken van aanvallers. Zie de [Roadmap](/roadmap). |
+| **MSS** | *Maximum Segment Size*: de grootste hoeveelheid TCP-data in één segment, meestal de MTU min 40. Zie [MTU & MSS](/networking/mtu-and-mss). |
+| **MTU** | *Maximum Transmission Unit*: de grootste pakketgrootte die een link kan dragen, op Ethernet 1500 bytes. Zie [MTU & MSS](/networking/mtu-and-mss). |
 
 ## N
 
 | Term | Betekenis |
 | :--- | :--- |
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
+| **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
 | **NTFS** | Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams. |
+| **NXDOMAIN** | Een DNS-status: de gevraagde naam bestaat niet. Zie [DNS](/networking/dns-basics). |
 
 ## O
 
 | Term | Betekenis |
 | :--- | :--- |
+| **OSPF** | *Open Shortest Path First*: een link-state routeringsprotocol binnen één netwerk. Zie [Routering](/networking/routing-basics). |
 | **OU** | *Organizational Unit*: een container in Active Directory waaraan beleid kan worden gekoppeld. |
 
 ## P
@@ -124,13 +144,19 @@ Afkortingen en vaktermen uit de kennisbank.
 | **PDU** | *Protocol Data Unit*: de naam van de data per laag: segment, packet, frame, bits. |
 | **Persistence** | Technieken waarmee een aanvaller na een herstart toegang behoudt. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
+| **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
+| **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
 
 ## R
 
 | Term | Betekenis |
 | :--- | :--- |
 | **RBAC** | *Role-Based Access Control*: rechten volgen uit functierollen. |
+| **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
+| **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
+| **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
+| **RPKI** | *Resource Public Key Infrastructure*: ondertekende gegevens over welk AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **RPO** | *Recovery Point Objective*: hoeveel dataverlies, in tijd, acceptabel is. |
 | **RSoP** | *Resultant Set of Policy*: de beleidsinstellingen die uiteindelijk gelden voor een gebruiker of computer. |
 | **RTO** | *Recovery Time Objective*: hoe lang herstel mag duren. |
@@ -139,12 +165,15 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **SA** | *Security Association*: de afgesproken sleutels en algoritmen voor één richting of één tunnel bij IPsec. Zie [Tunnels](/networking/tunnels-basics). |
 | **Salt** | Willekeurige extra data bij het hashen van een wachtwoord, zodat gelijke wachtwoorden verschillende hashes geven. |
 | **SAM** | *Security Account Manager*: de lokale database met Windows-accounts en wachtwoordhashes. |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |
+| **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
+| **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
 | **SYSVOL** | De gedeelde map op een domain controller met GPO's en logonscripts. |
 
@@ -153,6 +182,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
+| **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **TTL** | *Time To Live*: de teller in een IP-header die bij elke router met 1 daalt. |
 
 ## U
@@ -166,14 +196,24 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **VLAN** | *Virtual LAN*: een logische scheiding van een netwerk op layer 2. |
+| **VNI** | *VXLAN Network Identifier*: het netwerknummer in een VXLAN-pakket. |
 | **VPN** | *Virtual Private Network*: een versleutelde tunnel over een onvertrouwd netwerk. |
+| **VRRP** | *Virtual Router Redundancy Protocol*: twee routers delen één virtueel gateway-adres, en de Backup neemt over als de Master uitvalt. Zie [Routering](/networking/routing-basics). |
+| **VXLAN** | *Virtual Extensible LAN*: een tunnel die Ethernet-frames in UDP-pakketten (poort 4789) pakt, zonder versleuteling. Zie [Tunnels](/networking/tunnels-basics). |
 
 ## W
 
 | Term | Betekenis |
 | :--- | :--- |
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
+| **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
 | **WMI** | *Windows Management Instrumentation*: het raamwerk om Windows-systemen te bevragen en te beheren. |
+
+## X
+
+| Term | Betekenis |
+| :--- | :--- |
+| **xid** | *Transaction ID*: het willekeurige getal dat alle vier de DHCP-berichten van één uitwisseling dragen. Zie [DHCP](/networking/dhcp-basics). |
 
 ## Z
 

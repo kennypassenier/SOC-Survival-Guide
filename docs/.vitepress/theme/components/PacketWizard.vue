@@ -2,22 +2,24 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { devices as httpDevices, links as httpLinks, steps as httpSteps, httpOps, httpTables } from './scenario-http'
 import type { Layer } from './scenario-http'
-import { labSteps } from './scenario-lab'
-import { labDevices, labSegments, labTables } from './lab-meta'
-import type { RowKind, TableDef, TableOp } from './wizard-types'
+import { frameScenarios } from './scenarios'
+import type { RowKind, TableDef, TableKind, TableOp } from './wizard-types'
 
-type ScenarioId = 'lab' | 'http'
-const props = defineProps<{ scenario?: ScenarioId }>()
+/** scenario: welk scenario eerst getoond wordt. tabs: welke scenario's in de tabbalk staan (standaard alleen dit scenario). */
+const props = defineProps<{ scenario?: string; tabs?: string[] }>()
 
-const scenarios: { id: ScenarioId; label: string; hint: string }[] = [
-    { id: 'lab', label: 'Ping door het lab', hint: '30 stappen met ARP, switches en een router' },
-    { id: 'http', label: 'HTTP-verzoek naar het internet', hint: '29 stappen met ARP, DNS, encapsulation en NAT' }
-]
-const scenario = ref<ScenarioId>(props.scenario ?? 'lab')
+const HTTP = { id: 'http', label: 'HTTP-verzoek naar het internet', hint: '29 stappen met ARP, DNS, encapsulation en NAT' }
+const catalog = [...frameScenarios.map(s => ({ id: s.id, label: s.label, hint: s.hint })), HTTP]
+const first = props.scenario ?? 'lab'
+const tabIds = props.tabs ?? (first === 'lab' || first === 'http' ? ['lab', 'http'] : [first])
+const scenarios = tabIds.map(id => catalog.find(c => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c)
+const scenario = ref<string>(first)
 const index = ref(0)
 
-const total = computed(() => (scenario.value === 'lab' ? labSteps.length : httpSteps.length))
-const lab = computed(() => labSteps[index.value] ?? labSteps[0])
+/** Het huidige scenario met kabels en frames, of niets bij het HTTP-scenario met pakketlagen. */
+const sc = computed(() => frameScenarios.find(s => s.id === scenario.value))
+const total = computed(() => (sc.value ? sc.value.steps.length : httpSteps.length))
+const fr = computed(() => sc.value?.steps[index.value] ?? sc.value?.steps[0])
 const http = computed(() => httpSteps[index.value] ?? httpSteps[0])
 
 /* ---------- Afspelen en bediening ---------- */
@@ -37,7 +39,7 @@ const toggle = () => {
         index.value++
     }, 3500)
 }
-const choose = (id: ScenarioId) => { if (id === scenario.value) return; stop(); scenario.value = id; index.value = 0 }
+const choose = (id: string) => { if (id === scenario.value) return; stop(); scenario.value = id; index.value = 0 }
 const root = ref<HTMLElement | null>(null)
 
 /* Volledig scherm: de klasse zorgt voor de opmaak, de Fullscreen API (als die er is) voor het echte volledige scherm. */
@@ -62,65 +64,80 @@ onMounted(() => {
 })
 onBeforeUnmount(() => { stop(); document.removeEventListener('fullscreenchange', onFullscreenChange) })
 
-/* ---------- Tabellen per apparaat (voor beide scenario's) ---------- */
-const tableDefs = computed<TableDef[]>(() => (scenario.value === 'lab' ? labTables : httpTables))
-const deviceName = (id: string) =>
-    (scenario.value === 'lab' ? labDevices : httpDevices).find(d => d.id === id)?.label ?? id
-const deviceKind = (id: string) =>
-    (scenario.value === 'lab' ? labDevices : httpDevices).find(d => d.id === id)?.kind ?? 'host'
+/* ---------- Tabellen per apparaat (voor elk scenario) ---------- */
+const tableDefs = computed<TableDef[]>(() => (sc.value ? sc.value.tables : httpTables))
+const deviceList = computed(() => (sc.value ? sc.value.devices : httpDevices))
+const deviceName = (id: string) => deviceList.value.find(d => d.id === id)?.label ?? id
+const deviceKind = (id: string) => deviceList.value.find(d => d.id === id)?.kind ?? 'host'
 
 const opsAt = (i: number): TableOp[] =>
-    scenario.value === 'lab' ? labSteps[i].ops : httpOps[httpSteps[i].id] ?? []
+    sc.value ? sc.value.steps[i].ops : httpOps[httpSteps[i].id] ?? []
 
-/** Tabellen gegroepeerd per soort, zodat alle ARP-tabellen naast elkaar staan, dan de MAC-adrestabellen, enzovoort. */
-const GROUPS: { kind: TableDef['kind']; title: string; sub: string }[] = [
-    { kind: 'arp', title: 'ARP-tabellen', sub: 'IP → MAC' },
-    { kind: 'mac', title: 'MAC-adrestabellen', sub: 'poort → MAC' },
-    { kind: 'route', title: 'Routing tables', sub: 'netwerk → uitgang' },
-    { kind: 'nat', title: 'NAT-tabel', sub: 'intern ↔ extern' },
-    { kind: 'dns', title: 'DNS-caches', sub: 'naam → IP' }
-]
-/** Indeling per scenario: welke tabelgroepen samen op één rij staan en hoe breed een kaart is (relatief). */
-const bands = computed<{ kinds: TableDef['kind'][] }[]>(() =>
-    scenario.value === 'lab'
-        ? [{ kinds: ['arp'] }, { kinds: ['mac', 'route'] }]
+const GROUP_META: Record<TableKind, { title: string; sub: string }> = {
+    arp: { title: 'ARP-tabellen', sub: 'IP → MAC' },
+    mac: { title: 'MAC-adrestabellen', sub: 'poort → MAC' },
+    route: { title: 'Routing tables', sub: 'netwerk → uitgang' },
+    nat: { title: 'NAT-tabel', sub: 'intern ↔ extern' },
+    dns: { title: 'DNS-caches', sub: 'naam → IP' },
+    lease: { title: 'Leases', sub: 'IP ↔ client' },
+    rib: { title: 'BGP-tabellen', sub: 'prefix → pad' },
+    port: { title: 'Poortstatus', sub: 'poort → rol en toestand' },
+    sa: { title: 'Security associations', sub: 'tunnel → toestand' },
+    state: { title: 'Toestand', sub: 'wat het apparaat nu weet' }
+}
+/** Indeling: welke tabelsoorten samen op één rij staan, en de relatieve breedte van een kaart. */
+const bands = computed<{ kinds: TableKind[] }[]>(() =>
+    sc.value
+        ? sc.value.bands
         : [{ kinds: ['arp', 'mac'] }, { kinds: ['route'] }, { kinds: ['nat'] }, { kinds: ['dns'] }])
-const cardWeight = computed<Record<string, number>>(() =>
-    scenario.value === 'lab'
-        ? { arp: 1, mac: 1.1, route: 2.1, nat: 3, dns: 1.5 }
-        : { arp: 1.5, mac: 1.25, route: 1.75, nat: 3, dns: 1.4 })
+const cardWeight = computed<Partial<Record<TableKind, number>>>(() =>
+    sc.value ? sc.value.weights ?? {} : { arp: 1.5, mac: 1.25, route: 1.75, nat: 3, dns: 1.4 })
 
-/** Hoeveel regels elke tabel aan het eind van de reis heeft: zo houden we vooraf ruimte vrij en springt niets. */
-const finalRows = computed<Record<string, number>>(() => {
-    const seen: Record<string, Set<string>> = {}
-    for (const t of tableDefs.value) seen[t.id] = new Set(t.initial.map(r => r.join('|')))
-    for (let i = 0; i < total.value; i++)
-        for (const op of opsAt(i)) if (op.kind === 'new') seen[op.table].add(op.row.join('|'))
-    return Object.fromEntries(Object.entries(seen).map(([id, s]) => [id, s.size]))
+type Rows = Record<string, string[][]>
+const emptyRows = (): Rows => Object.fromEntries(tableDefs.value.map(t => [t.id, t.initial.map(r => [...r])]))
+/** Een tabelwijziging toepassen. Bij het tonen van de huidige stap blijft een te verwijderen regel nog zichtbaar. */
+const applyOp = (m: Rows, op: TableOp, deferRemove: boolean) => {
+    const list = m[op.table]
+    const at = list.findIndex(r => r[0] === op.row[0])
+    if (op.kind === 'new') {
+        if (!list.some(r => r.join('|') === op.row.join('|'))) list.push([...op.row])
+    } else if (op.kind === 'update') {
+        if (at >= 0) list[at] = [...op.row]
+        else list.push([...op.row])
+    } else if (op.kind === 'remove' && !deferRemove && at >= 0) {
+        list.splice(at, 1)
+    }
+}
+
+/** Het grootste aantal regels dat een tabel tijdens de reis tegelijk toont: zo houden we vooraf ruimte vrij en springt niets. */
+const peakRows = computed<Record<string, number>>(() => {
+    const m = emptyRows()
+    const peak: Record<string, number> = Object.fromEntries(Object.entries(m).map(([id, l]) => [id, l.length]))
+    for (let i = 0; i < total.value; i++) {
+        for (const op of opsAt(i)) applyOp(m, op, true)
+        for (const id of Object.keys(m)) peak[id] = Math.max(peak[id], m[id].length)
+        for (const op of opsAt(i)) if (op.kind === 'remove') applyOp(m, op, false)
+    }
+    return peak
 })
-const tableGroups = computed(() =>
-    GROUPS.map(g => {
-        const tables = tableDefs.value.filter(t => t.kind === g.kind)
-        const reserve = Math.max(1, ...tables.map(t => finalRows.value[t.id]))
-        return { ...g, tables, reserve, grow: tables.length * (cardWeight.value[g.kind] ?? 1) }
-    }).filter(g => g.tables.length))
+const tableGroups = computed(() => {
+    const kinds = [...new Set(bands.value.flatMap(b => b.kinds))]
+    return kinds.map(kind => {
+        const tables = tableDefs.value.filter(t => t.kind === kind)
+        const reserve = Math.max(1, ...tables.map(t => peakRows.value[t.id]))
+        return { kind, ...GROUP_META[kind], tables, reserve, grow: tables.length * (cardWeight.value[kind] ?? 1) }
+    }).filter(g => g.tables.length)
+})
 const tableBands = computed(() =>
     bands.value
         .map(b => b.kinds.map(k => tableGroups.value.find(g => g.kind === k)).filter((g): g is NonNullable<typeof g> => !!g))
         .filter(b => b.length))
 
-/** De stand van alle tabellen na de huidige stap: begintoestand plus alle nieuwe regels tot en met deze stap. */
-const rows = computed<Record<string, string[][]>>(() => {
-    const out: Record<string, string[][]> = {}
-    for (const t of tableDefs.value) out[t.id] = t.initial.map(r => [...r])
-    for (let i = 0; i <= index.value; i++) {
-        for (const op of opsAt(i)) {
-            if (op.kind !== 'new') continue
-            const list = out[op.table]
-            if (!list.some(r => r.join('|') === op.row.join('|'))) list.push([...op.row])
-        }
-    }
-    return out
+/** De stand van alle tabellen na de huidige stap. */
+const rows = computed<Rows>(() => {
+    const m = emptyRows()
+    for (let i = 0; i <= index.value; i++) for (const op of opsAt(i)) applyOp(m, op, i === index.value)
+    return m
 })
 const marks = computed(() => {
     const m = new Map<string, RowKind>()
@@ -129,25 +146,30 @@ const marks = computed(() => {
 })
 const rowKind = (table: string, row: string[]) => marks.value.get(table + '|' + row.join('|'))
 const rowCount = computed(() => Object.values(rows.value).reduce((n, r) => n + r.length, 0))
-const deviceActive = (id: string) =>
-    scenario.value === 'lab' ? lab.value.active.includes(id) : http.value.at === id
+const deviceActive = (id: string) => (sc.value ? !!fr.value?.active.includes(id) : http.value.at === id)
 
-/* ---------- Lab: topologie en frames ---------- */
-const labPos = (id: string) => labDevices.find(d => d.id === id)!
+/* ---------- Scenario met kabels en frames: topologie ---------- */
+/** Kolomverdeling: standaard 0,7 voor de uitleg en 1,3 voor de tabellen; een scenario met veel tekst mag meer ruimte vragen. */
+const lowerStyle = computed(() => {
+    const l = sc.value?.leftShare
+    return l ? { gridTemplateColumns: `minmax(0, ${l}fr) minmax(0, ${(2 - l).toFixed(2)}fr)` } : {}
+})
+const segments = computed(() => sc.value?.segments ?? {})
+const pos = (id: string) => sc.value!.devices.find(d => d.id === id)!
 const segEnds = (seg: string, dir: 1 | -1) => {
-    const [a, b] = labSegments[seg]
+    const [a, b] = segments.value[seg]
     return dir === 1 ? [a, b] : [b, a]
 }
-const cables = computed(() => Object.entries(labSegments).map(([seg, [a, b]]) => {
-    const frames = lab.value.frames.filter(f => f.seg === seg)
+const cables = computed(() => Object.entries(segments.value).map(([seg, [a, b]]) => {
+    const frames = fr.value?.frames.filter(f => f.seg === seg) ?? []
     const live = frames.find(f => !f.ghost)
     const ghost = frames.find(f => f.ghost)
-    const pa = labPos(a), pb = labPos(b)
+    const pa = pos(a), pb = pos(b)
     return { seg, x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, live, ghost, rev: live ? live.dir === -1 : false }
 }))
-const arrows = computed(() => lab.value.frames.filter(f => !f.ghost).map(f => {
+const arrows = computed(() => (fr.value?.frames ?? []).filter(f => !f.ghost).map(f => {
     const [from, to] = segEnds(f.seg, f.dir)
-    const a = labPos(from), b = labPos(to)
+    const a = pos(from), b = pos(to)
     return {
         key: f.seg + f.dir,
         x: (a.x + b.x) / 2, y: (a.y + b.y) / 2,
@@ -155,23 +177,24 @@ const arrows = computed(() => lab.value.frames.filter(f => !f.ghost).map(f => {
         label: f.lines[0] ?? ''
     }
 }))
-const frameList = computed(() => lab.value.frames.map(f => {
+const frameList = computed(() => (fr.value?.frames ?? []).map(f => {
     const [from, to] = segEnds(f.seg, f.dir)
     return { key: f.seg + f.dir + f.ghost, route: `${from} → ${to}`, ghost: f.ghost, lines: f.lines }
 }))
 const phaseOf = (i: number) =>
-    scenario.value === 'lab' ? (i < 22 ? 'Heenreis' : 'Terugreis') : httpSteps[i]?.phase ?? 'HTTP'
+    sc.value ? sc.value.steps[i]?.phase ?? '' : httpSteps[i]?.phase ?? 'HTTP'
 const phase = computed(() => phaseOf(index.value))
 /** Opeenvolgende stappen met dezelfde fase, als snelkoppeling om heen te springen. */
 const chips = computed(() => {
     const out: { label: string; start: number; end: number }[] = []
     for (let i = 0; i < total.value; i++) {
         const label = phaseOf(i)
+        if (!label) continue
         const last = out[out.length - 1]
         if (last && last.label === label) last.end = i
         else out.push({ label, start: i, end: i })
     }
-    return out
+    return out.length > 1 ? out : []
 })
 
 /* ---------- HTTP: topologie en pakketlagen ---------- */
@@ -208,20 +231,18 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 </script>
 
 <template>
-    <div ref="root" :class="['pw', 'is-' + scenario, { full }]" @keydown="onKey" aria-label="Reis van een pakket">
+    <div ref="root" :class="['pw', 'is-' + scenario, { full }]" @keydown="onKey" aria-label="Animatie">
         <div class="pw-top">
-            <div class="pw-tabs" role="tablist" aria-label="Scenario">
+            <div class="pw-tabs" role="tablist" aria-label="Scenario" :class="{ single: scenarios.length === 1 }">
                 <button v-for="s in scenarios" :key="s.id" role="tab" :aria-selected="scenario === s.id"
                     :class="{ on: scenario === s.id }" :title="s.hint" @click="choose(s.id)">{{ s.label }}</button>
             </div>
             <div class="pw-top-right">
                 <details class="pw-always">
                     <summary>Wat verandert onderweg</summary>
-                    <ul v-if="scenario === 'lab'">
-                        <li><i class="pw-dot hop" /><strong>L2-header: nieuw bij elke halte.</strong> Eerst aaaa → ee01, na de router ee02 → dddd.</li>
-                        <li><i class="pw-dot end" /><strong>L3-header: blijft gelijk.</strong> Bron .11 en bestemming .14, alleen de TTL gaat bij r1 van 64 naar 63.</li>
-                        <li><i class="pw-dot nat" /><strong>Tabellen: door verkeer geleerd.</strong> De routing table van r1 bestaat al (DC). ARP en MAC-adrestabellen vullen zich op de heenreis; op de terugreis hoeft niemand te vragen.</li>
-                        <li class="pw-note-small">Gebaseerd op de cursus Netwerken met Linux, stap 1b. aaaa is 02:aa:aa:aa:aa:aa.</li>
+                    <ul v-if="sc">
+                        <li v-for="n in sc.notes" :key="n.title"><i :class="['pw-dot', n.tone]" /><strong>{{ n.title }}</strong> {{ n.text }}</li>
+                        <li v-if="sc.source" class="pw-note-small">{{ sc.source }}</li>
                     </ul>
                     <ul v-else>
                         <li><i class="pw-dot end" /><strong>Blijft gelijk:</strong> de payload, Destination IP, Destination port en het protocol.</li>
@@ -238,18 +259,18 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 
         <div class="pw-main">
             <!-- ===== Bovenaan: het netwerk, over de volle breedte ===== -->
-            <template v-if="scenario === 'lab'">
-            <svg class="pw-topo" viewBox="0 0 900 200" role="img" aria-label="Netwerk met twee switches en een router">
+            <template v-if="sc && fr">
+            <svg class="pw-topo" :viewBox="`0 0 ${sc.viewBox[0]} ${sc.viewBox[1]}`" role="img" :aria-label="sc.label">
                 <g v-for="c in cables" :key="c.seg">
                     <line :x1="c.x1" :y1="c.y1" :x2="c.x2" :y2="c.y2"
                         :class="['pw-cable', { live: c.live, ghost: !c.live && c.ghost, rev: c.rev }]" />
                 </g>
-                <g v-for="d in labDevices" :key="d.id"
-                    :class="['pw-node', d.kind, { current: lab.active.includes(d.id), ignore: lab.ignores.includes(d.id) }]">
+                <g v-for="d in sc.devices" :key="d.id"
+                    :class="['pw-node', d.kind, { current: fr.active.includes(d.id), ignore: fr.ignores.includes(d.id) }]">
                     <rect :x="d.x - 52" :y="d.y - 28" width="104" height="56" rx="10" />
                     <text :x="d.x" :y="d.y - 3" class="pw-label">{{ d.label }}</text>
                     <text :x="d.x" :y="d.y + 16" class="pw-sub">{{ d.sub }}</text>
-                    <text v-if="lab.ignores.includes(d.id)" :x="d.x + 40" :y="d.y - 14" class="pw-cross">✕</text>
+                    <text v-if="fr.ignores.includes(d.id)" :x="d.x + 40" :y="d.y - 14" class="pw-cross">✕</text>
                 </g>
                 <g v-for="a in arrows" :key="a.key">
                     <g :transform="`translate(${a.x} ${a.y}) rotate(${a.angle})`">
@@ -276,18 +297,18 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
                     </svg>
             </template>
 
-            <div class="pw-lower">
+            <div class="pw-lower" :style="lowerStyle">
             <!-- ===== Links: de reis ===== -->
             <div class="pw-left">
-                <!-- Scenario: ping door het lab -->
-                <template v-if="scenario === 'lab'">
+                <!-- Scenario met kabels en frames -->
+                <template v-if="sc && fr">
 
                     <div class="pw-steprow">
                         <span>Stap {{ index + 1 }} van {{ total }}</span>
                         <span class="pw-osi">{{ phase }}</span>
                     </div>
-                    <h4 class="pw-h">{{ lab.title }}</h4>
-                    <p class="pw-text">{{ lab.text }}</p>
+                    <h4 class="pw-h">{{ fr.title }}</h4>
+                    <p class="pw-text">{{ fr.text }}</p>
 
                     <div class="pw-cols">
                         <div>
@@ -300,14 +321,14 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
                         </div>
                         <div>
                             <div class="pw-title">Bij de apparaten</div>
-                            <div v-if="!lab.notes.length" class="pw-empty">Geen bijzonderheden</div>
-                            <div v-for="n in lab.notes" :key="n.device + n.tone" :class="['pw-note', n.tone]">
+                            <div v-if="!fr.notes.length" class="pw-empty">Geen bijzonderheden</div>
+                            <div v-for="n in fr.notes" :key="n.device + n.tone" :class="['pw-note', n.tone]">
                                 <strong>{{ n.device }}</strong>
                                 <span v-for="(l, i) in n.lines" :key="i">{{ l }}</span>
                             </div>
                         </div>
                     </div>
-                    <p class="pw-caption"><strong>Na deze stap:</strong> {{ lab.caption }}</p>
+                    <p class="pw-caption"><strong>Na deze stap:</strong> {{ fr.caption }}</p>
                 </template>
 
                 <!-- Scenario: HTTP-verzoek naar het internet -->
@@ -380,6 +401,8 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
                     <span class="new">Nieuw</span>
                     <span class="refreshed">Ververst</span>
                     <span class="lookup">Opgezocht</span>
+                    <span class="update">Gewijzigd</span>
+                    <span class="remove">Verwijderd</span>
                     <span class="hint">← → stappen · F volledig scherm</span>
                 </div>
             </section>
@@ -408,6 +431,7 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw.full { position: fixed; left: 0; transform: none; width: 100vw; inset: 0; z-index: 200; height: 100vh; margin: 0; border-radius: 0; border: 0; padding: 18px 22px; background: var(--vp-c-bg); font-size: calc((100vh - 40px) / 56); }
 .pw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .pw-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.pw-tabs.single button { cursor: default; }
 .pw-tabs button, .pw-full-btn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--vp-c-divider); background: var(--vp-c-bg); color: var(--vp-c-text-2); cursor: pointer; font-size: 0.929em; }
 .pw-tabs button.on { background: var(--vp-c-brand-soft); border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); font-weight: 600; }
 .pw-full-btn:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-text-1); }
@@ -439,6 +463,7 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw-node rect { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); stroke-width: 2; }
 .pw-node.switch rect { stroke: var(--vp-c-indigo-1); }
 .pw-node.router rect { stroke: var(--vp-c-red-1); }
+.pw-node.attacker rect { stroke: var(--vp-c-red-1); fill: var(--vp-c-red-soft); }
 .pw-node.current rect { stroke: var(--vp-c-green-1); stroke-width: 4; fill: var(--vp-c-green-soft); }
 .pw-node.ignore rect { stroke: var(--vp-c-red-1); stroke-dasharray: 5 4; }
 .pw-label { text-anchor: middle; font-size: 17px; font-weight: 600; fill: var(--vp-c-text-1); }
@@ -501,6 +526,8 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw-legend span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 4px; border-radius: 2px; }
 .pw-legend .new::before { background: var(--vp-c-green-1); }
 .pw-legend .refreshed::before { border-bottom: 3px solid var(--vp-c-green-1); height: 6px; }
+.pw-legend .update::before { background: var(--vp-c-yellow-1); }
+.pw-legend .remove::before { background: var(--vp-c-red-1); }
 .pw-legend .lookup::before { border-top: 2px solid var(--vp-c-text-2); border-bottom: 2px solid var(--vp-c-text-2); height: 5px; }
 .pw-legend .hint { margin-left: auto; }
 .pw-legend .hint::before { display: none; }
@@ -526,6 +553,7 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw-card { --accent: var(--vp-c-gray-1); display: flex; flex-direction: column; min-width: 0; padding: .2em .55em .25em; background: var(--vp-c-bg); border: 1px solid var(--vp-c-divider); border-top: .24em solid var(--accent); border-radius: .55em; }
 .pw-card.switch { --accent: var(--vp-c-indigo-1); }
 .pw-card.router { --accent: var(--vp-c-red-1); }
+.pw-card.attacker { --accent: var(--vp-c-red-1); }
 .pw-card.active { box-shadow: 0 0 0 2px var(--vp-c-green-1); }
 .pw-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5em; font-weight: 700; font-size: .95em; line-height: 1.15; }
 .pw-card-head small { font-weight: 400; color: var(--vp-c-text-2); font-size: .8em; }
@@ -536,6 +564,8 @@ const sortedLayers = computed<Layer[]>(() => http.value.layers)
 .pw.is-lab .pw-card-head { font-size: 1.1em; }
 .pw-td.ph { color: var(--vp-c-text-3); opacity: .5; }
 .pw-td.new { background: var(--vp-c-green-soft); font-weight: 600; }
+.pw-td.update { background: var(--vp-c-yellow-soft); font-weight: 600; }
+.pw-td.remove { background: var(--vp-c-red-soft); text-decoration: line-through; opacity: .85; }
 .pw-td.refreshed { box-shadow: inset 0 -2px 0 var(--vp-c-green-1); }
 .pw-td.lookup { background: var(--vp-c-default-soft); box-shadow: inset 0 2px 0 var(--accent), inset 0 -2px 0 var(--accent); }
 </style>

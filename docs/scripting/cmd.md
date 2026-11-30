@@ -453,6 +453,52 @@ Aanvullende netwerkcommando's.
 
 <<< @/snippets/cmd/network.bat#network-extra{cmd}
 
+## Netwerkdiagnose
+
+::: info Windows-tegenhangers
+De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben ook in CMD een tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet uit de cursus *Netwerken met Linux*.
+:::
+
+### ipconfig, arp, route & MTU {#cmd-l2}
+
+* `ipconfig /all`: Alle adapters met adres, gateway, DNS en DHCP-gegevens.
+* `arp -a` en `arp -d <ip>`: De ARP-tabel tonen en een regel verwijderen.
+* `route print`: De routeringstabel.
+* `netsh interface ipv4 show subinterfaces`: De MTU per interface.
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-l2{cmd}
+
+### nslookup & de DNS-cache {#cmd-dns}
+
+* `nslookup -type=<type> <naam> <server>`: Een DNS-vraag met type en server, de tegenhanger van `dig`.
+* `ipconfig /displaydns` en `/flushdns`: De DNS-cache tonen of leegmaken.
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-dns{cmd}
+
+### DHCP vernieuwen {#cmd-dhcp}
+
+* `ipconfig /release` en `/renew`: Het DHCP-adres teruggeven en opnieuw aanvragen.
+* `ipconfig /all | findstr /i "DHCP"`: Welke server de lease gaf en wanneer die verloopt.
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-dhcp{cmd}
+
+::: warning Let op
+Met `ipconfig /release` verlies je meteen je adres. Doe dat nooit over een externe verbinding die dat adres gebruikt.
+:::
+
+### MTU testen & pad meten {#cmd-mtu}
+
+* `ping -f -l <bytes>`: `-f` verbiedt knippen en `-l` is de datagrootte. Plus 28 bytes is de grootte op de lijn.
+* `pathping -n <adres>`: Pad en verlies per hop.
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-mtu{cmd}
+
+### netsh trace {#cmd-capture}
+
+* `netsh trace start capture=yes tracefile=<pad>`: Start een capture. Stoppen met `netsh trace stop` schrijft een `.etl`-bestand.
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-capture{cmd}
+
 ## Group Policy & Active Directory
 
 ### gpupdate {#cmd-gpupdate}

@@ -139,6 +139,29 @@ export default withMermaid({
                         { text: 'Troubleshooting', link: '/networking/network-troubleshooting-basics' }
                     ]
                 },
+                {
+                    text: 'Services',
+                    items: [
+                        { text: 'DHCP', link: '/networking/dhcp-basics' },
+                        { text: 'DNS', link: '/networking/dns-basics' }
+                    ]
+                },
+                {
+                    text: 'Switching & routing',
+                    items: [
+                        { text: 'Switching & L2 attacks', link: '/networking/switching-basics' },
+                        { text: 'Routing, OSPF & VRRP', link: '/networking/routing-basics' },
+                        { text: 'BGP & the internet', link: '/networking/bgp-and-the-internet' }
+                    ]
+                },
+                {
+                    text: 'Tunnels & troubleshooting',
+                    items: [
+                        { text: 'Tunnels', link: '/networking/tunnels-basics' },
+                        { text: 'MTU & MSS', link: '/networking/mtu-and-mss' },
+                        { text: 'Troubleshooting per layer', link: '/networking/troubleshooting-by-layer' }
+                    ]
+                },
                 cliSidebar
             ],
 
@@ -203,6 +226,7 @@ export default withMermaid({
                     items: [
                         { text: 'Overview', link: '/tools/' },
                         { text: 'Wireshark', link: '/tools/wireshark-basics' },
+                        { text: 'tcpdump & TShark', link: '/tools/packet-capture' },
                         { text: 'Nmap', link: '/tools/nmap-basics' }
                     ]
                 },

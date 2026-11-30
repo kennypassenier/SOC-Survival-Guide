@@ -49,3 +49,7 @@ Een onderwerp dat gereed is, verhuist van deze lijst naar de zijbalk van de juis
 *[LSDOU]: Local, Site, Domain, OU: de volgorde waarin GPO's worden toegepast
 *[PDU]: Protocol Data Unit: de naam van de data per laag: segment, packet, frame, bits
 *[SAM]: Security Account Manager: de lokale database met Windows-accounts en wachtwoordhashes
+
+*[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object
+*[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
+*[OU]: Organizational Unit: een container in Active Directory waaraan beleid kan worden gekoppeld

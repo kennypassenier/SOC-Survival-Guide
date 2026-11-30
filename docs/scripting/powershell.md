@@ -370,6 +370,62 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 
 <<< @/snippets/ps/network.ps1#crypto{powershell}
 
+## Netwerkdiagnose
+
+::: info Windows-tegenhangers
+De commando's uit de [Linux-netwerkdiagnose](/scripting/bash#sh-l2) hebben op Windows een vaste tegenhanger. Dit zijn eigen toevoegingen aan de kennisbank, niet uit de cursus *Netwerken met Linux*.
+:::
+
+### IP-configuratie, buurtabel & routes {#ps-l2}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `Get-NetIPConfiguration` | Adres, gateway en DNS per interface. Tegenhanger van `ip -br a`. |
+| `Get-NetNeighbor -AddressFamily IPv4` | ARP- en buurtabel met toestand. Tegenhanger van `ip neigh`. |
+| `Get-NetRoute -AddressFamily IPv4` | Routeringstabel. Tegenhanger van `ip route`. |
+| `Get-NetIPInterface` | Interface-eigenschappen, waaronder `NlMtu`. |
+| `Test-NetConnection <host> -Port <p> -TraceRoute` | Test een poort en toont de route. |
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-l2{powershell}
+
+### DNS-onderzoek {#ps-dns}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `Resolve-DnsName <naam> -Type <type> -Server <ip>` | Tegenhanger van `dig @<server> <naam> <type>`. |
+| `-DnsOnly` | Alleen een DNS-vraag, het hosts-bestand en de cache tellen niet mee. |
+| `Get-DnsClientCache` / `Clear-DnsClientCache` | De DNS-cache van de client bekijken of leegmaken. |
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-dns{powershell}
+
+### DHCP-gegevens {#ps-dhcp}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `Get-CimInstance Win32_NetworkAdapterConfiguration` | Per adapter de DHCP-server en het begin en einde van de lease. |
+| `Get-WinEvent -LogName 'Microsoft-Windows-Dhcp-Client/Admin'` | De gebeurtenissen van de DHCP-client. |
+| `Get-DhcpServerv4Lease -ScopeId <netwerk>` | Op een Windows-DHCP-server: wie heeft welk adres. |
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-dhcp{powershell}
+
+### MTU testen {#ps-mtu}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `ping -f -l <bytes>` | `-f` verbiedt knippen, `-l` is de datagrootte. Datagrootte plus 28 is de grootte op de lijn. |
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-mtu{powershell}
+
+### Pakketten vangen met pktmon {#ps-capture}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `pktmon filter add -p <poort>` | Filtert op een poort. |
+| `pktmon start --capture` / `pktmon stop` | Start en stopt de capture. |
+| `pktmon etl2pcap <bestand>` | Zet het resultaat om naar pcap voor Wireshark. |
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-capture{powershell}
+
 ## Patchbeheer & basisoefeningen
 
 ### PSWindowsUpdate {#ps-pswindowsupdate}

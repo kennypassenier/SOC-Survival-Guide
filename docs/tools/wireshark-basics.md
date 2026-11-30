@@ -33,6 +33,10 @@ Een *display filter* verbergt pakketten na de capture. Een *capture filter* (BPF
 Onversleutelde protocollen (HTTP, FTP, Telnet) tonen wachtwoorden en inhoud in leesbare tekst. Behandel captures als vertrouwelijk.
 :::
 
+::: tip Op de opdrachtregel
+Op een server of router zonder grafische omgeving gebruik je tcpdump en TShark. Zie [tcpdump & TShark](/tools/packet-capture).
+:::
+
 ## Commands
 
 Parameters staan bij [tcpdump, tshark, nc & Wireshark](/scripting/bash#sh-capture).

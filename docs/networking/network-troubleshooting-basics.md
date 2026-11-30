@@ -2,6 +2,10 @@
 
 Een gestructureerde aanpak voor het diagnosticeren en oplossen van netwerkproblemen, van fysieke verbindingen tot DNS-resolutie.
 
+::: tip Interactieve versie
+Met de [beslisboom per laag](/networking/troubleshooting-by-layer) beantwoord je vragen met ja of nee en kom je bij de laag waar de fout zit, met de commando's erbij.
+:::
+
 ## Troubleshooting Methode
 
 ```mermaid

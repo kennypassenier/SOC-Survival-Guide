@@ -44,6 +44,10 @@ sequenceDiagram
 4. **Data Transfer:** Versleuteld verkeer tussen de gateways.
 5. **Termination:** De tunnel wordt verbroken bij inactiviteit of timeout.
 
+::: tip Verdieping
+Hoe WireGuard, IPsec en VXLAN er van buiten uitzien, wat ze kosten aan pakketgrootte en hoe je een handshake leest, staat op [Tunnels](/networking/tunnels-basics) en [MTU & MSS](/networking/mtu-and-mss).
+:::
+
 ## Commands
 
 ### Connectiviteit testen
@@ -70,3 +74,8 @@ Zelfs als de tunnel op **Established** staat, zal verkeer falen als de IPsec-fir
 *[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
 *[IKE]: Internet Key Exchange: het protocol waarmee IPsec sleutels en parameters afspreekt
 *[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk
+
+*[ESP]: Encapsulating Security Payload: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert
+*[MSS]: Maximum Segment Size: de grootste hoeveelheid TCP-data in één segment, meestal de MTU min 40
+*[MTU]: Maximum Transmission Unit: de grootste pakketgrootte die een link kan dragen, op Ethernet 1500 bytes
+*[VXLAN]: Virtual Extensible LAN: een tunnel die Ethernet-frames in UDP-pakketten (poort 4789) pakt, zonder versleuteling

@@ -287,6 +287,106 @@ Plekken waar een aanvaller op Linux toegang behoudt na een herstart.
 
 <<< @/snippets/bash/network.sh#network-extra{bash}
 
+## Netwerkdiagnose
+
+Gereedschap om per laag te zien wat er op een Linux-host of -router gebeurt: tabellen, captures, DHCP, DNS, MTU, firewalltellers, tunnels en routering. De uitleg en animaties staan bij [Switching & L2-aanvallen](/networking/switching-basics), [DHCP](/networking/dhcp-basics), [DNS](/networking/dns-basics), [MTU & MSS](/networking/mtu-and-mss), [Tunnels](/networking/tunnels-basics) en [Packet capture](/tools/packet-capture).
+
+### Switching, buurtabel & routes {#sh-l2}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `ip -br a` / `ip -br link` | Interfaces compact: één regel per interface. |
+| `ip neigh show` | ARP- en buurtabel met toestand: `REACHABLE`, `STALE`, `FAILED`. |
+| `bridge fdb show br <bridge>` | MAC-adrestabel van een bridge: MAC, poort en vlan. |
+| `bridge link` | Poortstatus van een bridge, dus ook spanning tree (`forwarding`, `blocking`). |
+| `bridge vlan show` | VLAN's per poort. |
+| `ip route get <adres>` | Welke route en welk bronadres de kernel kiest. Toont ook een geleerde pad-MTU. |
+| `ip -s link show <interface>` | Tellers met fouten en drops. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-l2{bash}
+
+### Captures lezen: tcpdump & tshark {#sh-capture-analyse}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `tcpdump -nn -i <interface>` | Live meekijken zonder namen en poortnamen op te zoeken. |
+| `-e` | Toont ook de MAC-adressen. |
+| `-w <bestand>` / `-r <bestand>` | Een capture bewaren of teruglezen. |
+| `-v` / `-X` | Alle velden en opties, of de bytes zelf in hex en tekst. |
+| `'udp port 67 or udp port 68'` | Capture filter (BPF): bepaalt wat er wordt vastgelegd. |
+| `tshark -Y '<filter>'` | Display filter: bepaalt wat je ziet. Zelfde taal als in Wireshark. |
+| `-T fields -e <veld>` | Alleen de gekozen velden, handig om te tellen en te sorteren. |
+| `-z conv,tcp` | Samenvatting van gesprekken: wie praat met wie, hoeveel en hoe lang. |
+| `tshark -G fields` | Alle bekende veldnamen. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-capture{bash}
+
+::: tip Vangen en lezen gescheiden
+Vang met `tcpdump -w` en lees daarna zo vaak je wilt met `tcpdump -r` of `tshark -r`. Lezen vraagt geen `sudo`.
+:::
+
+### DHCP controleren {#sh-dhcp}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `ip -4 addr show dev <interface>` | `dynamic` en `valid_lft` tonen dat het adres uit een lease komt en hoe lang het nog geldt. |
+| `ip -4 route` | Routes met `proto dhcp` komen uit DHCP. |
+| `journalctl -b -t dhcpcd` | Wat de DHCP-client deed. |
+| `dhcpcd -4 -U <interface>` | De lease als variabelen, alleen lezen. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-dhcp{bash}
+
+### DNS met dig {#sh-dig}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `dig @<server> <naam>` | Vraagt een specifieke server. |
+| `+short` | Alleen het antwoord. |
+| `<naam> <type>` | `A`, `AAAA`, `MX`, `TXT`, `NS`, `SOA`, `CNAME`, `SRV`. |
+| `-x <adres>` | Omgekeerd opzoeken (PTR). |
+| `+time=<s> +tries=<n>` | Korter wachten bij een storing. Standaard 5 seconden en 3 pogingen. |
+| `+trace` | Volgt het pad van de root naar het antwoord. |
+| `resolvectl status` | De DNS-instellingen van de host (systemd-resolved). |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-dns{bash}
+
+### MTU, pad & doorvoer {#sh-mtu}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `ping -M do -s <bytes>` | `-M do` verbiedt knippen (DF). Data plus 28 bytes is de grootte op de lijn. |
+| `tracepath -n <adres>` | Toont de pad-MTU per hop. |
+| `mtr -n -r -c <n>` | Pad en verlies per hop als rapport. |
+| `iperf3 -s` / `iperf3 -c <adres>` | Doorvoer meten met een server en een client. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-mtu{bash}
+
+<<< @/snippets/bash/netdiag.sh#netdiag-perf{bash}
+
+### nftables {#sh-nft}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `nft list ruleset` | Alle regels, met tellers (`counter`). |
+| `nft add table ip <naam>` | Een tabel voor IPv4. |
+| `add chain … { type filter hook input … }` | Een keten op het inkomende verkeer. |
+| `add rule … counter drop` | Een regel die weggooit en telt. De teller bewijst dat er verkeer langskwam. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-nft{bash}
+
+### Tunnels & routering (WireGuard, IPsec, FRR) {#sh-tunnels}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `wg show` | WireGuard: peer, endpoint, `AllowedIPs`, laatste handshake en verkeer. |
+| `swanctl --list-sas` | IPsec: de IKE SA en de CHILD SA met hun SPI's. |
+| `ip xfrm state` / `ip xfrm policy` | De kernel-kant van IPsec. |
+| `vtysh -c '<show-commando>'` | FRR: `show ip route`, `show ip ospf neighbor`, `show bgp summary`, `show vrrp`. |
+
+<<< @/snippets/bash/netdiag.sh#netdiag-tunnels{bash}
+
+<<< @/snippets/bash/netdiag.sh#netdiag-frr{bash}
+
 ## Recon & packet capture
 
 ### nmap {#sh-nmap}

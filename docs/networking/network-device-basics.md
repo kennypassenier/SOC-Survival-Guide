@@ -61,3 +61,5 @@ Zonder statische route bereiken pakketten vanaf het nieuwe subnet de firewall we
 
 *[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
 *[NAT]: Network Address Translation: vervangt private adressen en poorten door een publiek adres
+
+*[DNS]: Domain Name System: vertaalt namen naar IP-adressen

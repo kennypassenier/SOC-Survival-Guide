@@ -70,3 +70,5 @@ Parameters en uitleg staan in de referenties: [icacls](/scripting/cmd#cmd-icacls
 *[DAC]: Discretionary Access Control: de eigenaar bepaalt de rechten
 *[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
 *[RBAC]: Role-Based Access Control: rechten volgen uit functierollen
+
+*[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object

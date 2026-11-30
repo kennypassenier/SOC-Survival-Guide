@@ -34,3 +34,6 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 *[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
 *[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
 *[PKI]: Public Key Infrastructure: certificaten, CA's en regels voor vertrouwen
+
+*[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object
+*[CA]: Certificate Authority: de partij die certificaten uitgeeft en ondertekent

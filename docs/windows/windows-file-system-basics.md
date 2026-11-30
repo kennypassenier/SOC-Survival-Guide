@@ -111,3 +111,5 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
 *[DNS]: Domain Name System: vertaalt namen naar IP-adressen
 *[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
 *[SAM]: Security Account Manager: de lokale database met Windows-accounts en wachtwoordhashes
+
+*[ACE]: Access Control Entry: één regel in een ACL die zegt wie welke rechten heeft

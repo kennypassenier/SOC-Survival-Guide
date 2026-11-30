@@ -27,6 +27,14 @@ Wat je op het ene platform doet, heeft meestal een directe tegenhanger op het an
 | Poort of verbinding testen | `Test-NetConnection` | `nc -zv` | `telnet`, `ping` |
 | Open verbindingen | `Get-NetTCPConnection` | `ss -tulpn` | `netstat -ano` |
 | DNS opvragen | `Resolve-DnsName` | `dig`, `nslookup` | `nslookup` |
+| ARP- en buurtabel | `Get-NetNeighbor` | `ip neigh` | `arp -a` |
+| Routeringstabel | `Get-NetRoute` | `ip route` | `route print` |
+| MAC-adrestabel van een switch | niet van toepassing | `bridge fdb show` | niet van toepassing |
+| DNS-vraag met type en server | `Resolve-DnsName -Type -Server` | `dig @server naam type` | `nslookup -type=` |
+| DHCP-lease vernieuwen | `Get-CimInstance Win32_NetworkAdapterConfiguration` | `dhcpcd -U`, `ip addr` | `ipconfig /renew` |
+| MTU testen | `ping -f -l` | `ping -M do -s` | `ping -f -l` |
+| Pad en verlies per hop | `Test-NetConnection -TraceRoute` | `mtr -n -r` | `pathping` |
+| Pakketten vangen | `pktmon` | `tcpdump -w` | `netsh trace` |
 | Gebruikers beheren | `Get-LocalUser` | `useradd`, `usermod` | `net user` |
 
 ## Voorbeelden naast elkaar

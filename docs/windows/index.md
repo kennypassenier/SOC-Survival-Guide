@@ -28,3 +28,5 @@ Windows is het meest voorkomende doelwit en tegelijk de belangrijkste bron van t
 *[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
 *[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams
 *[OU]: Organizational Unit: een container in Active Directory waaraan beleid kan worden gekoppeld
+
+*[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object
