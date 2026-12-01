@@ -552,6 +552,24 @@ Uitleg: [Linux File System](/linux/linux-file-system-basics#lab).
 
 <<< @/snippets/bash/linux-fs.sh#lfs-logins{bash}
 
+### IP Addressing Basics {#sh-ip-addressing}
+
+Uitleg: [IP-adressering](/networking/ip-addressing-basics#lab).
+
+| Commando | Betekenis |
+| :--- | :--- |
+| `ifconfig` | Oudere tegenhanger van `ip a`: `HWaddr`, `inet addr`, `Mask`. |
+| `cat /etc/network/interfaces` | Statische netwerkconfiguratie (Debian, ifupdown). |
+| `<commando> &` | Start een programma op de achtergrond. |
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-config{bash}
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-test{bash}
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-arp{bash}
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-gns3{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

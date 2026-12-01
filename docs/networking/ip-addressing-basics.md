@@ -1,6 +1,39 @@
+---
+outline: [2, 3]
+---
+
 # IP-Adressering & Connectiviteit
 
 Fundamenten van IPv4-adressering, routering en het Address Resolution Protocol (ARP) voor netwerkbeheer en triage.
+
+## Quick reference
+
+| Taak | Linux | Windows |
+| :--- | :--- | :--- |
+| IP, masker en MAC | `ip a`, `ifconfig` | `ipconfig /all` |
+| Default gateway | `netstat -r`, `ip route` | `route print` |
+| Statische config (Debian) | `cat /etc/network/interfaces` | |
+| Gateway testen | `ping -c 4 <gateway>` | `ping <gateway>` |
+| ARP-cache | `arp -a` | `arp -a` |
+| ARP in Wireshark | Displayfilter `arp` | |
+
+| Begrip | Waarde |
+| :--- | :--- |
+| **IPv4** | 32 bit, vier octetten van 0 tot 255, bijvoorbeeld `192.168.10.100` |
+| **IPv6** | 128 bit |
+| **Subnetmasker** | `255` = netwerkdeel, `0` = hostdeel; `255.255.255.0` is `/24` |
+| **MAC-adres** | 12 hexadecimale tekens, uniek op het lokale segment; hoofdletters maken niet uit |
+| **Broadcast-MAC** | `ff:ff:ff:ff:ff:ff` |
+
+### ifconfig lezen {#ifconfig}
+
+| Veld (oude ifconfig) | Veld (`ip a`) | Betekenis |
+| :--- | :--- | :--- |
+| `HWaddr` | `link/ether` | MAC-adres |
+| `inet addr` | `inet` | IPv4-adres |
+| `Mask` | `/24` achter het adres | Subnetmasker |
+| `lo` | `lo` | Loopback: het systeem praat met zichzelf |
+| `eth0`, `ens5` | `eth0`, `ens5` | De netwerkkaart |
 
 ## Theorie & Concepten
 
@@ -73,6 +106,52 @@ Volg deze volgorde bij verbindingsproblemen:
 ### ARP-analyse
 - **Lokaal verkeer:** ARP-request gaat direct naar de doelhost.
 - **Extern verkeer:** De host doet een ARP-request voor de **MAC van de gateway**, niet de uiteindelijke bestemming. De router handelt de rest af.
+- **Wederzijds:** Na een ARP-reply stuurt de ontvanger vaak zelf een ARP-request terug naar de vrager, omdat hij verwacht dat er meer verkeer volgt. Twee pings naar twee bestemmingen geven zo vier ARP-requests.
+- **Cache:** Pingt een host twee adressen in een ander netwerk, dan blijft de ARP-cache gelijk: er staat alleen de MAC van de router in.
+
+### Labcommando's {#lab}
+
+De oefening gebruikt GNS3 met vier Linux-hosts, twee switches en een router tussen `192.168.0.0/24` en `192.168.1.0/24`.
+
+::: code-group
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-config{bash} [Configuratie]
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-test{bash} [Verbinding]
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-arp{bash} [ARP]
+
+<<< @/snippets/bash/ip-addressing.sh#ipa-gns3{bash} [GNS3]
+
+:::
+
+- Staat de gateway verkeerd in `/etc/network/interfaces`, dan verschijnt hij niet als default gateway in `netstat -r`.
+- Valt de router weg, dan bereikt `192.168.0.0/24` het andere netwerk niet meer; de hosts in het eigen netwerk blijven bereikbaar.
+- In een virtuele omgeving zoals GNS3 veranderen MAC-adressen bij elke herstart. Echte hardware houdt zijn MAC, al kunnen smartphones een willekeurig MAC gebruiken voor privacy.
+
+## Routering {#routering}
+
+Een router heeft een IP-adres in elk netwerk dat hij verbindt, bijvoorbeeld `192.168.10.1` en `192.168.11.1`. Hosts in hetzelfde netwerk praten rechtstreeks (via ARP), hosts in een ander netwerk gaan via de gateway. Een router stuurt pakketten voor onbekende netwerken door naar zijn eigen gateway, bijvoorbeeld richting internet.
+
+```mermaid
+flowchart LR
+    A["192.168.10.10"] --- S1["Switch"]
+    B["192.168.10.20"] --- S1
+    S1 --- R["Router<br/>192.168.10.1 | 192.168.11.1"]
+    R --- S2["Switch"]
+    S2 --- C["192.168.11.10"]
+    S2 --- D["192.168.11.20"]
+```
+
+TCP, UDP en de bekende poorten staan op [Poorten & Protocollen](/networking/ports-and-protocols).
+
+## SOC use
+
+- Kan een host niets buiten zijn netwerk bereiken, controleer eerst de gateway: `netstat -r` en een ping ernaar. Zie [Netwerk ligt plat](/guides/network-outage).
+- Een ARP-cache waarin het MAC van de gateway plots verandert, of waarin twee IP's hetzelfde MAC hebben, wijst op ARP-spoofing.
+- Een onverwachte wijziging in `/etc/network/interfaces` of de routeringstabel kan verkeer omleiden.
+
+*[GNS3]: Graphical Network Simulator 3: software om netwerken met routers, switches en hosts te simuleren
 
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[DNS]: Domain Name System: vertaalt namen naar IP-adressen
