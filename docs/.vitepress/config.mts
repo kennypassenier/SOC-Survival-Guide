@@ -280,7 +280,8 @@ export default withMermaid({
                 {
                     text: 'SIEM',
                     items: [
-                        { text: 'SIEM basics', link: '/detection/siem-basics' }
+                        { text: 'SIEM basics', link: '/detection/siem-basics' },
+                        { text: 'Search expressions', link: '/detection/siem-search-expressions' }
                     ]
                 },
                 cliSidebar

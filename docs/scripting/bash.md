@@ -680,6 +680,12 @@ Uitleg: [Windows Event Logs](/detection/windows-event-logs). Op de Wazuh-server 
 
 <<< @/snippets/bash/soc-lab.sh#wel-wazuh-ip{bash}
 
+### SIEM Search Expressions {#sh-siem-search-lab}
+
+Uitleg en de DQL-queries: [SIEM Search Expressions](/detection/siem-search-expressions). Dezelfde voorbereiding als bij Windows Event Logs (`ip a` op de Wazuh-server), daarna een RDP-login met Remmina om een event 4624 te genereren.
+
+<<< @/snippets/bash/soc-lab.sh#siem-search-rdp{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

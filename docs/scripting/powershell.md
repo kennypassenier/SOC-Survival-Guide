@@ -161,6 +161,10 @@ Het lab uit [Windows Event Logs](/detection/windows-event-logs) gebruikt geen cm
 
 <<< @/snippets/ps/event-logs.ps1#wel-lab{powershell}
 
+In [SIEM Search Expressions](/detection/siem-search-expressions) volgt daarna nog het IP-adres van de Windows-server, voor de RDP-login vanaf de Wazuh-server:
+
+<<< @/snippets/ps/event-logs.ps1#siem-search-windows{powershell}
+
 ### Processen en verbindingen uitgebreid {#ps-process-extended}
 
 | Parameter | Betekenis |

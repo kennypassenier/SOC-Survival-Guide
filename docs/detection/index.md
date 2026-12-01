@@ -14,6 +14,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Pagina | Inhoud |
 | :--- | :--- |
 | [SIEM Basics](/detection/siem-basics) | Wat een SIEM doet, Wazuh, alertniveaus, filters en een bruteforce terugvinden |
+| [SIEM Search Expressions](/detection/siem-search-expressions) | Querytalen (KQL, DQL, SPL, AQL), DQL-syntax, Windows-velden in Wazuh en tabelweergave |
 
 ## Snel naar
 
@@ -22,6 +23,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Ik krijg een onbekend log: waar begin ik? | [Een nieuw log profileren](/detection/log-analysis-basics#een-nieuw-log-profileren) |
 | Signature, anomaly of correlation alert? | [Drie soorten alerts](/soc/soc-roles-and-operations#drie-soorten-alerts) |
 | Wat betekent Event ID 4624, 4625 of 4720? | [Veelgebruikte Event ID's](/detection/windows-event-logs#veelgebruikte-event-id-s-security-log) |
+| Hoe schrijf ik een DQL-query met `and`, `not` of een wildcard? | [DQL-syntax](/detection/siem-search-expressions#dql-syntax) |
 | Welke commando's om een log te filteren en te tellen? | [grep, cut, sort & uniq](/scripting/bash#sh-log-analysis) |
 
 ## Related

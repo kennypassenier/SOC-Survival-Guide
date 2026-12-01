@@ -18,6 +18,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Anomaly-based detection** | Detectie van afwijkingen van een baseline van normaal gedrag. |
 | **apk** | Pakketbeheerder van Alpine Linux, vergelijkbaar met `apt`. |
 | **AppArmor** | Linux-beveiligingsmodule die per programma beperkt wat het mag. |
+| **AQL** | *Ariel Query Language*: querytaal van IBM QRadar. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
@@ -85,6 +86,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DNS resolver** | Dienst die DNS-vragen voor lokale clients doet, zonder zelf zonebestanden te hosten. Zie [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
+| **DQL** | *Dashboards Query Language*: querytaal van OpenSearch Dashboards en Wazuh, met `veld:waarde`, `and`, `or`, `not`. |
 | **DSRM** | *Directory Services Restore Mode*: de herstelmodus van een domain controller, met een eigen wachtwoord. |
 
 ## E
@@ -159,6 +161,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
 | **Impossible travel** | Logins van hetzelfde account vanaf locaties die te ver uit elkaar liggen voor de tijd ertussen. |
 | **Incremental backup** | Back-up van alles wat gewijzigd is sinds de vorige back-up, van welk type ook. |
+| **Index pattern** | De databron in Discover, zoals `wazuh-alerts-*`. |
 | **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
 | **Interesting traffic** | Verkeer naar het subnet aan de andere kant van een IPsec-tunnel, dat de opbouw van de tunnel start. |
@@ -175,6 +178,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **KB** | *Knowledge Base*: het nummer van een Microsoft-update, dat verwijst naar het artikel erover, zoals KB890830. Zie [Patching](/security/patching-basics). |
+| **KQL** | *Kibana Query Language*: querytaal van Elastic/Kibana. |
 
 ## L
 
@@ -268,6 +272,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **RBAC** | *Role-Based Access Control*: rechten volgen uit functierollen. |
 | **RCE** | *Remote Code Execution*: een aanvaller kan op afstand code uitvoeren. |
+| **Remmina** | RDP-client voor Linux. |
 | **REPL** | *Read-Eval-Print Loop*: de interactieve Python-shell die elke regel meteen uitvoert. Zie [Python Basics](/scripting/python-basics). |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
 | **Risk** | Mate waarin een organisatie bedreigd wordt door een mogelijke gebeurtenis; vereenvoudigd: likelihood × impact. Zie [Defensive Security & Cyber Risk](/soc/defensive-security-and-risk). |
@@ -291,6 +296,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Search domain** | Domein in `/etc/resolv.conf` dat aan korte namen wordt toegevoegd, zodat `FILESERVER` werkt in plaats van de FQDN. |
+| **Search expression** | Query met voorwaarden waarmee een SIEM de passende records toont. Zie [SIEM Search Expressions](/detection/siem-search-expressions). |
 | **Security Association (SA)** | De afspraak over sleutels, algoritmes en levensduur van een IPsec-tunnel. Phase 1 levert de IKE SA, Phase 2 de IPsec SA. Zie [VPN](/networking/vpn-basics). |
 | **Security ticket** | Werkdocument rond een of meer alerts of aanvragen, met ruimte voor notities en overdracht. Zie [Security Ticketing](/soc/security-ticketing). |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
@@ -307,6 +313,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SOC** | *Security Operations Center*: het team dat een organisatie bewaakt, alerts afhandelt en op incidenten reageert. Zie [SOC Roles & Operations](/soc/soc-roles-and-operations). |
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
+| **SPL** | *Search Processing Language*: querytaal van Splunk, met `veld=waarde`. |
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **SSTP** | *Secure Socket Tunneling Protocol*: Microsoft-VPN over TCP 443. |
 | **Stateful firewall** | Firewall die sessies bijhoudt, zodat antwoorden op toegelaten verkeer automatisch terug mogen. Zie [Firewalls](/security/firewall-basics). |

@@ -12,3 +12,8 @@ firefox &
 # Windows Event Logs: IP-adres van de Wazuh-server opzoeken (voor het hosts-bestand op Windows)
 ip a
 #endregion wel-wazuh-ip
+
+#region siem-search-rdp
+# SIEM Search Expressions: RDP-client Remmina op de achtergrond starten om een login te genereren
+remmina &
+#endregion siem-search-rdp

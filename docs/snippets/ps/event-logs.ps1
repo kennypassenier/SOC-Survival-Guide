@@ -9,3 +9,8 @@ ping wazuh
 net stop wazuh
 net start wazuh
 #endregion wel-lab
+
+#region siem-search-windows
+# SIEM Search Expressions: IP-adres van de Windows-server opzoeken voor de RDP-login
+ipconfig
+#endregion siem-search-windows
