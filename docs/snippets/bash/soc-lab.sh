@@ -17,3 +17,19 @@ ip a
 # SIEM Search Expressions: RDP-client Remmina op de achtergrond starten om een login te genereren
 remmina &
 #endregion siem-search-rdp
+
+#region siem-rule
+# SIEM Detection and Alerting: root worden en de ingebouwde regel bekijken (regel 92653 = RDP-login)
+sudo su -
+vi /var/ossec/ruleset/rules/0840-win_event_channel.xml
+
+# In een nieuw tabblad: eigen regels staan in local_rules.xml (nano: Ctrl+O opslaan, Ctrl+X sluiten)
+sudo nano /var/ossec/etc/rules/local_rules.xml
+
+# Wazuh-manager herstarten zodat de nieuwe regel actief wordt
+sudo systemctl restart wazuh-manager.service
+
+# Scorescript van het lab
+cd ~/Desktop
+sudo ./lab-flag.sh
+#endregion siem-rule

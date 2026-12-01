@@ -163,6 +163,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **icacls** | Windows-commando om ACL's te tonen, kopiëren en wijzigen. Zie [icacls](/scripting/cmd#cmd-icacls). |
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
 | **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
+| **if_sid** | Element in een Wazuh-regel dat de ouderregel aanwijst; de regel gaat alleen af als de ouder eerst afging. |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
 | **Impossible travel** | Logins van hetzelfde account vanaf locaties die te ver uit elkaar liggen voor de tijd ertussen. |
 | **Incremental backup** | Back-up van alles wat gewijzigd is sinds de vorige back-up, van welk type ook. |
@@ -191,11 +192,14 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **L2TP** | *Layer 2 Tunneling Protocol*: tunnelprotocol zonder eigen versleuteling, meestal met IPsec. |
 | **LAN** | *Local Area Network*: een netwerk in een beperkt gebied. |
+| **Lateral movement** | Een aanvaller die zich van het ene systeem naar het andere binnen het netwerk verplaatst. |
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
 | **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
+| **Local rule** | Eigen detectieregel in Wazuh, in `/var/ossec/etc/rules/local_rules.xml`, met ID vanaf 100000. |
 | **Log aggregator** | Systeem dat logs verzamelt en normaliseert voor ze naar een SIEM gaan. |
 | **Log record** | Eén entry in een log, meestal één event of observatie. Zie [Log Analysis](/detection/log-analysis-basics). |
+| **Logon type** | Veld in Event 4624 dat zegt hoe iemand aanmeldde: 2 interactief, 3 netwerk, 10 RDP. Zie [SIEM Detection & Alerting](/detection/siem-detection-and-alerting#logon-types-event-4624). |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
 | **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
 | **LSDOU** | *Local, Site, Domain, OU*: de volgorde waarin GPO's worden toegepast. |
@@ -338,6 +342,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Tabletop exercise** | Een plan doorlopen aan tafel aan de hand van een scenario. |
 | **TCP connect scan** | Full-open poortscan (`nmap -sT`) die de handshake voltooit. |
+| **Telemetry** | Ruwe gegevens over wat er in een omgeving gebeurt, zoals logs, ook als ze geen alert zijn. |
 | **TheHive** | Open-source platform voor security-tickets (cases). |
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **Threat hunting** | Proactief zoeken naar dreigingen die de bestaande detectie mist. |

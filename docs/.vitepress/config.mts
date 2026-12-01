@@ -281,7 +281,8 @@ export default withMermaid({
                     text: 'SIEM',
                     items: [
                         { text: 'SIEM basics', link: '/detection/siem-basics' },
-                        { text: 'Search expressions', link: '/detection/siem-search-expressions' }
+                        { text: 'Search expressions', link: '/detection/siem-search-expressions' },
+                        { text: 'Detection & alerting', link: '/detection/siem-detection-and-alerting' }
                     ]
                 },
                 {

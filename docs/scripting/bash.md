@@ -686,6 +686,12 @@ Uitleg en de DQL-queries: [SIEM Search Expressions](/detection/siem-search-expre
 
 <<< @/snippets/bash/soc-lab.sh#siem-search-rdp{bash}
 
+### SIEM Detection and Alerting {#sh-siem-rule-lab}
+
+Uitleg en de regel zelf: [SIEM Detection & Alerting](/detection/siem-detection-and-alerting). `sudo su -` maakt je root, `vi` en `nano` zijn teksteditors (in nano: `Ctrl+O` opslaan, `Ctrl+X` sluiten), `systemctl restart` herstart een service. Voorbereiding en RDP-login zoals bij [SIEM Search Expressions](#sh-siem-search-lab).
+
+<<< @/snippets/bash/soc-lab.sh#siem-rule{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.
