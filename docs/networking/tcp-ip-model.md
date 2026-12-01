@@ -28,6 +28,10 @@ In de praktijk gebruik je beide: TCP/IP voor wat een protocol doet, OSI layer nu
 De onderste laag heet ook **Link layer**. Het idee is hetzelfde: de laag die toegang (een link) tot het netwerk geeft.
 :::
 
+::: tip Ezelsbruggetje
+**A TIN**, van boven naar onder: **A**pplication, **T**ransport, **I**nternet, **N**etwork Access. Alleen de lagen van TCP en IP bleven ongewijzigd ten opzichte van OSI; de andere zijn samengevoegd.
+:::
+
 Beide modellen helpen ook bij een inventaris: overloop het netwerk laag per laag en vraag wat er op elke laag draait en hoe het beveiligd is. Dat is [defense in depth](/security/security-fundamentals#defense-in-depth) in de praktijk.
 
 ## Encapsulation in TCP/IP
