@@ -1,6 +1,8 @@
 #region defender
+#region defender-lab
 # Scan één specifieke map: -ScanType CustomScan combineert met -ScanPath (vereist een verhoogde sessie)
 Start-MpScan -ScanPath C:\Evil\ -ScanType CustomScan
+#endregion defender-lab
 
 # Werk eerst de virusdefinities bij
 Update-MpSignature

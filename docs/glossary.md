@@ -9,6 +9,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ACE** | *Access Control Entry*: één regel in een ACL die zegt wie welke rechten heeft. |
 | **ACL** | *Access Control List*: de lijst van ACE's op een bestand, map of ander object. Zie [Access Control](/security/access-control-basics). |
 | **AD DS** | *Active Directory Domain Services*: de serverrol die een domein met centrale accounts en beleid mogelijk maakt. Zie [Active Directory](/windows/active-directory-basics). |
+| **Adaptive antivirus** | Antivirus die heuristiek en gedragsanalyse combineert, bijleert en zelf signatures aanmaakt en deelt. Vaak verkocht als machine learning of AI. Zie [Antivirus](/security/antivirus-basics). |
 | **AES** | *Advanced Encryption Standard*: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit. |
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
 | **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
@@ -45,6 +46,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
 | **Continuous backup** | Na één full back-up wordt nieuwe data doorlopend naar de opslag gestuurd. |
+| **Cryptojacking** | Malware die de rekenkracht van een systeem gebruikt om cryptomunten te minen. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
 | **Cyber Kill Chain** | Het model van Lockheed Martin met zeven fasen van een aanval. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#kill-chain). |
@@ -161,6 +163,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **MAC (access control)** | *Mandatory Access Control*: het systeem bepaalt toegang op basis van labels. |
 | **MAC address** | Het hardwareadres van een netwerkkaart, geldig binnen het lokale netwerk. |
 | **Man-in-the-middle** | Een aanvaller die zich tussen twee partijen plaatst en meeleest of wijzigt, bijvoorbeeld via ARP-spoofing. Zie [Switching](/networking/switching-basics). |
+| **Microsoft Defender for Endpoint** | Uitbreiding op Defender Antivirus met EDR, onderzoek en centraal beheer. |
 | **MITRE ATT&CK** | Een kennisbank van tactieken en technieken van aanvallers. Zie de [Roadmap](/roadmap). |
 | **MSS** | *Maximum Segment Size*: de grootste hoeveelheid TCP-data in één segment, meestal de MTU min 40. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **MTU** | *Maximum Transmission Unit*: de grootste pakketgrootte die een link kan dragen, op Ethernet 1500 bytes. Zie [MTU & MSS](/networking/mtu-and-mss). |
@@ -211,6 +214,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **QoD** | *Quality of Detection*: hoe betrouwbaar een detectie van OpenVAS is. |
+| **Quarantaine** | Geïsoleerde opslag waar antivirus verdachte bestanden plaatst zodat ze niet meer uitgevoerd kunnen worden. |
 
 ## R
 
