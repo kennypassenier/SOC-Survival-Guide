@@ -10,6 +10,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ACL** | *Access Control List*: de lijst van ACE's op een bestand, map of ander object. Zie [Access Control](/security/access-control-basics). |
 | **AD DS** | *Active Directory Domain Services*: de serverrol die een domein met centrale accounts en beleid mogelijk maakt. Zie [Active Directory](/windows/active-directory-basics). |
 | **Adaptive antivirus** | Antivirus die heuristiek en gedragsanalyse combineert, bijleert en zelf signatures aanmaakt en deelt. Vaak verkocht als machine learning. Zie [Antivirus](/security/antivirus-basics). |
+| **ADUC** | *Active Directory Users and Computers* (`dsa.msc`): de console om OU's, gebruikers en groepen te beheren. |
 | **AES** | *Advanced Encryption Standard*: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit. |
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
 | **AH** | *Authentication Header*: IPsec-protocol voor authenticatie en integriteit, zonder versleuteling. |
@@ -71,6 +72,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
 | **Differential backup** | Back-up van alles wat gewijzigd is sinds de laatste full back-up. |
 | **Display filter** | Wireshark-filter die pakketten na de capture verbergt of toont, zoals `icmp or arp`. Zie [Wireshark](/tools/wireshark-basics). |
+| **Distinguished Name (DN)** | Volledige plaats van een object in AD, zoals `OU=Hall of Doom,DC=legionofdoom,DC=local`. Zie [Active Directory](/windows/active-directory-basics). |
 | **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DNS resolver** | Dienst die DNS-vragen voor lokale clients doet, zonder zelf zonebestanden te hosten. Zie [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). |
@@ -189,6 +191,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
 | **Need to know** | Toegang tot informatie alleen als je ze nodig hebt voor je werk. |
+| **NetBIOS-naam** | Korte domeinnaam van maximaal 15 tekens, zoals `LEGIONOFDOOM`. |
 | **NIC** | *Network Interface Card*: de netwerkkaart van een computer. |
 | **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
 | **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
@@ -255,6 +258,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SA** | *Security Association*: de afgesproken sleutels en algoritmen voor één richting of één tunnel bij IPsec. Zie [Tunnels](/networking/tunnels-basics). |
 | **Salt** | Willekeurige extra data bij het hashen van een wachtwoord, zodat gelijke wachtwoorden verschillende hashes geven. |
 | **SAM** | *Security Account Manager*: de lokale database met Windows-accounts en wachtwoordhashes. |
+| **SamAccountName** | Aanmeldnaam in de oude vorm (pre-Windows 2000), gebruikt als `DOMEIN\gebruiker`. |
 | **Scanning** | Een netwerk afzoeken naar actieve hosts, open poorten en het type dienst. Zie [Nmap](/tools/nmap-basics). |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
@@ -301,6 +305,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **udhcpc** | Lichte DHCP-client van BusyBox, onder meer op Alpine Linux. |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
+| **UPN** | *User Principal Name*: aanmeldnaam in e-mailvorm, zoals `lex.luthor@legionofdoom.local`. |
 | **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
 | **UTP** | *Unshielded Twisted Pair*: de gangbare netwerkkabel. |
 

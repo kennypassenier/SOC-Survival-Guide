@@ -1,6 +1,59 @@
+---
+outline: [2, 3]
+---
+
 # Active Directory Basics
 
 De opbouw van Active Directory, het opzetten van een domein en het beheren van OU's, gebruikers en groepen.
+
+## Quick reference
+
+| Niveau | Rol |
+| :--- | :--- |
+| **Forest** | Hoogste niveau en **security boundary**. Gedeeld schema, global catalog en configuratie |
+| **Tree** | Domeinen onder één DNS-naamruimte (`cybrary.it`, `eu.cybrary.it`) |
+| **Domain** | Administratieve grens met eigen AD-database |
+| **OU** | Logische map voor users, groups en computers; GPO's koppelbaar |
+| **Container** | Standaardmap zoals *Users*; **geen** GPO's koppelbaar |
+
+| Groepsscope | Bevat | Gebruik |
+| :--- | :--- | :--- |
+| **Global** | Accounts en groepen uit hetzelfde domein | Gebruikers per functie |
+| **Domain Local** | Accounts en groepen | Rechten op resources |
+| **Universal** | Accounts en groepen uit elk domein van het forest | Pas nodig bij meerdere domeinen |
+
+**AGDLP:** Accounts → Global → Domain Local → Permissions.
+
+### Namen van één gebruiker
+
+| ADUC-veld | PowerShell-parameter | Voorbeeld |
+| :--- | :--- | :--- |
+| First name | `-GivenName` | `Lex` |
+| Last name | `-Surname` | `Luthor` |
+| Full name | `-Name` | `Lex Luthor` |
+| User logon name | `-UserPrincipalName` | `lex.luthor@legionofdoom.local` |
+| User logon name (pre-Windows 2000) | `-SamAccountName` | `LEGIONOFDOOM\lex.luthor` |
+| *(locatie)* | `-Path` | `OU=Hall of Doom,DC=legionofdoom,DC=local` |
+
+### Labcommando's
+
+::: code-group
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-install-windowsfeature{powershell} [Installeren]
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-install-addsforest{powershell} [Forest]
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-get-addomain{powershell} [Domein]
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-new-adorganizationalunit-get-adorganizat{powershell} [OU]
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-new-aduser-get-aduser{powershell} [User]
+
+<<< @/snippets/ps/windows-active-directory.ps1#ad-new-adgroup-get-adgroup-add-adgroupmembe{powershell} [Groep]
+
+:::
+
+GUI: `dsa.msc` opent **Active Directory Users and Computers** (ADUC). Zie [dsa.msc & servermanager](/scripting/cmd#cmd-dsa-msc-servermanager).
 
 ## Concepts
 
@@ -54,6 +107,32 @@ flowchart LR
 * **Het AGDLP-principe (Microsoft Best Practice):**
   * **A**ccounts (gebruikers) → worden lid van **G**lobal Groups (functierollen) → worden lid van **D**omain **L**ocal Groups (toegangsgroepen op een bron) → krijgen **P**ermissions (machtigingen zoals *Modify* of *Read* op een map of share).
   * Dit voorkomt een onbeheersbaar web van directe gebruikersrechten op mappen en servers.
+
+* In productie zie je vaak dat gebruikers of Global groups rechtstreeks rechten krijgen. Dat werkt, maar groeit uit tot een onbeheersbaar kluwen.
+* Met één domein per forest zijn Universal groups niet nodig.
+
+### Domain controller installeren
+
+* Elke Windows Server-versie kan gepromoveerd worden; gebruik bij voorkeur de nieuwste en voorzie genoeg CPU en geheugen.
+* Twee stappen: eerst de rol **AD DS** installeren (Server Manager > *Add Roles and Features*, of `Install-WindowsFeature`), daarna de server **promoveren** (melding *Promote this server to a domain controller*, of `Install-ADDSForest`).
+* Bij een nieuw forest geef je de **root domain name** (bijvoorbeeld `superfriends.local`) en een **DSRM-wachtwoord** op, nodig om AD te herstellen of te repareren.
+* De **NetBIOS-naam** wordt automatisch afgeleid (`SUPERFRIENDS`) en is maximaal 15 tekens. Houd daar rekening mee bij het kiezen van de domeinnaam.
+* Standaardpaden: database en logs in `C:\Windows\NTDS`, SYSVOL in `C:\Windows\SYSVOL`.
+* Na de installatie herstart de server; een nieuwe DC kan tot 5 minuten nodig hebben.
+
+### Distinguished Name
+
+Een **DN** beschrijft de plaats van een object in de directory, van specifiek naar algemeen: `OU=Hall of Doom,DC=legionofdoom,DC=local`. `Get-ADDomain` toont de DN van het domein (`DC=legionofdoom,DC=local`). Spaties in OU-namen zijn toegestaan.
+
+::: info Kleine fout in de cursus
+De laatste stap laat je `C:\Users\cybrary\Desktop` typen om naar het bureaublad te gaan. Dat werkt pas met `cd` ervoor: `cd C:\Users\cybrary\Desktop`.
+:::
+
+## SOC use
+
+* Nieuwe accounts, groepslidmaatschappen (zeker van admin-groepen) en nieuwe OU's zijn gebeurtenissen om te volgen.
+* Massale opvragingen van gebruikers en groepen (`Get-ADUser`, `Get-ADGroupMember`) kunnen AD-enumeratie door een aanvaller zijn.
+* Een forest is de echte security boundary: een gecompromitteerde domain admin in één domein bedreigt het hele forest.
 
 ## Commands
 
