@@ -96,6 +96,7 @@ De commando's met parameters staan in de referentie:
 - **Bewaar captures als bewijs.** Een `.pcap` is bewijsmateriaal van een incident: noteer waar en wanneer je ving, en bewaar hem onveranderd.
 - **Behandel captures als vertrouwelijk.** Onversleutelde protocollen (HTTP, FTP, Telnet, DNS) tonen wachtwoorden en inhoud in leesbare tekst. Zie [Wireshark](/tools/wireshark-basics).
 - **Beaconing en tunnelen:** gelijke pakketten op vaste intervallen, of lange willekeurige DNS-namen, zie je pas goed in een capture of als flow.
+- **Stappenplan:** [Verdacht netwerkverkeer](/guides/pcap-analysis) loopt een capture in vaste volgorde door, van overzicht tot Snort.
 
 ## References
 

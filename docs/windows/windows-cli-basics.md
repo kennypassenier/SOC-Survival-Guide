@@ -85,5 +85,9 @@ Een gestandaardiseerd overzicht om een Windows-host snel in kaart te brengen met
   * [Microsoft Learn: Windows Commands Reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) — Officiële documentatie voor alle `cmd.exe`-commando's en switches.
   * [LOLBAS Project (Living Off The Land Binaries, Scripts and Libraries)](https://lolbas-project.github.io/) — Overzicht voor SOC-analisten van ingebouwde Windows-tools (`cmd.exe`, `certutil.exe`, `net.exe`, `sc.exe`) en hoe deze door aanvallers kunnen worden misbruikt.
 
+## Related
+
+- [Verdacht Windows-systeem](/guides/windows-triage): een triage in vaste volgorde, met PowerShell en CMD naast elkaar.
+
 *[SAM]: Security Account Manager: de lokale database met Windows-accounts en wachtwoordhashes
 *[SMB]: Server Message Block: het protocol voor bestands- en printerdeling

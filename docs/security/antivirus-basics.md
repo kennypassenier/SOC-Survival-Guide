@@ -33,3 +33,4 @@ Parameters staan in de [Defender-cmdlets](/scripting/powershell#ps-defender).
 - Detecties zijn een startpunt, geen eindpunt: zoek naar de aanleiding en andere getroffen hosts.
 - Uitgeschakelde real-time protection of verouderde signatures is zelf een bevinding.
 - Combineer met [Windows Services](/windows/windows-services) en het register voor persistence-checks.
+- Defender-status, uitsluitingen en detecties in een triage: [Verdacht Windows-systeem, stap 8](/guides/windows-triage#stap-defender).

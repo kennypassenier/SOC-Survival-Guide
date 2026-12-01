@@ -77,6 +77,7 @@ Een tunnel voegt bytes toe, en zo wordt de grootste pakketgrootte kleiner dan 15
 - **Een tunnel versleutelt wat erin zit, niet wie praat.** Daarom werken de logs aan de rand (firewall, flows) ook met tunnels: je ziet het volume en de bestemming.
 - **Controleer de endpoints.** Voor WireGuard de `AllowedIPs` (staat er `0.0.0.0/0`, dan gaat al het verkeer door de tunnel), voor IPsec de traffic selectors en de PSK-sterkte.
 - **VXLAN zonder versleuteling** op een netwerk waar anderen meekijken, maakt het binnenverkeer leesbaar.
+- **Stappenplan:** [VPN-tunnel werkt niet](/guides/vpn-tunnel) loopt van de onderlaag tot de MTU door een tunnel die niet werkt.
 
 ## References
 

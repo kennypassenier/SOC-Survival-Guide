@@ -43,6 +43,7 @@ Parameters staan bij [nmap](/scripting/bash#sh-nmap).
 
 - Een reeks SYN-pakketten naar veel poorten van één bron in korte tijd is een port scan, zie [Wireshark](/tools/wireshark-basics).
 - Vergelijk scanresultaten met de verwachte configuratie om onbekende diensten te vinden.
+- Een scan herkennen in een capture: [Verdacht netwerkverkeer, stap 3](/guides/pcap-analysis#stap-scans).
 
 *[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
 *[DNS]: Domain Name System: vertaalt namen naar IP-adressen

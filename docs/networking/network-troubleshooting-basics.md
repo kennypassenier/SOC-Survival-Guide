@@ -75,6 +75,10 @@ Als verbindingen tussen locaties wegvallen:
 Door een `search` domein toe te voegen in `/etc/resolv.conf` (bijv. `search bedrijf.local`), kun je servers bereiken via hun korte naam (`FILESERVER`) in plaats van de volledige FQDN.
 :::
 
+## Related
+
+- [Netwerk ligt plat](/guides/network-outage): dezelfde aanpak als stappenplan, met de commando's per stap en een afvinklijst.
+
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe
 *[DNS]: Domain Name System: vertaalt namen naar IP-adressen

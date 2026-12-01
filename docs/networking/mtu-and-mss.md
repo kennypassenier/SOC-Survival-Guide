@@ -84,6 +84,7 @@ De commando's met parameters staan in de referenties:
 - **Een VPN-sessie die opkomt maar niet doorstuurt** past bij een MTU black hole door de tunnel. Test met `ping -M do -s` door de tunnel heen.
 - **ICMP type 3 code 4 in een capture** is een gezonde melding. Ontbreken ervan terwijl er wel grote pakketten verdwijnen, wijst naar een firewall die ICMP weggooit.
 - **Zeer grote ICMP-pakketten of een flood van fragmenten** horen niet bij een gezond netwerk; fragmentatie is ook een bekende manier om detectie te omzeilen.
+- **Stappenplan:** [Website of dienst onbereikbaar, stap 5](/guides/service-unreachable#stap-mtu) en [VPN-tunnel werkt niet, stap 6](/guides/vpn-tunnel#stap-mtu).
 
 ## References
 

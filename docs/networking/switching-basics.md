@@ -92,6 +92,7 @@ De commando's met parameters staan in de referenties:
 - **Verkeer dat je niet verwacht te zien.** Als een host verkeer vangt dat niet voor hem is, is er flooding: een volle tabel of een aanvaller.
 - **Plotselinge uitval van ongeveer 30 seconden** na een kabelwissel past bij klassiek STP. Een lus (storm) is het tegenovergestelde: alles loopt vast.
 - **Logs van switches** (poort omhoog of omlaag, port-security-overtredingen, ARP-inspectie) zijn vaak de eerste aanwijzing. Zonder die logs zie je laag 2 niet.
+- **Stappenplan:** [Verdacht netwerkverkeer, stap 4](/guides/pcap-analysis#stap-arp) zoekt ARP-spoofing in een capture.
 
 ## References
 

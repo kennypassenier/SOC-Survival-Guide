@@ -71,6 +71,10 @@ Bij het configureren van een tunnel tussen twee locaties:
 Zelfs als de tunnel op **Established** staat, zal verkeer falen als de IPsec-firewallregels op de firewall ontbreken.
 :::
 
+## Related
+
+- [VPN-tunnel werkt niet](/guides/vpn-tunnel): stappenplan van de onderlaag tot de MTU.
+
 *[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
 *[IKE]: Internet Key Exchange: het protocol waarmee IPsec sleutels en parameters afspreekt
 *[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk

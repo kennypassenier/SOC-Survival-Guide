@@ -105,6 +105,7 @@ De commando's met parameters staan in de referenties:
 - **Een DHCPDECLINE-storm** wijst op een adresconflict: een host met een vast adres binnen de pool.
 - **Leases zijn bewijs.** Het leasebestand of het DHCP-log koppelt een IP-adres op een tijdstip aan een MAC-adres en een hostnaam. Zonder die koppeling kun je een alert op een IP-adres niet aan een apparaat hangen.
 - **Verdediging:** DHCP-snooping op de switch (alleen aangewezen poorten mogen een server zijn) en een inventaris van DHCP-servers.
+- **Stappenplan:** [Netwerk ligt plat, stap 3](/guides/network-outage#stap-dhcp) bij een host zonder adres, en [Verdacht netwerkverkeer, stap 6](/guides/pcap-analysis#stap-dhcp) bij een tweede server.
 
 ## References
 

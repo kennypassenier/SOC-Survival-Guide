@@ -107,6 +107,7 @@ Dit deel is een aanvulling en niet gemeten: het gaat over detectie, niet over de
 - **Regelmatige vragen op vaste intervallen** naar dezelfde naam zijn *beaconing*.
 - **Een host die een andere DNS-server gebruikt dan die uit DHCP** (bijvoorbeeld een publieke resolver) omzeilt jullie logging en filtering. Zie [DHCP](/networking/dhcp-basics): DHCP geeft de DNS-server door.
 - **Weigering of stilte?** Bij een storing: eerst de status lezen, dan pas zoeken. `NXDOMAIN` is een antwoord; een time-out is geen antwoord.
+- **Stappenplan:** [Netwerk ligt plat, stap 6](/guides/network-outage#stap-dns) bij een storing, [Verdacht netwerkverkeer, stap 5](/guides/pcap-analysis#stap-dns) bij een onderzoek.
 
 ## References
 

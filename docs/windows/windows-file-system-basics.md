@@ -107,6 +107,10 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
   * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1564.004: Hide Artifacts — NTFS File Attributes (ADS)](https://attack.mitre.org/techniques/T1564/004/) — Uitleg over hoe aanvallers Alternate Data Streams misbruiken om malware en data te verbergen.
   * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1547.001: Boot or Logon Autostart Execution — Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/) — Overzicht van persistence via de Windows Startup-map en Register-sleutels.
 
+## Related
+
+- [Verdacht Windows-systeem, stap 7](/guides/windows-triage#stap-hosts): hosts-bestand en PATH controleren tijdens een triage.
+
 *[ACL]: Access Control List: de lijst van ACE's op een bestand, map of ander object
 *[DNS]: Domain Name System: vertaalt namen naar IP-adressen
 *[NTFS]: Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams

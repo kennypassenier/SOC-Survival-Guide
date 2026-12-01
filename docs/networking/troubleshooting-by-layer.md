@@ -51,6 +51,7 @@ Sommige symptomen wijzen meteen naar een plek. Dit is een snelle gids; de beslis
 - **Eerst uitsluiten, dan escaleren.** Veel "incidenten" zijn een kabel, een lease of een MTU. Een snelle beslisboom spaart onderzoek, en laat zien welke laag je met zekerheid hebt uitgesloten.
 - **Noteer wat je gemeten hebt.** Een ticket met "laag 1 en 2 gecontroleerd, DNS stil, vragen komen aan bij de server" is bruikbaar voor de volgende persoon.
 - **Een onverklaarbare uitkomst is een signaal.** Past het patroon bij geen storing (bijvoorbeeld een gateway met een vervalst MAC-adres), dan is het geen storing meer.
+- **Stappenplan:** [Netwerk ligt plat](/guides/network-outage) zet deze vragen in een vaste volgorde, met een afvinklijst voor het ticket.
 
 ## References
 
