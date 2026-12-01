@@ -222,6 +222,10 @@ Installeert de back-uprol en toont de status van herstelpunten.
 
 <<< @/snippets/ps/access-control.ps1#backup{powershell}
 
+Labverloop uit [Back-up & herstel](/security/data-backup-and-recovery-basics): `wbadmin.msc` opent de grafische console, `wbadmin` is de CLI-tool (zie [wbadmin](/scripting/cmd#cmd-wbadmin)).
+
+<<< @/snippets/ps/access-control.ps1#backup-lab{powershell}
+
 ## Active Directory & Group Policy
 
 ### Install-WindowsFeature {#ps-install-windowsfeature}

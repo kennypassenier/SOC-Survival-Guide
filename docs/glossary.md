@@ -22,6 +22,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Bare metal backup** | Full back-up van een volledige server (OS, apps en data) die op nieuwe hardware of een VM teruggezet kan worden. |
 | **Base64** | Een encoding die binaire data omzet naar tekst. Het is geen encryptie. |
 | **Beaconing** | Regelmatig terugkerend verkeer van een geïnfecteerd systeem naar een C2-server. |
 | **BGP** | *Border Gateway Protocol*: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -43,6 +44,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
 | **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
+| **Continuous backup** | Na één full back-up wordt nieuwe data doorlopend naar de opslag gestuurd. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
 | **Cyber Kill Chain** | Het model van Lockheed Martin met zeven fasen van een aanval. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#kill-chain). |
@@ -60,6 +62,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DF** | *Don't Fragment*: een IP-vlag die verbiedt dat een router een pakket knipt. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **DGA** | *Domain Generation Algorithm*: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden. Laat zich zien als veel NXDOMAIN-antwoorden. |
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
+| **Differential backup** | Back-up van alles wat gewijzigd is sinds de laatste full back-up. |
 | **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
@@ -122,6 +125,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
 | **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
+| **Incremental backup** | Back-up van alles wat gewijzigd is sinds de vorige back-up, van welk type ook. |
 | **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
@@ -248,6 +252,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
+| **Synthetic full backup** | Een nieuwe full back-up die in de opslag wordt samengesteld uit bestaande back-ups plus de recentste wijzigingen. Zie [Back-up & herstel](/security/data-backup-and-recovery-basics). |
 | **SYSVOL** | De gedeelde map op een domain controller met GPO's en logonscripts. |
 
 ## T
@@ -286,6 +291,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
 | **WAN** | *Wide Area Network*: een netwerk over grote afstand tussen locaties. |
+| **wbadmin** | Windows-commandlinetool voor Windows Server Backup. Zie [wbadmin](/scripting/cmd#cmd-wbadmin). |
 | **Web shell** | Een kwaadaardig script op een webserver waarmee een aanvaller die server op afstand bedient. |
 | **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
 | **WMI** | *Windows Management Instrumentation*: het raamwerk om Windows-systemen te bevragen en te beheren. |

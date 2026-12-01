@@ -15,3 +15,14 @@ Install-WindowsFeature Windows-Server-Backup
 # Toon de status van de laatste back-up en de beschikbare herstelpunten
 Get-WBSummary
 #endregion backup
+
+#region backup-lab
+# Installeer de Windows Server Backup-feature (PowerShell als administrator)
+Install-WindowsFeature Windows-Server-Backup
+
+# Open de Windows Server Backup-console (planning, planning stoppen, Recover...)
+wbadmin.msc
+
+# Eenmalige back-up van C:\Sales naar volume D: (bevestigen met Y)
+wbadmin start backup -backupTarget:D: -include:C:\Sales
+#endregion backup-lab
