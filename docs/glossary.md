@@ -17,6 +17,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Anomaly-based detection** | Detectie van afwijkingen van een baseline van normaal gedrag. |
 | **apk** | Pakketbeheerder van Alpine Linux, vergelijkbaar met `apt`. |
+| **AppArmor** | Linux-beveiligingsmodule die per programma beperkt wat het mag. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
@@ -180,6 +181,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
 | **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
+| **Log aggregator** | Systeem dat logs verzamelt en normaliseert voor ze naar een SIEM gaan. |
 | **Log record** | Eén entry in een log, meestal één event of observatie. Zie [Log Analysis](/detection/log-analysis-basics). |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
 | **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
@@ -213,6 +215,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **NIST CSF** | *NIST Cybersecurity Framework*: Govern, Identify, Protect, Detect, Respond en Recover. Zie [Defensive Security & Cyber Risk](/soc/defensive-security-and-risk#nist-cybersecurity-framework). |
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
 | **Non-repudiation** | Niet kunnen ontkennen dat je iets deed, bijvoorbeeld een bericht verstuurde. |
+| **Normalisatie** | Logs uit verschillende bronnen in hetzelfde formaat en dezelfde veldnamen zetten. |
 | **NSM** | *Network Security Monitoring*: het verzamelen en analyseren van netwerkdata om inbraken te vinden. |
 | **NTFS** | Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams. |
 | **NVD** | *National Vulnerability Database*: de databank van NIST met alle CVE's en hun scores. |
@@ -245,6 +248,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **PPTP** | *Point-to-Point Tunneling Protocol*: verouderd VPN-protocol met zwakke authenticatie (MS-CHAP) en RC4. |
 | **Privilege creep** | Rechten die blijven hangen na een functiewissel. |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
+| **Promiscuous mode** | Netwerkkaart die al het verkeer op het segment doorgeeft, ook wat niet voor haar bedoeld is; nodig om te sniffen. |
 | **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
 
 ## Q
@@ -354,6 +358,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
 | **WAN** | *Wide Area Network*: een netwerk over grote afstand tussen locaties. |
+| **Wazuh** | Open-source XDR/SIEM met agents op endpoints, gebaseerd op OSSEC. Zie [SIEM Basics](/detection/siem-basics). |
 | **wbadmin** | Windows-commandlinetool voor Windows Server Backup. Zie [wbadmin](/scripting/cmd#cmd-wbadmin). |
 | **Web shell** | Een kwaadaardig script op een webserver waarmee een aanvaller die server op afstand bedient. |
 | **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
@@ -364,6 +369,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **XDR** | *Extended Detection and Response*: detectie en respons over endpoints, netwerk en andere bronnen heen. |
 | **xid** | *Transaction ID*: het willekeurige getal dat alle vier de DHCP-berichten van één uitwisseling dragen. Zie [DHCP](/networking/dhcp-basics). |
 
 ## Z

@@ -8,6 +8,12 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | :--- | :--- |
 | [Log Analysis](/detection/log-analysis-basics) | Opbouw van logs, tijdzones, een log profileren en doorzoeken met `egrep` |
 
+## SIEM
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [SIEM Basics](/detection/siem-basics) | Wat een SIEM doet, Wazuh, alertniveaus, filters en een bruteforce terugvinden |
+
 ## Snel naar
 
 | Vraag | Ga naar |

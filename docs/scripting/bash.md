@@ -668,6 +668,12 @@ Uitleg en de profileringsstappen: [Log Analysis](/detection/log-analysis-basics)
 
 <<< @/snippets/bash/log-analysis.sh#la-xxd{bash}
 
+### SIEM Basics {#sh-siem-lab}
+
+Uitleg en de Wazuh-queries: [SIEM Basics](/detection/siem-basics). Het script simuleert een SSH-bruteforce zodat je die in de SIEM kunt terugvinden.
+
+<<< @/snippets/bash/soc-lab.sh#siem-attack{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

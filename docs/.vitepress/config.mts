@@ -276,6 +276,12 @@ export default withMermaid({
                         { text: 'Log analysis', link: '/detection/log-analysis-basics' }
                     ]
                 },
+                {
+                    text: 'SIEM',
+                    items: [
+                        { text: 'SIEM basics', link: '/detection/siem-basics' }
+                    ]
+                },
                 cliSidebar
             ],
 
