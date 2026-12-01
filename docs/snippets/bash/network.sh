@@ -17,14 +17,18 @@ arp -a
 #endregion network-config
 
 #region dns
+#region net-ping-steps
 # Test stap voor stap: eerst de gateway, dan een extern IP, dan een domeinnaam
 # -c 4 stuurt vier pakketten en stopt dan
 ping -c 4 192.168.1.1
 ping -c 4 8.8.8.8
 ping -c 4 google.com
+#endregion net-ping-steps
 
+#region net-traceroute
 # Toon elke router onderweg; -n slaat DNS-opzoeking van de routers over
 traceroute -n 8.8.8.8
+#endregion net-traceroute
 # Vraag DNS-records op; dig toont het volledige antwoord
 dig FILESERVER.clab.local
 # Eenvoudiger DNS-opzoeking
@@ -42,8 +46,10 @@ echo "192.168.1.20 FILESERVER" >> /etc/hosts
 # Luisterende poorten met het bijbehorende proces; sudo is nodig om alle processen te zien
 sudo ss -tulpn
 
+#region net-nc
 # Test of poort 443 bereikbaar is; -z scant zonder data te sturen, -v toont het resultaat
 nc -zv 192.168.0.20 443
+#endregion net-nc
 
 # Vraag het A-record (IPv4-adres) van een domein op
 dig example.com A
@@ -58,8 +64,10 @@ ss -tn state established
 ip neigh
 # -s: toon statistieken per interface, zoals fouten en gedropte pakketten
 ip -s link show eth0
+#region net-curl-head
 # -I: haal alleen de HTTP-headers op, zonder de pagina te downloaden
 curl -I https://example.com
+#endregion net-curl-head
 # +short: toon alleen het antwoord
 dig +short example.com
 # @8.8.8.8: vraag een specifieke DNS-server in plaats van de standaardserver

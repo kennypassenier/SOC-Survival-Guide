@@ -1,6 +1,8 @@
 #region process
+#region os-ps-computerinfo
 # Toon alleen de gekozen eigenschappen: productnaam, versie en computernaam
 Get-ComputerInfo | Select-Object WindowsProductName, OsVersion, CsName
+#endregion os-ps-computerinfo
 
 # Sorteer processen aflopend op geheugengebruik (WorkingSet) en toon de eerste 15
 Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 15
@@ -20,21 +22,29 @@ Get-WinEvent -Path .\Security.evtx -MaxEvents 20
 #endregion eventlogs
 
 #region process-extended
+#region os-ps-proc-owner
 # -IncludeUserName toont de eigenaar van elk proces (vereist een verhoogde sessie)
 Get-Process -IncludeUserName | Select-Object Name, Id, UserName
 # Het commando waarmee een proces gestart is en zijn ouderproces. Een onverwachte ouder, zoals Word dat PowerShell start, is verdacht
 Get-CimInstance Win32_Process | Select-Object Name, ProcessId, ParentProcessId, CommandLine
+#endregion os-ps-proc-owner
+#region os-ps-conn-process
 # Koppel verbindingen aan het programma: haal het proces op bij elke OwningProcess
 Get-NetTCPConnection -State Established | ForEach-Object { [pscustomobject]@{ Port = $_.RemotePort; Address = $_.RemoteAddress; Process = (Get-Process -Id $_.OwningProcess).Name } }
+#endregion os-ps-conn-process
 #endregion process-extended
 
 #region events-filter
+#region os-ps-ev-logon
 # -FilterHashtable filtert aan de bron en is veel sneller dan Where-Object. Id 4625 = mislukte aanmelding
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20
 # StartTime beperkt tot een tijdvenster; Id 4624 = geslaagde aanmelding, hier het laatste uur
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4624; StartTime=(Get-Date).AddHours(-1)}
+#endregion os-ps-ev-logon
+#region os-ps-ev-7045
 # Id 7045 in het System-log = nieuwe service geïnstalleerd, een persistence-indicator
 Get-WinEvent -FilterHashtable @{LogName='System'; Id=7045}
+#endregion os-ps-ev-7045
 #endregion events-filter
 
 #region persistence

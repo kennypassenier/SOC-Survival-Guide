@@ -1,6 +1,8 @@
 #region network
+#region net-ps-adapter
 # Netwerkadapters en hun status (vervangt ipconfig /all voor de hardwaregegevens)
 Get-NetAdapter
+#endregion net-ps-adapter
 # IPv4-adressen per interface
 Get-NetIPAddress -AddressFamily IPv4
 # Routeringstabel, inclusief de default gateway (0.0.0.0/0)
@@ -10,10 +12,14 @@ Get-NetNeighbor
 # Alle bestaande TCP-verbindingen
 Get-NetTCPConnection -State Established
 
+#region net-ps-port
 # Test of poort 21 bereikbaar is (vervangt telnet); TcpTestSucceeded geeft True of False
 Test-NetConnection -ComputerName 192.168.0.20 -Port 21
+#endregion net-ps-port
+#region net-ps-traceroute
 # -TraceRoute toont elke hop naar de bestemming (vervangt tracert)
 Test-NetConnection -ComputerName 8.8.8.8 -TraceRoute
+#endregion net-ps-traceroute
 
 # Vraag DNS-records op (vervangt nslookup)
 Resolve-DnsName google.com
@@ -23,10 +29,12 @@ Clear-DnsClientCache
 # Maak een inkomende firewallregel: -Direction = richting, -LocalPort/-Protocol = verkeer, -Action = toestaan of blokkeren
 New-NetFirewallRule -DisplayName "Allow SSH" -Direction Inbound -LocalPort 22 -Protocol TCP -Action Allow
 
+#region net-ps-vpn
 # Toon de ingestelde VPN-verbindingen
 Get-VpnConnection
 # Toon de actieve IPsec Phase 1-beveiligingsassociaties
 Get-NetIPsecMainModeSA
+#endregion net-ps-vpn
 #endregion network
 
 #region crypto
@@ -44,11 +52,15 @@ Unprotect-CmsMessage -Path .\message.enc
 #region connections
 # Open verbindingen met het eigenaar-proces; koppel OwningProcess aan Get-Process voor de programmanaam
 Get-NetTCPConnection -State Established | Select-Object LocalPort, RemoteAddress, RemotePort, OwningProcess
+#region net-ps-listen
 # Alleen luisterende poorten (diensten die verbindingen accepteren)
 Get-NetTCPConnection -State Listen
+#endregion net-ps-listen
 
+#region net-ps-dns-a
 # Vraag een specifiek DNS-recordtype op (hier het A-record, IPv4)
 Resolve-DnsName example.com -Type A
+#endregion net-ps-dns-a
 
 # IP-configuratie per interface, inclusief gateway en DNS-servers
 Get-NetIPConfiguration

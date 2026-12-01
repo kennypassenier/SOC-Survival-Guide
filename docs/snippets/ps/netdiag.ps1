@@ -1,8 +1,12 @@
 #region netdiag-ps-l2
+#region nd-ps-ipconfig
 # IP-configuratie per interface: adres, gateway en DNS (vervangt ip -br a en ip route)
 Get-NetIPConfiguration
+#endregion nd-ps-ipconfig
+#region nd-ps-neigh
 # ARP- en buurtabel met toestand (Reachable, Stale, Unreachable)
 Get-NetNeighbor -AddressFamily IPv4
+#endregion nd-ps-neigh
 # Routeringstabel, inclusief de default route 0.0.0.0/0
 Get-NetRoute -AddressFamily IPv4
 # MTU per interface
@@ -16,14 +20,18 @@ Test-NetConnection 10.20.0.14 -Port 443 -TraceRoute
 #endregion netdiag-ps-l2
 
 #region netdiag-ps-dns
+#region nd-ps-dns-query
 # DNS-vraag: type, server en alleen een echte DNS-vraag (niet het hosts-bestand)
 Resolve-DnsName web.lab.test -Type A -Server 10.97.0.53 -DnsOnly
+#endregion nd-ps-dns-query
 Resolve-DnsName lab.test -Type MX -DnsOnly
 # Omgekeerd opzoeken (PTR)
 Resolve-DnsName 10.94.0.80 -DnsOnly
+#region nd-ps-dns-cache
 # De DNS-cache van de client bekijken en leegmaken
 Get-DnsClientCache
 Clear-DnsClientCache
+#endregion nd-ps-dns-cache
 #endregion netdiag-ps-dns
 
 #region netdiag-ps-dhcp

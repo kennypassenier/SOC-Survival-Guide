@@ -1,6 +1,8 @@
 #region iptables
+#region fw-iptables-list
 # Toon de huidige regels per chain (INPUT, FORWARD, OUTPUT)
 sudo iptables -L
+#endregion fw-iptables-list
 
 # -A INPUT: voeg een regel toe aan inkomend verkeer, -s: bronadres, -p tcp: protocol,
 # --dport: doelpoort, -j ACCEPT: toestaan. Hier mogen twee hosts via SSH (22) binnen
@@ -18,8 +20,10 @@ sudo iptables -F
 #endregion iptables
 
 #region vpn
+#region fw-ipsec-status
 # Toon de IPsec Phase 1- en Phase 2-verbindingen van strongSwan
 sudo ipsec statusall
+#endregion fw-ipsec-status
 # Toon de actieve IPsec Security Associations in de kernel
 sudo ip xfrm state
 
