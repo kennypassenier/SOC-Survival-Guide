@@ -9,7 +9,6 @@ Onderwerpen die in de kennisbank nog ontbreken en die je als SOC-analist in de p
 | Incident response | <Badge type="warning" text="Gepland" /> | Fases, triage-checklist, containment en communicatie |
 | Logging & detectie | <Badge type="warning" text="Gepland" /> | Windows Event ID's, Sysmon, syslog en wat je daarin zoekt |
 | MITRE ATT&CK | <Badge type="warning" text="Gepland" /> | Tactieken en technieken als vocabulaire voor detecties |
-| IDS Basics | <Badge type="info" text="In uitwerking" /> | Snort, regels en packet captures |
 | Patching Basics | <Badge type="info" text="In uitwerking" /> | Windows, Linux en containers |
 | Vulnerability Scanner Basics | <Badge type="warning" text="Gepland" /> | Scannen, prioriteren en rapporteren |
 | Python Basics | <Badge type="warning" text="Gepland" /> | Scripts voor analyse en automatisering |

@@ -108,6 +108,12 @@ Laat Snort de capture beoordelen met de regels uit de configuratie.
 
 Parameters staan bij [Snort](/scripting/bash#sh-snort). Een alert is een startpunt: zoek het pakket erbij in de capture en lees wat er werkelijk gebeurde.
 
+Hoeveel keer komt een alert voor? Tel ze per type:
+
+<<< @/snippets/bash/ids.sh#snort-count{bash}
+
+Regels lezen en zelf schrijven: [Snort](/tools/snort-basics#regelsyntax).
+
 ### 8. Vastleggen {#stap-vastleggen}
 
 Noteer in het ticket:

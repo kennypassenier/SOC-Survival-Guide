@@ -359,10 +359,17 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 | `Clear-DnsClientCache` | Leegt de DNS-cache van de client. |
 | `New-NetFirewallRule` | Maakt een firewallregel (`-Direction`, `-LocalPort`, `-Protocol`, `-Action`). |
 | `Get-VpnConnection` / `Get-NetIPsecMainModeSA` | Toont VPN-verbindingen en IPsec Security Associations. |
+| `Set-NetFirewallProfile -Profile <profielen> -Enabled False` | Schakelt de Windows Defender Firewall uit voor de opgegeven profielen. Alleen in een lab. |
 
 <<< @/snippets/ps/network.ps1#network{powershell}
 
 <<< @/snippets/ps/network.ps1#connections{powershell}
+
+::: danger Firewall uitschakelen
+`Set-NetFirewallProfile -Enabled False` haalt de hostfirewall weg. Een aanvaller doet hetzelfde om zich te verbergen; in de praktijk is dit een indicator, geen beheertaak.
+:::
+
+<<< @/snippets/ps/network.ps1#firewall-profile{powershell}
 
 ### Versleutelen & Base64 {#ps-versleutelen-base64}
 

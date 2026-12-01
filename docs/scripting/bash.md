@@ -487,11 +487,17 @@ Simuleer een upgrade met `-s` voor je die uitvoert, en houd kritieke pakketten t
 | `-i <interface>` | Luistert live op een interface. |
 | `u2spewfoo <log>` | Leest `unified2`-logs uit. |
 
+Regelsyntax en voorbeelden: [Snort](/tools/snort-basics#regelsyntax).
+
 <<< @/snippets/bash/ids.sh#snort-run{bash}
 
 <<< @/snippets/bash/ids.sh#snort-pcap{bash}
 
+<<< @/snippets/bash/ids.sh#snort-count{bash}
+
 <<< @/snippets/bash/ids.sh#snort-rules{bash}
+
+<<< @/snippets/bash/ids.sh#snort-test-traffic{bash}
 
 <<< @/snippets/bash/ids.sh#snort-u2spewfoo{bash}
 

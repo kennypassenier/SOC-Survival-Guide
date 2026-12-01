@@ -87,6 +87,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Handshake** | De uitwisseling waarmee twee partijen een verbinding opzetten, bij TCP `SYN`, `SYN-ACK`, `ACK`. |
 | **Hash** | De vaste uitvoer van een hashfunctie. Zie [Hash Functions](/security/cryptographic-hash-functions). |
 | **Header** | De besturingsinformatie die een laag voor de data plaatst. |
+| **HIDS** | *Host-based Intrusion Detection System*: een IDS op één host, die bijvoorbeeld bestandswijzigingen en aanmeldingen bewaakt. Zie [IDS & IPS](/security/ids-basics). |
+| **HIPS** | *Host-based Intrusion Prevention System*: een IPS op één host. Zie [IDS & IPS](/security/ids-basics). |
 | **Hijack (BGP)** | Een AS dat een prefix aankondigt dat niet van hem is, bijvoorbeeld een specifieker prefix, zodat verkeer naar hem toe loopt. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Hop** | Eén router op de route van een pakket. |
 
@@ -95,9 +97,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
-| **IDS** | *Intrusion Detection System*: vergelijkt netwerkverkeer met regels en geeft een alert bij een overeenkomst. Zie [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
+| **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
+| **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
 | **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
@@ -126,7 +129,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
+| **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
+| **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
+| **NSM** | *Network Security Monitoring*: het verzamelen en analyseren van netwerkdata om inbraken te vinden. |
 | **NTFS** | Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams. |
 | **NXDOMAIN** | Een DNS-status: de gevraagde naam bestaat niet. Zie [DNS](/networking/dns-basics). |
 
@@ -172,7 +178,9 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
+| **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |
+| **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
@@ -191,6 +199,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
+| **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
 
 ## V
 

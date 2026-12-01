@@ -9,12 +9,14 @@ Tools voor netwerkanalyse en verkenning. Gebruik ze alleen op systemen waarvoor 
 | [Wireshark](/tools/wireshark-basics) | Pakketanalyse en protocoldecodering | Verdacht verkeer onderzoeken in een capture |
 | [tcpdump & TShark](/tools/packet-capture) | Pakketten vangen, bewaren en teruglezen op de opdrachtregel | Een capture maken op een server of router en later analyseren |
 | [Nmap](/tools/nmap-basics) | Host discovery en poortscanning | Inventariseren welke diensten bereikbaar zijn |
+| [Snort](/tools/snort-basics) | Netwerk-IDS met regels | Een capture op bekende aanvallen controleren, eigen regels testen |
 
 ## Kiezen tussen de tools
 
 - **Wireshark** kijkt naar bestaand verkeer en laat zien wat er daadwerkelijk over de lijn gaat, met een grafische omgeving.
 - **tcpdump en TShark** doen hetzelfde op de opdrachtregel: ze vangen op een server of router en lezen captures terug.
 - **Nmap** stuurt zelf pakketten om te achterhalen wat een host aanbiedt.
+- **Snort** legt verkeer of een capture naast regels en meldt wat overeenkomt met bekende aanvallen.
 
 ## Related
 

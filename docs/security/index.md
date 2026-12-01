@@ -8,6 +8,7 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 | :--- | :--- |
 | [Access Control](/security/access-control-basics) | Toegangsmodellen, NTFS-permissies en overerving |
 | [Firewall Basics](/security/firewall-basics) | Firewalltypen, regels en best practices |
+| [IDS & IPS](/security/ids-basics) | Typen, detectiemethoden en plaatsing in het netwerk |
 | [Antivirus Basics](/security/antivirus-basics) | Detectiemethoden, quarantaine en Microsoft Defender |
 | [Data Backup & Recovery](/security/data-backup-and-recovery-basics) | Back-uptypen en de 3-2-1-1-0-regel |
 

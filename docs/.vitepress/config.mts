@@ -205,6 +205,7 @@ export default withMermaid({
                         { text: 'Overview', link: '/security/' },
                         { text: 'Access Control', link: '/security/access-control-basics' },
                         { text: 'Firewalls', link: '/security/firewall-basics' },
+                        { text: 'IDS & IPS', link: '/security/ids-basics' },
                         { text: 'Antivirus', link: '/security/antivirus-basics' },
                         { text: 'Backup & recovery', link: '/security/data-backup-and-recovery-basics' }
                     ]
@@ -228,7 +229,8 @@ export default withMermaid({
                         { text: 'Overview', link: '/tools/' },
                         { text: 'Wireshark', link: '/tools/wireshark-basics' },
                         { text: 'tcpdump & TShark', link: '/tools/packet-capture' },
-                        { text: 'Nmap', link: '/tools/nmap-basics' }
+                        { text: 'Nmap', link: '/tools/nmap-basics' },
+                        { text: 'Snort', link: '/tools/snort-basics' }
                     ]
                 },
                 cliSidebar

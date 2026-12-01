@@ -65,3 +65,11 @@ Resolve-DnsName example.com -Type A
 # IP-configuratie per interface, inclusief gateway en DNS-servers
 Get-NetIPConfiguration
 #endregion connections
+
+#region firewall-profile
+# Luisterende poorten tonen met netstat, gefilterd met Select-String
+netstat -ant | Select-String "listening"
+
+# Firewall uitschakelen voor alle profielen (alleen in een lab)
+Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
+#endregion firewall-profile
