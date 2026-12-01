@@ -50,6 +50,8 @@ type notasecret.txt
 #region scenario-1-stap-3
 :: Of in CMD (alleen als je de exacte streamnaam al weet):
 type notasecret.txt:secret
+:: type weigert de streamnotatie in CMD; more leest de stream wel via invoer-redirectie
+more < notasecret.txt:secret
 #endregion scenario-1-stap-3
 
 #region scenario-2-stap-1

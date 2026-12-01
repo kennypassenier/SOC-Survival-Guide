@@ -1,6 +1,61 @@
+---
+outline: [2, 3]
+---
+
 # Windows File System Basics
 
 NTFS, de belangrijkste mappen op `C:\`, Alternate Data Streams en de plekken waar aanvallers persistence achterlaten.
+
+## Quick reference
+
+| Wat | Waar |
+| :--- | :--- |
+| Startup-map van een gebruiker | `C:\Users\<gebruiker>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup` of `shell:startup` |
+| Opstartprogramma's in Settings | Zoeken op *startup*, **Startup Apps** |
+| SAM en registry hives | `C:\Windows\System32\config\` (`SAM`, `SECURITY`, `SOFTWARE`, `SYSTEM`) |
+| Event logs (`.evtx`) | `%SystemRoot%\System32\Winevt\Logs`; open met Event Viewer |
+| Hosts-bestand | `C:\Windows\System32\drivers\etc\hosts` |
+| Systeemtools | `C:\Windows\System32` (DLL's, `cmd.exe`, `eventvwr.exe`) en `C:\Windows` (`regedit.exe`, `explorer.exe`) |
+| Programma's | `C:\Program Files` (64-bit), `C:\Program Files (x86)` (32-bit) |
+| App-data | `C:\ProgramData` (alle gebruikers), `%APPDATA%` onder `C:\Users\<gebruiker>\AppData` |
+| Boot-configuratie | `C:\EFI\Microsoft\Boot\BCD` |
+| Omgevingsvariabelen | `sysdm`, tabblad **Advanced**, **Environment Variables** |
+| Standaardapp per bestandstype | Settings, **Default apps**, **Choose default apps by file type** |
+
+| Taak | Commando |
+| :--- | :--- |
+| PATH tonen | `echo %PATH%` (CMD), `$env:PATH -split ';'` (PowerShell) |
+| Korte 8.3-namen | `dir /x` (`PROGRA~2` = `Program Files (x86)`) |
+| Pad met spaties | `cd "Program Files (x86)"` |
+| ADS schrijven | `echo <tekst> > <bestand>:<stream>` |
+| ADS vinden | `Get-Item <bestand> -Stream *`, `dir /r` |
+| ADS lezen | `Get-Content <bestand> -Stream <stream>`, `more < <bestand>:<stream>` |
+| Hosts lezen | `type C:\Windows\System32\drivers\etc\hosts` |
+
+::: warning type en streams
+De cursus zegt dat `type notasecret.txt:secret` de stream toont, maar spreekt zichzelf tegen over CMD of PowerShell. In CMD weigert `type` de notatie met een dubbele punt; gebruik `more < notasecret.txt:secret` of `Get-Content -Stream` in PowerShell.
+:::
+
+### Hosts-bestand lezen {#hosts}
+
+```txt :no-line-numbers
+# 102.54.94.97     rhino.acme.com          # source server
+10.10.10.10        www.happypuppy.com
+```
+
+Eén regel per koppeling: IP-adres, spatie of tab, hostnaam. Regels met `#` doen niets. Het hosts-bestand gaat voor DNS: een actieve regel die een bekend domein naar een vreemd IP stuurt, is verdacht.
+
+### PATH {#path}
+
+`echo %PATH%` toont het systeempad en het gebruikerspad samen, gescheiden door `;`. Het venster **Edit environment variable** voor **System variables** toont alleen het systeemdeel; het gebruikerspad staat apart onder **User variables**. Windows zoekt programma's en DLL's in die mappen, in die volgorde.
+
+### Eén map, twee paden {#desktop}
+
+**This PC > Desktop** in Verkenner en `C:\Users\<gebruiker>\Desktop` zijn dezelfde map. Windows toont vaak een vriendelijke naam voor een echt pad; kijk naar het echte pad als je bewijs vastlegt.
+
+### Waarom ADS bestaat {#ads-doel}
+
+Alternate Data Streams kwamen in NTFS voor compatibiliteit met het HFS-bestandssysteem van Apple. Windows gebruikt ze voor versleuteling, de Resource Manager en de Attachment Manager (de `Zone.Identifier` van gedownloade bestanden). Aanvallers verstoppen er data of code in, want `dir` en Verkenner tonen de stream en zijn grootte niet.
 
 ## Concepts
 
