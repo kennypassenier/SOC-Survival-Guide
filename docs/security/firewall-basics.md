@@ -29,6 +29,12 @@ Een firewall filtert netwerkverkeer op basis van regels. Ze zijn de eerste verde
 - Regels worden **van boven naar beneden** gelezen; de **eerste match** wint.
 - De standaard **policy** van iptables is `ACCEPT`: wat geen regel matcht, mag door. Dat is de uitzondering op het default-deny-principe.
 - `-A` voegt altijd onderaan toe. Een ACCEPT na een DROP die al matcht, heeft geen effect.
+- `-I INPUT <n>` voegt een regel in op positie *n*; `--line-numbers` toont de posities.
+- `-P INPUT DROP` maakt van de policy een echte default deny. Laat eerst bestaande verbindingen (en je eigen SSH) toe, anders sluit je jezelf buiten.
+
+<<< @/snippets/bash/firewall.sh#fw-iptables-order{bash}
+
+<<< @/snippets/bash/firewall.sh#fw-iptables-policy{bash}
 
 ### Uiteindelijke regelset van het lab
 
@@ -95,13 +101,13 @@ flowchart TD
 
 ### Lessen uit het iptables-lab
 
-- Een nieuwe regel met `-A` belandt onder de DROP-regels en wordt nooit bereikt. Oplossing in het lab: `-F` en de hele set opnieuw in de juiste volgorde plakken.
+- Een nieuwe regel met `-A` belandt onder de DROP-regels en wordt nooit bereikt. Oplossing in het lab: `-F` en de hele set opnieuw in de juiste volgorde plakken. Sneller en zonder moment waarop de firewall openstaat: de regel invoegen met `-I`.
 - Met een afsluitende DROP voor het subnet zijn aparte DROP-regels per dienst overbodig.
 - Test met een poortscan vanaf elke client (`nmap -sT`) of de firewall doet wat de eisen zeggen.
 - Een default policy `DROP` kan op een systeem met consoletoegang, maar op een remote systeem sluit je jezelf makkelijk buiten.
 
 ::: warning DROP ALL is hier geen DROP ALL
-De cursus noemt de laatste regel "DROP ALL", maar `-s 10.0.0.0/24 -j DROP` weigert alleen verkeer uit dat subnet. Andere bronnen vallen terug op de policy `ACCEPT` en mogen nog steeds alles.
+De cursus noemt de laatste regel "DROP ALL", maar `-s 10.0.0.0/24 -j DROP` weigert alleen verkeer uit dat subnet. Andere bronnen vallen terug op de policy `ACCEPT` en mogen nog steeds alles. Een echte DROP ALL maak je met `-P INPUT DROP`.
 :::
 
 ## Commands

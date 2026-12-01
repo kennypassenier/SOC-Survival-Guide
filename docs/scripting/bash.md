@@ -265,6 +265,10 @@ Plekken waar een aanvaller op Linux toegang behoudt na een herstart.
 | `iptables -L` | Toont regels. |
 | `iptables -A INPUT -s <bron> -p tcp --dport <poort> -j <ACCEPT\|DROP>` | Voegt een regel toe aan de INPUT-chain. |
 | `iptables -F` | Wist alle regels. |
+| `iptables -L INPUT --line-numbers` | Toont de regels met hun positie. |
+| `iptables -I INPUT <n> ...` | Voegt een regel in op positie *n* in plaats van achteraan. |
+| `iptables -P INPUT DROP` | Zet de standaardpolicy van de chain: wat geen regel matcht, wordt geweigerd. |
+| `-m conntrack --ctstate ESTABLISHED,RELATED` | Matcht antwoorden op bestaande verbindingen; nodig vóór een policy DROP. |
 | `ipsec statusall` / `ip xfrm state` | IPsec Security Associations. |
 | `openvpn --config <bestand>` | Start een OpenVPN-client. |
 
@@ -275,6 +279,12 @@ Het lab uit [Firewalls](/security/firewall-basics): eerst een omslachtige regels
 <<< @/snippets/bash/firewall-lab.sh#fw-lab-granular{bash}
 
 <<< @/snippets/bash/firewall-lab.sh#fw-lab-test{bash}
+
+Een regel op de juiste plaats invoegen in plaats van alles te wissen, en een echte default deny:
+
+<<< @/snippets/bash/firewall.sh#fw-iptables-order{bash}
+
+<<< @/snippets/bash/firewall.sh#fw-iptables-policy{bash}
 
 <<< @/snippets/bash/firewall.sh#vpn{bash}
 
