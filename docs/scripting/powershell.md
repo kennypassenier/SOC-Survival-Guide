@@ -476,3 +476,33 @@ Variabelen, objecten, bestanden, systeeminformatie, accounts en logs.
 <<< @/snippets/ps/basics.ps1#basics-system-info{powershell}
 <<< @/snippets/ps/basics.ps1#basics-accounts{powershell}
 <<< @/snippets/ps/basics.ps1#basics-logs{powershell}
+
+::: info Get-EventLog is verouderd
+`Get-EventLog` gebruikt een verouderde Win32 API en werkt alleen op de klassieke logs (Application, System, Security). Microsoft raadt [Get-WinEvent](#ps-get-winevent) aan.
+:::
+
+| Cmdlet of parameter | Betekenis |
+| :--- | :--- |
+| `Get-Alias -Definition <cmdlet>` | Toont de aliassen van een cmdlet. |
+| `Sort-Object <eigenschap>` | Sorteert, bijvoorbeeld op `LastWriteTime`. |
+| `Where-Object <eigenschap> -EQ <waarde>` | Filtert objecten (alias `Where`). |
+| `.Item(<n>)` of `[<n>]` | Element *n* van een array, vanaf 0. |
+| `Test-Path <pad>` | `True` als het pad bestaat. |
+| `-ComputerName <computer>` | Voert een cmdlet uit op een ander systeem, als de cmdlet dat ondersteunt. |
+| `Invoke-Command -ComputerName <computer> -ScriptBlock {...}` | Voert een scriptblok uit op een ander systeem. |
+| `Test-Connection -ComputerName <host> -Quiet` | Ping met als uitvoer alleen `True` of `False`. |
+| `Get-LocalGroupMember <groep>` | Leden van een lokale groep. |
+
+<<< @/snippets/ps/basics.ps1#basics-pipeline{powershell}
+<<< @/snippets/ps/basics.ps1#basics-aliases{powershell}
+<<< @/snippets/ps/basics.ps1#basics-navigation{powershell}
+<<< @/snippets/ps/basics.ps1#basics-arrays{powershell}
+<<< @/snippets/ps/basics.ps1#basics-remote{powershell}
+
+### Scripts: ping en accountaudit {#ps-scripts}
+
+Een lus (`Foreach`) met een voorwaarde (`If`/`Else`), en een audit van ingeschakelde gebruikers en groepsleden. Uitleg: [PowerShell Basics](/scripting/powershell-basics#scripts).
+
+<<< @/snippets/ps/basics.ps1#script-ping{powershell}
+
+<<< @/snippets/ps/basics.ps1#script-account-audit{powershell}

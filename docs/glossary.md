@@ -11,6 +11,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **AD DS** | *Active Directory Domain Services*: de serverrol die een domein met centrale accounts en beleid mogelijk maakt. Zie [Active Directory](/windows/active-directory-basics). |
 | **AES** | *Advanced Encryption Standard*: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit. |
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
+| **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
@@ -35,6 +36,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **CA** | *Certificate Authority*: de partij die certificaten uitgeeft en ondertekent. |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
+| **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
@@ -107,6 +109,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
+| **ISE** | *Integrated Scripting Environment*: de oudere PowerShell-editor van Windows. |
 | **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
 ## K
@@ -164,6 +167,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Payload** | De nuttige data in een pakket, zonder de headers. |
 | **PDU** | *Protocol Data Unit*: de naam van de data per laag: segment, packet, frame, bits. |
 | **Persistence** | Technieken waarmee een aanvaller na een herstart toegang behoudt. |
+| **Pipeline** | Het doorgeven van uitvoer aan het volgende commando met `\|`. In PowerShell gaan er objecten door, in BASH tekst. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
 | **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |

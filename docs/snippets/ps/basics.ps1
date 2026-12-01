@@ -97,3 +97,93 @@ Get-EventLog -LogName Security -InstanceID 4625
 $errors = Get-EventLog -LogName System -EntryType Error
 $errors.Message
 #endregion basics-logs
+
+#region basics-pipeline
+# Een getal wordt automatisch een Int32
+$a = 1
+$a.GetType()
+# Toon alle methoden van het object, tel ze, en toon alleen het aantal
+$a | Get-Member
+$a | Get-Member | Measure-Object
+$a | Get-Member | Measure-Object | Select-Object Count
+#endregion basics-pipeline
+
+#region basics-aliases
+# Aliassen van een cmdlet opzoeken (Get-Location heeft er twee)
+Get-Alias -Definition Get-Location
+# Alle aliassen, per scherm (spatiebalk voor het volgende)
+Get-Alias | More
+#endregion basics-aliases
+
+#region basics-navigation
+# Huidige map tonen en van map wisselen
+Get-Location
+Set-Location C:\Users\<gebruiker>
+# Inhoud van de huidige of een andere map
+Get-ChildItem
+Get-ChildItem C:\
+# Sorteren op laatste schrijftijd (ook: CreationTime, LastAccessTime, Extension, Length)
+Get-ChildItem | Sort-Object LastWriteTime
+# Alleen bestanden met een bepaalde extensie
+Get-ChildItem C:\Windows\System32 *.txt
+Get-ChildItem C:\Windows\System32 *.dll
+#endregion basics-navigation
+
+#region basics-arrays
+# Get-Content geeft per regel een element terug: een array
+$Hello = Get-Content Hello.txt
+$Hello.GetType()
+# Eerste en tweede element (de telling begint bij 0)
+$Hello.Item(0)
+$Hello[1]
+# Bestaat de map? (True of False)
+Test-Path Folder1
+#endregion basics-arrays
+
+#region basics-remote
+# Eén cmdlet op een ander systeem uitvoeren met -ComputerName
+Get-EventLog -ComputerName <computer> -LogName Security -InstanceID 4625
+
+# Dezelfde vraag aan meerdere systemen
+$Computers = "Server1","Server2","Server3"
+Foreach ($Computer in $Computers) {
+    Get-EventLog -ComputerName $Computer -LogName Security -InstanceID 4625
+}
+
+# Zonder -ComputerName: een scriptblok uitvoeren met Invoke-Command (sneller)
+$Command = {Get-EventLog -LogName Security -InstanceID 4625}
+Foreach ($Computer in $Computers) {
+    Invoke-Command -ComputerName $Computer -ScriptBlock $Command
+}
+#endregion basics-remote
+
+#region script-ping
+# ping.ps1: test per website of ze op ping antwoordt
+$Websites = 'google.com', 'microsoft.com', 'cybrary.it'
+
+Foreach ($Site in $Websites) {
+    # -Quiet geeft True of False in plaats van de volledige uitvoer
+    If (Test-Connection -ComputerName $Site -Quiet) {
+        Write-Host "$Site is pingable"
+    } Else {
+        Write-Host "$Site is not pingable"
+    }
+}
+#endregion script-ping
+
+#region script-account-audit
+# Ingeschakelde lokale gebruikers
+$Users = Get-LocalUser | Where Enabled -EQ True
+ForEach ($User in $Users){
+    Write-Host "Found User: $User"
+}
+
+# Leden per lokale groep
+$Groups = Get-LocalGroup
+ForEach ($Group in $Groups) {
+    $Members = Get-LocalGroupMember $Group
+    ForEach ($Member in $Members){
+        Write-Host "$Member is in $Group"
+    }
+}
+#endregion script-account-audit

@@ -90,6 +90,14 @@ Dezelfde taak in drie shells. Kies het tabblad van het platform dat je onderzoek
 Begin bij de shell van het systeem dat je onderzoekt. Op Windows geeft PowerShell objecten terug die je kunt filteren en sorteren, terwijl CMD volstaat voor een snelle controle of op een kaal systeem.
 :::
 
+## Scripting
+
+Uitleg en voorbeeldscripts per taal. De referenties hierboven blijven de plek voor elk commando.
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [PowerShell Basics](/scripting/powershell-basics) | Cmdlets, objecten en pipeline, remote uitvoeren, ping- en auditscript |
+
 ## Related
 
 De achtergrond bij de commando's staat op de themapagina's: [Windows CLI Basics](/windows/windows-cli-basics), [Linux CLI Basics](/linux/linux-cli-basics) en [Network Troubleshooting](/networking/network-troubleshooting-basics).
