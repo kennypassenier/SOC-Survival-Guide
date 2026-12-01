@@ -9,9 +9,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ACE** | *Access Control Entry*: één regel in een ACL die zegt wie welke rechten heeft. |
 | **ACL** | *Access Control List*: de lijst van ACE's op een bestand, map of ander object. Zie [Access Control](/security/access-control-basics). |
 | **AD DS** | *Active Directory Domain Services*: de serverrol die een domein met centrale accounts en beleid mogelijk maakt. Zie [Active Directory](/windows/active-directory-basics). |
-| **Adaptive antivirus** | Antivirus die heuristiek en gedragsanalyse combineert, bijleert en zelf signatures aanmaakt en deelt. Vaak verkocht als machine learning of AI. Zie [Antivirus](/security/antivirus-basics). |
+| **Adaptive antivirus** | Antivirus die heuristiek en gedragsanalyse combineert, bijleert en zelf signatures aanmaakt en deelt. Vaak verkocht als machine learning. Zie [Antivirus](/security/antivirus-basics). |
 | **AES** | *Advanced Encryption Standard*: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit. |
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
+| **AH** | *Authentication Header*: IPsec-protocol voor authenticatie en integriteit, zonder versleuteling. |
 | **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -137,6 +138,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Incremental backup** | Back-up van alles wat gewijzigd is sinds de vorige back-up, van welk type ook. |
 | **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
+| **Interesting traffic** | Verkeer naar het subnet aan de andere kant van een IPsec-tunnel, dat de opbouw van de tunnel start. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
@@ -155,6 +157,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **L2TP** | *Layer 2 Tunneling Protocol*: tunnelprotocol zonder eigen versleuteling, meestal met IPsec. |
 | **LAN** | *Local Area Network*: een netwerk in een beperkt gebied. |
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
@@ -214,6 +217,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Pipeline** | Het doorgeven van uitvoer aan het volgende commando met `\|`. In PowerShell gaan er objecten door, in BASH tekst. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
 | **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
+| **PPTP** | *Point-to-Point Tunneling Protocol*: verouderd VPN-protocol met zwakke authenticatie (MS-CHAP) en RC4. |
 | **Privilege creep** | Rechten die blijven hangen na een functiewissel. |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
 | **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
@@ -250,6 +254,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Scanning** | Een netwerk afzoeken naar actieve hosts, open poorten en het type dienst. Zie [Nmap](/tools/nmap-basics). |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
+| **Security Association (SA)** | De afspraak over sleutels, algoritmes en levensduur van een IPsec-tunnel. Phase 1 levert de IKE SA, Phase 2 de IPsec SA. Zie [VPN](/networking/vpn-basics). |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **Segregation of duties** | Een taak die meer dan één persoon vraagt, om fraude en fouten te beperken. |
 | **SETA** | *Security Education, Training and Awareness*: het bewustmakingsprogramma voor alle medewerkers. |
@@ -264,6 +269,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
+| **SSTP** | *Secure Socket Tunneling Protocol*: Microsoft-VPN over TCP 443. |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
 | **SYN scan** | Half-open poortscan (`nmap -sS`): SYN, SYN/ACK, RST. |
@@ -279,8 +285,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
+| **Transport mode** | IPsec-mode die alleen de payload beschermt; de originele IP-header blijft. Voor peer-to-peer. |
 | **TTL** | *Time To Live*: de teller in een IP-header die bij elke router met 1 daalt. |
 | **TTP** | *Tactics, Techniques and Procedures*: de manier waarop een aanvaller werkt. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#ttp). |
+| **Tunnel mode** | IPsec-mode die het hele pakket inpakt met een nieuwe IP-header. Voor site-to-site. |
 
 ## U
 

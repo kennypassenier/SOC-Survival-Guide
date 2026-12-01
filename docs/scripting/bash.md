@@ -619,6 +619,12 @@ Uitleg en display filters: [Wireshark](/tools/wireshark-basics). `clabnet` start
 
 <<< @/snippets/bash/wireshark-lab.sh#ws-traffic{bash}
 
+### VPN Basics {#sh-vpn-lab}
+
+Uitleg en de pfSense-instellingen: [VPN](/networking/vpn-basics). De configuratie gebeurt in de pfSense-webinterface; op de Linux-hosts test je enkel met `ping`.
+
+<<< @/snippets/bash/vpn-lab.sh#vpn-lab{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

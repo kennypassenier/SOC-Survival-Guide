@@ -13,7 +13,7 @@ Antivirus detecteert en blokkeert malware op een endpoint. Moderne producten com
 | **Signature-based** | Herkent patronen van bekende malware; regelmatig updaten |
 | **Heuristisch** | Statische en dynamische analyse, verdachte code in een sandbox; vindt nieuwe malware, meer false positives |
 | **Behavior-based** | Kijkt naar wat code **doet** en vergelijkt met een baseline van normaal gedrag |
-| **Adaptive** (ML/"AI") | Heuristisch en behavioral, leert bij, maakt zelf signatures en deelt die met andere systemen |
+| **Adaptive** (machine learning) | Heuristisch en behavioral, leert bij, maakt zelf signatures en deelt die met andere systemen |
 
 ### Windows Security: waar vind je wat
 
@@ -51,7 +51,7 @@ Antivirus (of anti-malware) kan bestanden scannen, een systeem in real time bewa
 - **Signature-based** is de meest gebruikte techniek en is maar zo goed als de laatste update.
 - **Heuristisch** wordt vaak gecombineerd met signatures om de impact op prestaties te beperken. Een puur heuristisch systeem let vooral op indicators of compromise (gekende kwaadaardige IP's, bibliotheken, ...).
 - **Behavior-based** is een vorm van heuristiek die naar gedrag kijkt in plaats van naar de code: zegt de code "koe" maar kwaakt ze, dan is het een eend.
-- **Adaptive** is de cursusnaam voor wat leveranciers als machine learning of AI verkopen: heuristisch plus behavioral, met signatures die automatisch worden aangemaakt en gedeeld.
+- **Adaptive** is de cursusnaam voor wat leveranciers als machine learning of kunstmatige intelligentie verkopen: heuristisch plus behavioral, met signatures die automatisch worden aangemaakt en gedeeld.
 
 ### Microsoft Defender
 
