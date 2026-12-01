@@ -507,6 +507,33 @@ Regelsyntax en voorbeelden: [Snort](/tools/snort-basics#regelsyntax).
 
 <<< @/snippets/bash/ids.sh#snort-u2spewfoo{bash}
 
+## Cursusoefeningen
+
+### Linux CLI Basics {#sh-linux-cli}
+
+De volledige reeks uit de oefening, met `sort`, `uniq`, `wc -w`, `more` en `less`. Uitleg: [Linux CLI Basics](/linux/linux-cli-basics#lab).
+
+| Commando | Betekenis |
+| :--- | :--- |
+| `hostname` | Naam van het systeem. |
+| `touch <bestand> ...` | Een of meer lege bestanden. |
+| `sort` / `uniq` | Regels sorteren / opeenvolgende dubbels weglaten (eerst sorteren). |
+| `wc` | Regels, woorden en tekens; `-l` regels, `-w` woorden. |
+| `more` / `less` | Bladeren; `less` kan ook terug. |
+| `./<script>` | Script in de huidige map starten. |
+
+<<< @/snippets/bash/linux-cli.sh#lcli-whereami{bash}
+
+<<< @/snippets/bash/linux-cli.sh#lcli-navigate{bash}
+
+<<< @/snippets/bash/linux-cli.sh#lcli-files{bash}
+
+<<< @/snippets/bash/linux-cli.sh#lcli-bigfile{bash}
+
+<<< @/snippets/bash/linux-cli.sh#lcli-search{bash}
+
+<<< @/snippets/bash/linux-cli.sh#lcli-parse{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.
