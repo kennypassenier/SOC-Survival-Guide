@@ -98,6 +98,7 @@ Uitleg en voorbeeldscripts per taal. De referenties hierboven blijven de plek vo
 | :--- | :--- |
 | [PowerShell Basics](/scripting/powershell-basics) | Cmdlets, objecten en pipeline, remote uitvoeren, ping- en auditscript |
 | [BASH Scripting Basics](/scripting/bash-scripting-basics) | One-liners, lussen, arrays, functies, back-upscript met awk |
+| [Python Basics](/scripting/python-basics) | REPL, strings en slicing, lijsten, bestanden lezen en schrijven, functies |
 
 ## Related
 

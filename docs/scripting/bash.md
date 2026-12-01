@@ -551,6 +551,15 @@ De cursus sorteert `du -h`-uitvoer met `sort -r`. Dat sorteert als tekst, zodat 
 
 Volledige voorbeeldscripts: [BASH Scripting Basics](/scripting/bash-scripting-basics#scripts).
 
+### Python en VS Code {#sh-python}
+
+| Commando | Betekenis |
+| :--- | :--- |
+| `python3` | Start de interactieve Python-shell (REPL); `exit()` sluit ze af. |
+| `code` | Start Visual Studio Code. |
+
+Python-syntax: [Python Basics](/scripting/python-basics).
+
 ### Voorbeeldscript: sleutels uitproberen {#sh-keeper}
 
 Probeert een reeks versleutelde bestanden te ontsleutelen met alle beschikbare sleutels.

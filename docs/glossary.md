@@ -186,6 +186,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **RBAC** | *Role-Based Access Control*: rechten volgen uit functierollen. |
 | **RCE** | *Remote Code Execution*: een aanvaller kan op afstand code uitvoeren. |
+| **REPL** | *Read-Eval-Print Loop*: de interactieve Python-shell die elke regel meteen uitvoert. Zie [Python Basics](/scripting/python-basics). |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
 | **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -207,6 +208,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Shebang** | De eerste regel van een script, zoals `#!/bin/bash`, die zegt met welke interpreter het draait. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
+| **Slicing** | Een deel van een string of lijst nemen met `s[start:stop]`; `stop` is niet inbegrepen. Zie [Python Basics](/scripting/python-basics#strings). |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
