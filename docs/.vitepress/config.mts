@@ -283,7 +283,8 @@ export default withMermaid({
                 {
                     text: 'Scripting',
                     items: [
-                        { text: 'PowerShell basics', link: '/scripting/powershell-basics' }
+                        { text: 'PowerShell basics', link: '/scripting/powershell-basics' },
+                        { text: 'BASH scripting', link: '/scripting/bash-scripting-basics' }
                     ]
                 }
             ]

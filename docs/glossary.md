@@ -25,6 +25,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **BGP** | *Border Gateway Protocol*: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179. Zie [BGP](/networking/bgp-and-the-internet). |
 | **BPDU** | *Bridge Protocol Data Unit*: het bericht waarmee switches spanning tree onderhandelen. Zie [Switching](/networking/switching-basics). |
 | **BPF** | *Berkeley Packet Filter*: de syntax voor capture filters in `tcpdump`. |
+| **Brace expansion** | BASH-syntax die reeksen maakt: `{1..5}` wordt `1 2 3 4 5`. Zie [BASH Scripting Basics](/scripting/bash-scripting-basics#lussen). |
 | **Broadcast storm** | Een broadcast die eindeloos rondgaat in een lus, omdat een Ethernet-frame geen TTL heeft. Zie [Switching](/networking/switching-basics). |
 | **Brute force** | Alle mogelijkheden proberen, bijvoorbeeld wachtwoorden of sleutels. |
 
@@ -203,6 +204,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
+| **Shebang** | De eerste regel van een script, zoals `#!/bin/bash`, die zegt met welke interpreter het draait. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |

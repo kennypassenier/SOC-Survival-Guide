@@ -521,6 +521,36 @@ Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell 
 
 <<< @/snippets/bash/scripting.sh#script-if{bash}
 
+::: warning sort -r op du -h
+De cursus sorteert `du -h`-uitvoer met `sort -r`. Dat sorteert als tekst, zodat `4.0K` boven `20K` komt. Gebruik `sort -rh`.
+:::
+
+| Constructie | Betekenis |
+| :--- | :--- |
+| `for ((a=1; a<=10; a++))` | Lus met teller, oplopend (`a++`) of aflopend (`a--`) |
+| `for a in {1..10}` | Lus over een brace expansion of een lijst |
+| `{1..10}`, `{10..1}`, `{a..c}{1..5}` | Brace expansion: reeksen en combinaties |
+| `${names[0]}` | Item op index 0 |
+| `${names[@]}`, `${!names[@]}`, `${#names[@]}` | Alle items, alle indices, aantal items |
+| `mapfile -t <array> < <bestand>` | Bestand regel per regel in een array |
+| `$((a-1))` | Rekenen |
+| `$(commando)` | Uitvoer van een commando in een variabele |
+| `[ $a != "x" ]`, `[ ! -d "$map" ]` | Test: niet gelijk, map bestaat niet |
+| `read <var>` | Invoer van de gebruiker |
+| `naam() { ... }` | Functie |
+| `chmod +x <script>`, `./<script>` | Uitvoerbaar maken en starten |
+| `awk '{print $9}'` | Kolom 9 van elke regel |
+
+<<< @/snippets/bash/scripting.sh#script-loops-more{bash}
+
+<<< @/snippets/bash/scripting.sh#script-array-index{bash}
+
+<<< @/snippets/bash/scripting.sh#script-run{bash}
+
+<<< @/snippets/bash/scripting.sh#script-awk{bash}
+
+Volledige voorbeeldscripts: [BASH Scripting Basics](/scripting/bash-scripting-basics#scripts).
+
 ### Voorbeeldscript: sleutels uitproberen {#sh-keeper}
 
 Probeert een reeks versleutelde bestanden te ontsleutelen met alle beschikbare sleutels.

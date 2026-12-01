@@ -137,6 +137,7 @@ flowchart LR
 ## Related
 
 - [PowerShell-referentie](/scripting/powershell): elke cmdlet met parameters.
+- [BASH Scripting Basics](/scripting/bash-scripting-basics): dezelfde ideeën in BASH, met tekst in plaats van objecten.
 - [Patching](/security/patching-basics): de module PSWindowsUpdate.
 - [Windows-triage](/guides/windows-triage): PowerShell in een onderzoek.
 

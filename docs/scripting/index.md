@@ -97,6 +97,7 @@ Uitleg en voorbeeldscripts per taal. De referenties hierboven blijven de plek vo
 | Pagina | Inhoud |
 | :--- | :--- |
 | [PowerShell Basics](/scripting/powershell-basics) | Cmdlets, objecten en pipeline, remote uitvoeren, ping- en auditscript |
+| [BASH Scripting Basics](/scripting/bash-scripting-basics) | One-liners, lussen, arrays, functies, back-upscript met awk |
 
 ## Related
 
