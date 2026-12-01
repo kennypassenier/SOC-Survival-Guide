@@ -625,6 +625,16 @@ Uitleg en de pfSense-instellingen: [VPN](/networking/vpn-basics). De configurati
 
 <<< @/snippets/bash/vpn-lab.sh#vpn-lab{bash}
 
+### Network Troubleshooting Basics {#sh-troubleshooting-lab}
+
+Uitleg: [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). Het lab draait op Alpine Linux: `apk add` installeert pakketten (zoals `apt` of `yum`), `udhcpc` is de DHCP-client. `netstat -r` toont de routetabel. `>` overschrijft een bestand, `>>` voegt toe.
+
+<<< @/snippets/bash/troubleshooting-lab.sh#ts-dns-client{bash}
+
+<<< @/snippets/bash/troubleshooting-lab.sh#ts-dhcp{bash}
+
+<<< @/snippets/bash/troubleshooting-lab.sh#ts-names{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

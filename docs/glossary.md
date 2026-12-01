@@ -14,6 +14,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
 | **AH** | *Authentication Header*: IPsec-protocol voor authenticatie en integriteit, zonder versleuteling. |
 | **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
+| **apk** | Pakketbeheerder van Alpine Linux, vergelijkbaar met `apt`. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
@@ -42,6 +43,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **C2** | *Command and Control*: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt. |
 | **CA** | *Certificate Authority*: de partij die certificaten uitgeeft en ondertekent. |
 | **Call tree** | De lijst van wie je in welke volgorde contacteert bij een ramp. Zie [IR, BC & DR](/security/continuity-planning). |
+| **CAM table** | De MAC-adrestabel van een switch: welk MAC-adres zit op welke poort. |
 | **Capture filter** | Filter (BPF-syntax) die bepaalt welke pakketten überhaupt worden vastgelegd. |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
@@ -71,6 +73,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Display filter** | Wireshark-filter die pakketten na de capture verbergt of toont, zoals `icmp or arp`. Zie [Wireshark](/tools/wireshark-basics). |
 | **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
+| **DNS resolver** | Dienst die DNS-vragen voor lokale clients doet, zonder zelf zonebestanden te hosten. Zie [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
 | **DSRM** | *Directory Services Restore Mode*: de herstelmodus van een domain controller, met een eigen wachtwoord. |
 
@@ -238,6 +241,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **REPL** | *Read-Eval-Print Loop*: de interactieve Python-shell die elke regel meteen uitvoert. Zie [Python Basics](/scripting/python-basics). |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
 | **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
+| **Rogue DHCP** | Ongeautoriseerde DHCP-server die clients een verkeerde gateway of DNS-server kan geven. |
 | **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
 | **RPKI** | *Resource Public Key Infrastructure*: ondertekende gegevens over welk AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **RPO** | *Recovery Point Objective*: hoeveel dataverlies, in tijd, acceptabel is. |
@@ -254,6 +258,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Scanning** | Een netwerk afzoeken naar actieve hosts, open poorten en het type dienst. Zie [Nmap](/tools/nmap-basics). |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
+| **Search domain** | Domein in `/etc/resolv.conf` dat aan korte namen wordt toegevoegd, zodat `FILESERVER` werkt in plaats van de FQDN. |
 | **Security Association (SA)** | De afspraak over sleutels, algoritmes en levensduur van een IPsec-tunnel. Phase 1 levert de IKE SA, Phase 2 de IPsec SA. Zie [VPN](/networking/vpn-basics). |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **Segregation of duties** | Een taak die meer dan één persoon vraagt, om fraude en fouten te beperken. |
@@ -294,6 +299,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **udhcpc** | Lichte DHCP-client van BusyBox, onder meer op Alpine Linux. |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
 | **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
 | **UTP** | *Unshielded Twisted Pair*: de gangbare netwerkkabel. |
