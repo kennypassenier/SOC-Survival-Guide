@@ -94,6 +94,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **GDPR** | *General Data Protection Regulation*: de Europese regels voor de bescherming van persoonsgegevens (AVG). Zie [GRC](/security/grc-basics#wetten). |
 | **giaddr** | *Gateway IP address*: het veld waarin een DHCP-relay zijn eigen adres zet, zodat de server weet uit welk netwerk de vraag komt. Zie [DHCP](/networking/dhcp-basics). |
+| **GNS3** | *Graphical Network Simulator 3*: software om netwerken met routers, switches en hosts te simuleren. |
 | **GPO** | *Group Policy Object*: een verzameling instellingen die centraal wordt afgedwongen. Zie [Group Policy](/windows/group-policy-basics). |
 | **Gratuitous ARP** | Een ARP-bericht dat niemand vroeg. Het wordt gebruikt om anderen een nieuwe koppeling te laten leren (bij VRRP), en misbruikt bij ARP-spoofing. |
 | **GRC** | *Governance, Risk and Compliance*: besturen, risico's beheren en naleving aantonen. Zie [GRC](/security/grc-basics). |
@@ -125,6 +126,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
 | **ISE** | *Integrated Scripting Environment*: de oudere PowerShell-editor van Windows. |
 | **ISO/IEC 27001** | De standaard voor het beheer van informatiebeveiliging. |
+| **ISP** | *Internet Service Provider*: de partij die de verbinding met internet levert. |
 | **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
 ## K
@@ -137,6 +139,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **LAN** | *Local Area Network*: een netwerk in een beperkt gebied. |
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
 | **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
@@ -161,6 +164,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
 | **Need to know** | Toegang tot informatie alleen als je ze nodig hebt voor je werk. |
+| **NIC** | *Network Interface Card*: de netwerkkaart van een computer. |
 | **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
 | **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
@@ -258,6 +262,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
 | **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
+| **UTP** | *Unshielded Twisted Pair*: de gangbare netwerkkabel. |
 
 ## V
 
@@ -275,6 +280,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
+| **WAN** | *Wide Area Network*: een netwerk over grote afstand tussen locaties. |
 | **Web shell** | Een kwaadaardig script op een webserver waarmee een aanvaller die server op afstand bedient. |
 | **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
 | **WMI** | *Windows Management Instrumentation*: het raamwerk om Windows-systemen te bevragen en te beheren. |

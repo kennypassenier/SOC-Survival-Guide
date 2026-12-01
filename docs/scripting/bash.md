@@ -570,6 +570,14 @@ Uitleg: [IP-adressering](/networking/ip-addressing-basics#lab).
 
 <<< @/snippets/bash/ip-addressing.sh#ipa-gns3{bash}
 
+### Network Device Basics {#sh-network-devices}
+
+Uitleg: [Netwerkapparatuur](/networking/network-device-basics#pfsense-lab). `netstat -rn` toont de routes met adressen als cijfers; `0.0.0.0` is de default route.
+
+<<< @/snippets/bash/network-devices.sh#ndev-host{bash}
+
+<<< @/snippets/bash/network-devices.sh#ndev-test{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.
