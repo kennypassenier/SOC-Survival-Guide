@@ -534,6 +534,24 @@ De volledige reeks uit de oefening, met `sort`, `uniq`, `wc -w`, `more` en `less
 
 <<< @/snippets/bash/linux-cli.sh#lcli-parse{bash}
 
+### Linux File System Basics {#sh-linux-fs}
+
+Uitleg: [Linux File System](/linux/linux-file-system-basics#lab).
+
+| Commando | Betekenis |
+| :--- | :--- |
+| `tree <map> -L <n>` | Boomstructuur tot *n* niveaus diep. |
+| `last` | Aan- en afmeldingen uit `wtmp`. |
+| `who` | Wie nu aangemeld is, uit `utmp`. |
+| `tail -f <log>` | Een log live volgen. |
+| `ps -e` | Alle lopende processen. |
+
+<<< @/snippets/bash/linux-fs.sh#lfs-explore{bash}
+
+<<< @/snippets/bash/linux-fs.sh#lfs-dirs{bash}
+
+<<< @/snippets/bash/linux-fs.sh#lfs-logins{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.
