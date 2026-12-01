@@ -95,6 +95,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
+| **IDS** | *Intrusion Detection System*: vergelijkt netwerkverkeer met regels en geeft een alert bij een overeenkomst. Zie [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |

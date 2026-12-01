@@ -98,6 +98,7 @@ export default withMermaid({
             { text: 'Linux', link: '/linux/', activeMatch: '/linux/' },
             { text: 'Security', link: '/security/', activeMatch: '/security/' },
             { text: 'Tools', link: '/tools/', activeMatch: '/tools/' },
+            { text: 'Guides', link: '/guides/', activeMatch: '/guides/' },
             {
                 text: 'CLI Referentie',
                 activeMatch: '/scripting/',
@@ -228,6 +229,32 @@ export default withMermaid({
                         { text: 'Wireshark', link: '/tools/wireshark-basics' },
                         { text: 'tcpdump & TShark', link: '/tools/packet-capture' },
                         { text: 'Nmap', link: '/tools/nmap-basics' }
+                    ]
+                },
+                cliSidebar
+            ],
+
+            '/guides/': [
+                {
+                    text: 'Network',
+                    items: [
+                        { text: 'Overview', link: '/guides/' },
+                        { text: 'Network outage', link: '/guides/network-outage' },
+                        { text: 'Service unreachable', link: '/guides/service-unreachable' },
+                        { text: 'VPN tunnel down', link: '/guides/vpn-tunnel' }
+                    ]
+                },
+                {
+                    text: 'Investigation',
+                    items: [
+                        { text: 'Windows triage', link: '/guides/windows-triage' },
+                        { text: 'Suspicious traffic', link: '/guides/pcap-analysis' }
+                    ]
+                },
+                {
+                    text: 'Maintenance',
+                    items: [
+                        { text: 'Patching', link: '/guides/patching' }
                     ]
                 },
                 cliSidebar

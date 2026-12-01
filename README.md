@@ -13,6 +13,7 @@ Persoonlijk naslagwerk voor de SOC-analist: CLI-referenties (PowerShell, BASH, C
 | `docs/linux` | CLI en bestandssysteem |
 | `docs/security` | Access control, firewalls, antivirus, back-up, cryptografie |
 | `docs/tools` | Wireshark en Nmap |
+| `docs/guides` | Stappenplannen: netwerkstoring, onbereikbare dienst, VPN, Windows-triage, verkeersanalyse, patchen |
 | `docs/scripting` | Centrale referenties voor PowerShell, BASH en CMD |
 | `docs/snippets` | Herbruikbare codevoorbeelden met `#region`-blokken |
 

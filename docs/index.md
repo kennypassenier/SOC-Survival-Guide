@@ -41,12 +41,17 @@ features:
     details: Wireshark voor pakketanalyse en Nmap voor discovery en poortscans.
     link: /tools/
     linkText: Naar tools
+  - title: Guides
+    details: Stappenplannen in vaste volgorde, van een netwerkstoring tot een verdacht Windows-systeem.
+    link: /guides/
+    linkText: Naar de gidsen
 ---
 
 ## Snel naar
 
 | Situatie | Ga naar |
 | :--- | :--- |
+| Een storing of een verdacht systeem: welke stappen, in welke volgorde? | [Guides](/guides/) |
 | Welk commando heeft de tegenhanger op het andere platform? | [Equivalenten per taak](/scripting/#equivalenten-per-taak) |
 | Wat betekent poort 445 of 3389 in deze log? | [Poorten & Protocollen](/networking/ports-and-protocols) |
 | Op welke laag zit het probleem? | [Network Troubleshooting](/networking/network-troubleshooting-basics) |
