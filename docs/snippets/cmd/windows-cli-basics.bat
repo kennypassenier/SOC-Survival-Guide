@@ -88,6 +88,9 @@ dir /s /b | findstr apple | findstr .txt
 
 :: Tel het aantal gevonden .txt-bestanden met find /c
 dir /s /b | findstr apple | findstr .txt | find /c ".txt"
+
+:: Alle .txt-bestanden onder de huidige map tellen
+dir /s /b | find /c ".txt"
 #endregion cli-findstr-find
 
 #region cli-doskey-history
@@ -130,6 +133,9 @@ net localgroup
 
 :: Bekijk het ingestelde wachtwoord- en vergrendelingsbeleid
 net accounts
+
+:: Telt alle niet-lege regels (/v ""), dus ook kop- en voetregels: te veel voor het aantal gebruikers
+net user | find /c /v ""
 
 :: Tel nauwkeurig het aantal lokale groepen en verborgen shares met find /c
 net localgroup | find /c "*"

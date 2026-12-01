@@ -1,6 +1,62 @@
+---
+outline: [2, 3]
+---
+
 # Windows CLI Basics
 
 De klassieke Windows-opdrachtregel voor navigatie, bestandsbeheer, systeeminformatie en netwerkdiagnose.
+
+## Quick reference
+
+| Taak | CMD | Linux-tegenhanger |
+| :--- | :--- | :--- |
+| Van PowerShell naar CMD | `cmd` | |
+| Wie ben ik | `whoami` (`server\gebruiker`) | `whoami` |
+| Naar de homemap | `cd %HOMEPATH%` | `cd ~` |
+| Inhoud, recursief, per scherm | `dir`, `dir /s /p`, `tree` | `ls`, `ls -R` |
+| Hulp bij een commando | `help dir`, `net help user` | `man`, `--help` |
+| Map(pen) maken, ook genest | `mkdir a b c`, `mkdir one\two\three` | `mkdir -p` |
+| Tekst naar een bestand | `echo tekst > <bestand>` (overschrijven), `>>` (toevoegen) | idem |
+| Bestand lezen | `type <bestand>` | `cat` |
+| Kopiëren, verplaatsen, hernoemen | `copy`, `move`, `rename` | `cp`, `mv` |
+| Verwijderen | `del /p <bestand>`, `rmdir /s <map>` | `rm -i`, `rm -r` |
+| Zoeken in tekst | `findstr "<tekst>" <bestand>` (hoofdlettergevoelig) | `grep` |
+| Tellen | `find /c "<tekst>"`, `find /c /v ""` | `wc -l` |
+| Geschiedenis | `doskey /history` | `history` |
+| Systeem, processen | `systeminfo`, `tasklist /v` | `ps` |
+| Services | `sc query`, `sc query <servicenaam>` | `systemctl` |
+| Gebruikers, groepen, shares, beleid | `net user`, `net localgroup`, `net share`, `net accounts` | |
+| Netwerk | `ipconfig`, `ping`, `nslookup <naam> <dns>`, `netstat -ant` | `ip a`, `ping`, `dig`, `ss` |
+
+::: danger del verwijdert definitief
+`del` (en `erase`, hetzelfde commando) vraagt niets en gebruikt de prullenbak niet. Gebruik `del /p` om eerst te bevestigen.
+:::
+
+### Valkuilen {#valkuilen}
+
+| Situatie | Wat er gebeurt |
+| :--- | :--- |
+| `rmdir one` op een map met inhoud | Fout: de map is niet leeg. Gebruik `rmdir /s` |
+| `date` of `time` zonder `/t` | Vraagt om een nieuwe datum of tijd; Enter laat alles zoals het is |
+| `sc query Security Center` | Werkt niet: `sc` wil de servicenaam (`wscsvc`), niet de weergavenaam |
+| `net user \| find /c /v ""` | Telt alle niet-lege regels, ook kop en voet: geeft 8 bij 6 gebruikers |
+| `doskey /history` na het sluiten | Leeg: de geschiedenis verdwijnt met het venster. PowerShell onthoudt ze wel |
+| `findstr apple` | Hoofdlettergevoelig, terwijl de rest van CMD dat niet is |
+
+### Ping sweep uitgelegd {#ping-sweep}
+
+`for /L %a in (1,1,255) do @ping -n 1 -w 10 x.y.z.%a > null && echo x.y.z.%a is up!`
+
+| Deel | Betekenis |
+| :--- | :--- |
+| `for /L %a in (1,1,255)` | Tel van 1 tot 255 in stappen van 1, in variabele `%a` |
+| `@ping -n 1 -w 10` | Eén ping per adres, 10 ms wachten; `@` toont het commando zelf niet |
+| `> null` | Uitvoer weggooien |
+| `&&` | Alleen als de ping slaagt: `echo ... is up!` |
+
+::: info nul of null
+`> null` schrijft in het cursuscommando naar een bestand met de naam `null` in de huidige map. Het lege apparaat van Windows heet `nul` (met één l); de snippet in de [CMD-referentie](/scripting/cmd#cmd-ipconfig-for-l-ping-sweep-ping-nslookup) gebruikt dat.
+:::
 
 ## Concepts
 

@@ -459,6 +459,7 @@ Het asymmetrische lab ([Asymmetric Cryptography](/security/asymmetric-cryptograp
 | :--- | :--- |
 | `sha256sum <bestand>` | Berekent een hash. |
 | `sha256sum -c <lijst>` | Controleert hashes tegen een lijst. |
+| `md5sum <bestand>` | Berekent een MD5-hash. |
 
 <<< @/snippets/bash/security.sh#hashes{bash}
 
