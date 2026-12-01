@@ -1,6 +1,48 @@
+---
+outline: [2, 3]
+---
+
 # Windows Services
 
 Hoe Windows-services werken, hoe je ze beheert en waarom verkeerd geconfigureerde services een attack vector zijn.
+
+## Quick reference
+
+| Taak | PowerShell | CMD |
+| :--- | :--- | :--- |
+| Alle services | `Get-Service` | `sc query` |
+| Draaiend / niet draaiend | `Get-Service \| Where-Object Status -EQ "Running"` / `-NE` | `wmic service where Started=True get name,pathname` |
+| Alle eigenschappen | `Get-Service \| select -Property * \| FT` | `wmic service \| more` |
+| Pad van de executable | `Get-CimInstance Win32_Service` | `wmic service get name,pathname` |
+| Met proces-ID | | `wmic service get name,displayname,started,processid,pathname` |
+| Unquoted paths zoeken | | `wmic service get name,pathname,startmode \| findstr /i "auto" \| findstr /i /v "c:\windows\\" \| findstr /i /v """` |
+| Service maken, starten, stoppen | `New-Service`, `Start-Service`, `Stop-Service` | |
+| Status van één service | `Get-Service -Name <servicenaam>` | `sc query <servicenaam>` |
+| GUI | `services.msc` | `services.msc` |
+
+Gebruik de **servicenaam** (`wuauserv`), niet de weergavenaam (*Windows Update*). `Get-Service` toont geen pad naar de executable; daarvoor heb je WMI nodig.
+
+### Services-console (SCM) {#scm}
+
+| Kolom | Betekenis |
+| :--- | :--- |
+| **Name** | Weergavenaam, soms met de servicenaam tussen haakjes |
+| **Status** | `Running` of leeg (gestopt) |
+| **Startup Type** | Automatic, Automatic (Delayed Start), Automatic (Trigger Start), Manual, Disabled |
+| **Log On As** | Het account waaronder de service draait |
+
+| Tabblad in Properties | Inhoud |
+| :--- | :--- |
+| **General** | Servicenaam, weergavenaam, **Path to executable**, startup type, starten, stoppen, pauzeren, hervatten, startparameters |
+| **Log On** | Local System Account of een eigen account |
+| **Recovery** | Wat er gebeurt als de service stopt: meestal twee keer herstarten, ook een programma starten kan |
+| **Dependencies** | Waar de service van afhangt; handig als een service niet wil starten |
+
+Rechtsklik **Services (Local) > Connect to another computer** beheert services op een ander systeem, met de juiste rechten.
+
+::: tip Automatic maar niet gestart
+Sorteer op **Startup Type** en kijk welke services op *Automatic* staan maar niet draaien. Dat zijn kandidaten voor een storing, of voor een uitgeschakelde beveiliging.
+:::
 
 ## Concepts
 
