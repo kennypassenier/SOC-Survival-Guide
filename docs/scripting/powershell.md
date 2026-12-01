@@ -157,6 +157,10 @@ Leest event logs, ook uit een geëxporteerd `.evtx`-bestand.
 
 <<< @/snippets/ps/os-management.ps1#eventlogs{powershell}
 
+Het lab uit [Windows Event Logs](/detection/windows-event-logs) gebruikt geen cmdlets maar verbindt de Wazuh-agent met de server: hosts-bestand aanpassen, `ping` op naam en de agent herstarten met `net stop` en `net start`.
+
+<<< @/snippets/ps/event-logs.ps1#wel-lab{powershell}
+
 ### Processen en verbindingen uitgebreid {#ps-process-extended}
 
 | Parameter | Betekenis |

@@ -21,6 +21,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
+| **Audit Success / Audit Failure** | Niveaus in het Security-log: een gebruikersrecht werd met succes of zonder succes uitgeoefend. |
 | **Authentication** | Bewijzen dat je bent wie je zegt, met een wachtwoord, token of biometrie. Zie [Security Fundamentals](/security/security-fundamentals#aaa). |
 | **Authorization** | Bepalen waar een geïdentificeerde gebruiker toegang toe heeft. Zie [Security Fundamentals](/security/security-fundamentals#aaa). |
 
@@ -98,6 +99,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
+| **Event Viewer** | Ingebouwde Windows-tool om event logs te bekijken, te sorteren en te filteren. |
+| **EVTX** | Binair bestandsformaat van Windows Event Logs, in `C:\Windows\System32\winevt\Logs`. Zie [Windows Event Logs](/detection/windows-event-logs). |
 | **Exclusion** | Een map of proces dat een antivirusprogramma niet scant. |
 
 ## F
@@ -113,6 +116,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Firewall** | Filtert netwerkverkeer op basis van regels. Zie [Firewalls](/security/firewall-basics). |
 | **Follow Stream** | Wireshark-functie die alle pakketten van één sessie samenvoegt; client in rood, server in blauw. |
 | **Forest** | De bovenste container van Active Directory en de security boundary. |
+| **Forwarded Events** | Windows-log met events die andere machines naar een verzamelcomputer sturen. |
 | **FQDN** | *Fully Qualified Domain Name*: de volledige naam, zoals `www.voorbeeld.be`. |
 | **Frame** | De PDU op layer 2 (Data Link). |
 | **FTPS** | FTP met SSL/TLS-versleuteling. |

@@ -273,7 +273,8 @@ export default withMermaid({
                     text: 'Logs',
                     items: [
                         { text: 'Overview', link: '/detection/' },
-                        { text: 'Log analysis', link: '/detection/log-analysis-basics' }
+                        { text: 'Log analysis', link: '/detection/log-analysis-basics' },
+                        { text: 'Windows event logs', link: '/detection/windows-event-logs' }
                     ]
                 },
                 {

@@ -674,6 +674,12 @@ Uitleg en de Wazuh-queries: [SIEM Basics](/detection/siem-basics). Het script si
 
 <<< @/snippets/bash/soc-lab.sh#siem-attack{bash}
 
+### Windows Event Logs {#sh-wel-lab}
+
+Uitleg: [Windows Event Logs](/detection/windows-event-logs). Op de Wazuh-server zoek je het IP-adres op; de rest gebeurt op Windows, zie [Get-WinEvent](/scripting/powershell#ps-get-winevent).
+
+<<< @/snippets/bash/soc-lab.sh#wel-wazuh-ip{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

@@ -7,6 +7,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Pagina | Inhoud |
 | :--- | :--- |
 | [Log Analysis](/detection/log-analysis-basics) | Opbouw van logs, tijdzones, een log profileren en doorzoeken met `egrep` |
+| [Windows Event Logs](/detection/windows-event-logs) | EVTX, Event Viewer, de vijf Windows Logs, attributen en veelgebruikte Event ID's |
 
 ## SIEM
 
@@ -20,6 +21,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | :--- | :--- |
 | Ik krijg een onbekend log: waar begin ik? | [Een nieuw log profileren](/detection/log-analysis-basics#een-nieuw-log-profileren) |
 | Signature, anomaly of correlation alert? | [Drie soorten alerts](/soc/soc-roles-and-operations#drie-soorten-alerts) |
+| Wat betekent Event ID 4624, 4625 of 4720? | [Veelgebruikte Event ID's](/detection/windows-event-logs#veelgebruikte-event-id-s-security-log) |
 | Welke commando's om een log te filteren en te tellen? | [grep, cut, sort & uniq](/scripting/bash#sh-log-analysis) |
 
 ## Related

@@ -7,3 +7,8 @@ firefox &
 # SIEM Basics: gesimuleerde SSH-bruteforce op de labserver (duurt tot 5 minuten, eindigt met READY)
 ./attack.sh
 #endregion siem-attack
+
+#region wel-wazuh-ip
+# Windows Event Logs: IP-adres van de Wazuh-server opzoeken (voor het hosts-bestand op Windows)
+ip a
+#endregion wel-wazuh-ip
