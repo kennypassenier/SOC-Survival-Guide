@@ -17,6 +17,10 @@ Verbindt verschillende netwerken en bepaalt de optimale route voor IP-pakketten.
 - **Proxy:** Treedt op als tussenpersoon voor clients; verbergt interne IP's en kan content filteren.
 - **NAT (Network Address Translation):** Vertaalt private IP's naar een publiek IP-adres (Many-to-one) of koppelt een publiek IP aan een interne server (One-to-one).
 
+### Endpoints & servers
+- **Endpoint:** Het apparaat waarmee een gebruiker werkt: desktop, laptop, smartphone, printer. Endpoints zijn vaak het eerste doelwit.
+- **Server:** Een computer die een dienst levert aan iedereen, zoals mail, web of printen.
+
 ### Legacy Apparatuur
 - **Hub:** Stuurt alle verkeer naar alle poorten (inefficiënt, veel collisies).
 - **Bridge:** Verbindt twee LAN-segmenten.

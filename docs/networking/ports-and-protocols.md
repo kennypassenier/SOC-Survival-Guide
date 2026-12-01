@@ -63,6 +63,22 @@ De TCP 3-way handshake verloopt als `SYN`, `SYN-ACK`, `ACK`. Een groot aantal `S
 
 Zie [OSI-model](/networking/osi-model) en [TCP/IP-model](/networking/tcp-ip-model) voor de lagen zelf en [Wireshark Basics](/tools/wireshark-basics) voor filters op deze poorten.
 
+## Veilige varianten en shells {#shells}
+
+Protocollen voor communicatie worden vaak gecombineerd met een protocol voor beveiliging.
+
+| Begrip | Betekenis |
+| :--- | :--- |
+| **FTPS** | FTP met SSL/TLS-versleuteling eroverheen |
+| **SFTP** | Bestandsoverdracht door een SSH-verbinding (poort 22) |
+| **Shell** | Een programma waarmee je een computer bedient via de opdrachtregel (CLI) |
+| **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, vooral voor aanmelden op afstand en commando's uitvoeren |
+| **Web shell** | Een kwaadaardig script op een webserver waarmee een aanvaller die server op afstand bedient |
+
+::: warning SOC-context
+SSH-gegevens van een server zijn voor een aanvaller goud waard: ze geven volledige controle. "Een shell krijgen" betekent dat een aanvaller een systeem kan bedienen. Een onbekend script in de webmap van een server kan een web shell zijn.
+:::
+
 *[ARP]: Address Resolution Protocol: koppelt een IP-adres aan een MAC address binnen het lokale netwerk
 *[C2]: Command and Control: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt
 *[DHCP]: Dynamic Host Configuration Protocol: kent automatisch IP-adres, gateway en DNS-server toe

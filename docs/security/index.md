@@ -19,6 +19,15 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 | [Vulnerability Scanning](/security/vulnerability-scanning-basics) | Risico, CVE en CVSS, soorten kwetsbaarheden |
 | [Patching](/security/patching-basics) | Windows, apt en Docker patchen, change control |
 
+## Basis
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [Security Fundamentals](/security/security-fundamentals) | CIA triad, AAA, maatregelen, toegangsbeheer, tools van de verdediger |
+| [Kill Chain & MITRE ATT&CK](/security/attack-frameworks) | Fasen en tactieken van een aanval |
+| [GRC](/security/grc-basics) | Governance, risicobeheer, wetten en standaarden |
+| [IR, BC & DR](/security/continuity-planning) | Incident response, business continuity, disaster recovery |
+
 ## Cryptografie
 
 | Pagina | Inhoud |

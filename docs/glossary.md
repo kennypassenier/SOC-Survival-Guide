@@ -15,6 +15,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
+| **Authentication** | Bewijzen dat je bent wie je zegt, met een wachtwoord, token of biometrie. Zie [Security Fundamentals](/security/security-fundamentals#aaa). |
+| **Authorization** | Bepalen waar een geïdentificeerde gebruiker toegang toe heeft. Zie [Security Fundamentals](/security/security-fundamentals#aaa). |
 
 ## B
 
@@ -23,6 +25,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Base64** | Een encoding die binaire data omzet naar tekst. Het is geen encryptie. |
 | **Beaconing** | Regelmatig terugkerend verkeer van een geïnfecteerd systeem naar een C2-server. |
 | **BGP** | *Border Gateway Protocol*: het protocol waarmee netwerken van verschillende organisaties routes uitwisselen, over TCP-poort 179. Zie [BGP](/networking/bgp-and-the-internet). |
+| **BIA** | *Business Impact Analysis*: welke verstoringen raken de organisatie het hardst. Zie [IR, BC & DR](/security/continuity-planning). |
 | **BPDU** | *Bridge Protocol Data Unit*: het bericht waarmee switches spanning tree onderhandelen. Zie [Switching](/networking/switching-basics). |
 | **BPF** | *Berkeley Packet Filter*: de syntax voor capture filters in `tcpdump`. |
 | **Brace expansion** | BASH-syntax die reeksen maakt: `{1..5}` wordt `1 2 3 4 5`. Zie [BASH Scripting Basics](/scripting/bash-scripting-basics#lussen). |
@@ -35,12 +38,14 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **C2** | *Command and Control*: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt. |
 | **CA** | *Certificate Authority*: de partij die certificaten uitgeeft en ondertekent. |
+| **Call tree** | De lijst van wie je in welke volgorde contacteert bij een ramp. Zie [IR, BC & DR](/security/continuity-planning). |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
 | **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
+| **Cyber Kill Chain** | Het model van Lockheed Martin met zeven fasen van een aanval. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#kill-chain). |
 
 ## D
 
@@ -48,8 +53,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **DAC** | *Discretionary Access Control*: de eigenaar bepaalt de rechten. Standaard in NTFS en Linux. |
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
+| **DDoS** | *Distributed Denial of Service*: een dienst platleggen met verkeer van veel systemen tegelijk. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
 | **Default gateway** | De router waarnaar een host verkeer stuurt dat buiten het eigen subnet bestemd is. |
+| **Defense in depth** | Beveiliging in meerdere lagen van mensen, technologie en processen. Zie [Security Fundamentals](/security/security-fundamentals#defense-in-depth). |
 | **DF** | *Don't Fragment*: een IP-vlag die verbiedt dat een router een pakket knipt. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **DGA** | *Domain Generation Algorithm*: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden. Laat zich zien als veel NXDOMAIN-antwoorden. |
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
@@ -62,6 +69,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **EDR** | *Endpoint Detection and Response*: bewaakt endpoints op malware en reageert erop. |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
@@ -78,14 +86,17 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Forest** | De bovenste container van Active Directory en de security boundary. |
 | **FQDN** | *Fully Qualified Domain Name*: de volledige naam, zoals `www.voorbeeld.be`. |
 | **Frame** | De PDU op layer 2 (Data Link). |
+| **FTPS** | FTP met SSL/TLS-versleuteling. |
 
 ## G
 
 | Term | Betekenis |
 | :--- | :--- |
+| **GDPR** | *General Data Protection Regulation*: de Europese regels voor de bescherming van persoonsgegevens (AVG). Zie [GRC](/security/grc-basics#wetten). |
 | **giaddr** | *Gateway IP address*: het veld waarin een DHCP-relay zijn eigen adres zet, zodat de server weet uit welk netwerk de vraag komt. Zie [DHCP](/networking/dhcp-basics). |
 | **GPO** | *Group Policy Object*: een verzameling instellingen die centraal wordt afgedwongen. Zie [Group Policy](/windows/group-policy-basics). |
 | **Gratuitous ARP** | Een ARP-bericht dat niemand vroeg. Het wordt gebruikt om anderen een nieuwe koppeling te laten leren (bij VRRP), en misbruikt bij ARP-spoofing. |
+| **GRC** | *Governance, Risk and Compliance*: besturen, risico's beheren en naleving aantonen. Zie [GRC](/security/grc-basics). |
 | **GSA** | *Greenbone Security Assistant*: de webinterface van OpenVAS. Zie [OpenVAS](/tools/openvas-basics). |
 
 ## H
@@ -98,6 +109,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **HIDS** | *Host-based Intrusion Detection System*: een IDS op één host, die bijvoorbeeld bestandswijzigingen en aanmeldingen bewaakt. Zie [IDS & IPS](/security/ids-basics). |
 | **HIPS** | *Host-based Intrusion Prevention System*: een IPS op één host. Zie [IDS & IPS](/security/ids-basics). |
 | **Hijack (BGP)** | Een AS dat een prefix aankondigt dat niet van hem is, bijvoorbeeld een specifieker prefix, zodat verkeer naar hem toe loopt. Zie [BGP](/networking/bgp-and-the-internet). |
+| **Honeypot** | Een lokaas-systeem of -bestand dat aanvallers aantrekt en hun gedrag zichtbaar maakt. |
 | **Hop** | Eén router op de route van een pakket. |
 
 ## I
@@ -107,10 +119,12 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
 | **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
+| **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
 | **ISE** | *Integrated Scripting Environment*: de oudere PowerShell-editor van Windows. |
+| **ISO/IEC 27001** | De standaard voor het beheer van informatiebeveiliging. |
 | **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
 ## K
@@ -124,6 +138,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
+| **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
 | **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
 | **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
@@ -145,9 +160,11 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
+| **Need to know** | Toegang tot informatie alleen als je ze nodig hebt voor je werk. |
 | **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
 | **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
+| **Non-repudiation** | Niet kunnen ontkennen dat je iets deed, bijvoorbeeld een bericht verstuurde. |
 | **NSM** | *Network Security Monitoring*: het verzamelen en analyseren van netwerkdata om inbraken te vinden. |
 | **NTFS** | Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams. |
 | **NVD** | *National Vulnerability Database*: de databank van NIST met alle CVE's en hun scores. |
@@ -164,13 +181,16 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **PAM** | *Privileged Access Management*: beheerdersrechten afschermen en alleen gebruiken wanneer nodig. |
 | **Patch Tuesday** | De tweede dinsdag van de maand, waarop Microsoft zijn maandelijkse updates uitbrengt. Zie [Patching](/security/patching-basics#change-control). |
 | **Payload** | De nuttige data in een pakket, zonder de headers. |
+| **PCI DSS** | *Payment Card Industry Data Security Standard*: beveiligingseisen voor wie betaalkaarten verwerkt. |
 | **PDU** | *Protocol Data Unit*: de naam van de data per laag: segment, packet, frame, bits. |
 | **Persistence** | Technieken waarmee een aanvaller na een herstart toegang behoudt. |
 | **Pipeline** | Het doorgeven van uitvoer aan het volgende commando met `\|`. In PowerShell gaan er objecten door, in BASH tekst. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
 | **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
+| **Privilege creep** | Rechten die blijven hangen na een functiewissel. |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
 | **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
 
@@ -205,13 +225,18 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
+| **Segregation of duties** | Een taak die meer dan één persoon vraagt, om fraude en fouten te beperken. |
+| **SETA** | *Security Education, Training and Awareness*: het bewustmakingsprogramma voor alle medewerkers. |
+| **SFTP** | Bestandsoverdracht door een SSH-verbinding. Zie [Poorten & Protocollen](/networking/ports-and-protocols#shells). |
 | **Shebang** | De eerste regel van een script, zoals `#!/bin/bash`, die zegt met welke interpreter het draait. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
 | **Slicing** | Een deel van een string of lijst nemen met `s[start:stop]`; `stop` is niet inbegrepen. Zie [Python Basics](/scripting/python-basics#strings). |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |
+| **SOAR** | *Security Orchestration, Automation and Response*: automatiseert taken van de SOC. |
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
+| **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
 | **SYSVOL** | De gedeelde map op een domain controller met GPO's en logonscripts. |
@@ -220,10 +245,12 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Tabletop exercise** | Een plan doorlopen aan tafel aan de hand van een scenario. |
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **TTL** | *Time To Live*: de teller in een IP-header die bij elke router met 1 daalt. |
+| **TTP** | *Tactics, Techniques and Procedures*: de manier waarop een aanvaller werkt. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#ttp). |
 
 ## U
 
@@ -248,6 +275,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
+| **Web shell** | Een kwaadaardig script op een webserver waarmee een aanvaller die server op afstand bedient. |
 | **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
 | **WMI** | *Windows Management Instrumentation*: het raamwerk om Windows-systemen te bevragen en te beheren. |
 | **WSUS** | *Windows Server Update Services*: verdeelt Microsoft-updates vanaf een eigen server. |

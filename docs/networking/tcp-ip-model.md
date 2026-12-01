@@ -24,6 +24,12 @@ Het TCP/IP-model (ook *Internet protocol suite*) is het praktische model waarop 
 In de praktijk gebruik je beide: TCP/IP voor wat een protocol doet, OSI layer numbers voor het benoemen van een probleem ("dit is een layer 2-probleem").
 :::
 
+::: tip Andere namen
+De onderste laag heet ook **Link layer**. Het idee is hetzelfde: de laag die toegang (een link) tot het netwerk geeft.
+:::
+
+Beide modellen helpen ook bij een inventaris: overloop het netwerk laag per laag en vraag wat er op elke laag draait en hoe het beveiligd is. Dat is [defense in depth](/security/security-fundamentals#defense-in-depth) in de praktijk.
+
 ## Encapsulation in TCP/IP
 
 Elke laag voegt een header toe aan de data van de laag erboven:

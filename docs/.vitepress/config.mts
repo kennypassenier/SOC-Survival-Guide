@@ -218,6 +218,15 @@ export default withMermaid({
                     ]
                 },
                 {
+                    text: 'Foundations',
+                    items: [
+                        { text: 'Security fundamentals', link: '/security/security-fundamentals' },
+                        { text: 'Kill Chain & ATT&CK', link: '/security/attack-frameworks' },
+                        { text: 'GRC', link: '/security/grc-basics' },
+                        { text: 'IR, BC & DR', link: '/security/continuity-planning' }
+                    ]
+                },
+                {
                     text: 'Cryptography',
                     items: [
                         { text: 'Basics', link: '/security/cryptography-basics' },
