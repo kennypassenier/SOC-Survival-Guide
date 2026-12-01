@@ -70,6 +70,9 @@ Get-NetIPConfiguration
 # Luisterende poorten tonen met netstat, gefilterd met Select-String
 netstat -ant | Select-String "listening"
 
+# Per profiel controleren of de firewall aanstaat (Enabled True/False)
+Get-NetFirewallProfile | Select-Object Name, Enabled
+
 # Firewall uitschakelen voor alle profielen (alleen in een lab)
 Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled False
 #endregion firewall-profile

@@ -377,6 +377,7 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 | `Clear-DnsClientCache` | Leegt de DNS-cache van de client. |
 | `New-NetFirewallRule` | Maakt een firewallregel (`-Direction`, `-LocalPort`, `-Protocol`, `-Action`). |
 | `Get-VpnConnection` / `Get-NetIPsecMainModeSA` | Toont VPN-verbindingen en IPsec Security Associations. |
+| `Get-NetFirewallProfile` | Toont per profiel (Domain, Private, Public) of de firewall aanstaat. |
 | `Set-NetFirewallProfile -Profile <profielen> -Enabled False` | Schakelt de Windows Defender Firewall uit voor de opgegeven profielen. Alleen in een lab. |
 
 <<< @/snippets/ps/network.ps1#network{powershell}
@@ -384,7 +385,7 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 <<< @/snippets/ps/network.ps1#connections{powershell}
 
 ::: danger Firewall uitschakelen
-`Set-NetFirewallProfile -Enabled False` haalt de hostfirewall weg. Een aanvaller doet hetzelfde om zich te verbergen; in de praktijk is dit een indicator, geen beheertaak.
+`Set-NetFirewallProfile -Enabled False` haalt de hostfirewall weg. Een aanvaller doet hetzelfde om zich te verbergen; in de praktijk is dit een indicator, geen beheertaak. Controleer met `Get-NetFirewallProfile` of een profiel op `False` staat.
 :::
 
 <<< @/snippets/ps/network.ps1#firewall-profile{powershell}

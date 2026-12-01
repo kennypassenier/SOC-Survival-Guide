@@ -127,7 +127,7 @@ Parameters staan in de referenties: [iptables & VPN](/scripting/bash#sh-iptables
 ## SOC use
 
 - Veel geweigerde pakketten van één bron wijzen op scanning, zie [Nmap](/tools/nmap-basics).
-- Plotseling uitgeschakelde of aangepaste regels zijn een indicator voor aanvallers die zich verbergen.
+- Plotseling uitgeschakelde of aangepaste regels zijn een indicator voor aanvallers die zich verbergen. Op Windows toont `Get-NetFirewallProfile` per profiel of de firewall aanstaat, zie [Netwerkcmdlets](/scripting/powershell#ps-netwerkcmdlets).
 - Een ACCEPT-regel onderaan een chain die nooit matcht, is een klassieke misconfiguratie: controleer de volgorde.
 - Zie [Poorten & Protocollen](/networking/ports-and-protocols) om geblokkeerd verkeer te duiden.
 
