@@ -65,6 +65,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
 | **DDoS** | *Distributed Denial of Service*: een dienst platleggen met verkeer van veel systemen tegelijk. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
+| **Default Domain Policy** | De GPO die standaard aan een domein gekoppeld is; bevat onder meer het wachtwoordbeleid voor domeinaccounts. |
 | **Default gateway** | De router waarnaar een host verkeer stuurt dat buiten het eigen subnet bestemd is. |
 | **Defense in depth** | Beveiliging in meerdere lagen van mensen, technologie en processen. Zie [Security Fundamentals](/security/security-fundamentals#defense-in-depth). |
 | **DF** | *Don't Fragment*: een IP-vlag die verbiedt dat een router een pakket knipt. Zie [MTU & MSS](/networking/mtu-and-mss). |
@@ -113,9 +114,11 @@ Afkortingen en vaktermen uit de kennisbank.
 | **GDPR** | *General Data Protection Regulation*: de Europese regels voor de bescherming van persoonsgegevens (AVG). Zie [GRC](/security/grc-basics#wetten). |
 | **giaddr** | *Gateway IP address*: het veld waarin een DHCP-relay zijn eigen adres zet, zodat de server weet uit welk netwerk de vraag komt. Zie [DHCP](/networking/dhcp-basics). |
 | **GNS3** | *Graphical Network Simulator 3*: software om netwerken met routers, switches en hosts te simuleren. |
+| **GPMC** | *Group Policy Management Console* (`gpmc.msc`): beheer van domein-GPO's. Zie [Group Policy](/windows/group-policy-basics). |
 | **GPO** | *Group Policy Object*: een verzameling instellingen die centraal wordt afgedwongen. Zie [Group Policy](/windows/group-policy-basics). |
 | **Gratuitous ARP** | Een ARP-bericht dat niemand vroeg. Het wordt gebruikt om anderen een nieuwe koppeling te laten leren (bij VRRP), en misbruikt bij ARP-spoofing. |
 | **GRC** | *Governance, Risk and Compliance*: besturen, risico's beheren en naleving aantonen. Zie [GRC](/security/grc-basics). |
+| **Group Policy Modeling** | GPMC-wizard die simuleert welke GPO's op een OU, gebruiker of computer zouden winnen. |
 | **GSA** | *Greenbone Security Assistant*: de webinterface van OpenVAS. Zie [OpenVAS](/tools/openvas-basics). |
 
 ## H

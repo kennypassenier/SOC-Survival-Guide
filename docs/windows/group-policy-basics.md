@@ -1,6 +1,47 @@
+---
+outline: [2, 3]
+---
+
 # Group Policy Basics
 
 Hoe Group Policy instellingen centraal afdwingt, hoe de hiërarchie werkt en hoe je conflicten oplost.
+
+## Quick reference
+
+**LSDOU:** Local, Site, Domain, OU. De laatst toegepaste wint; de diepste OU wint van een bovenliggende OU. Uitzondering: wachtwoordbeleid voor domeinaccounts komt uit de Default Domain Policy.
+
+| Tool | Openen | Waarvoor |
+| :--- | :--- | :--- |
+| Local Group Policy Editor | `gpedit.msc` (zoek *Edit group policy*) | Lokale policies |
+| Group Policy Management Console | `gpmc.msc` (zoek *Group Policy Management*) | Domein-GPO's maken, koppelen en bewerken |
+| Group Policy Management Editor | GPMC > rechtsklik GPO > **Edit** | Instellingen van een domein-GPO |
+| `gpupdate /force` | CLI | Policies meteen opnieuw toepassen (anders elke 90 minuten) |
+| `gpresult /Z` | CLI | RSoP-rapport met alle toegepaste instellingen en conflicten |
+| Group Policy Modeling | GPMC > rechtsklik **Group Policy Modeling** | Simuleren welke GPO wint voor een OU |
+
+| Instelling | Pad (User of Computer Configuration) |
+| :--- | :--- |
+| Startup/Shutdown-scripts | Computer > Windows Settings > Scripts (Startup/Shutdown) |
+| Logon/Logoff-scripts | User > Windows Settings > Scripts (Logon/Logoff) |
+| Wachtwoordbeleid | Computer > Windows Settings > Security Settings > Account Policies > Password Policy |
+| Account lockout (standaard uit) | Computer > ... > Account Policies > Account Lockout Policy |
+| Configuratiescherm blokkeren | User > Administrative Templates > Control Panel > *Prohibit access to Control Panel and PC Settings* |
+| Ballonmeldingen uit | User > Administrative Templates > Start Menu and Taskbar > *Turn off all balloon notifications* |
+| Register-editor blokkeren | User > Administrative Templates > System > *Prevent access to registry editing tools* |
+| Security-tab verbergen | User > Administrative Templates > Windows Components > File Explorer > *Remove Security tab* |
+| Windows Update | Computer > Policies > Administrative Templates > Windows Components > Windows Update > *Configure Automatic Updates* |
+
+**Not configured** laat een instelling over aan een ander niveau; **Enabled** en **Disabled** dwingen iets af.
+
+### Labcommando's
+
+::: code-group
+
+<<< @/snippets/ps/windows-group-policy.ps1#gpo-lab-local{powershell} [Lokaal]
+
+<<< @/snippets/ps/windows-group-policy.ps1#gpo-lab-domain{powershell} [Domein en OU]
+
+:::
 
 ## Concepts
 
@@ -51,6 +92,27 @@ Met duizenden beschikbare instellingen regelt Group Policy onder meer:
 * Netwerkschijven koppelen (*Map Drives*), mapomleiding (*Folder Redirection*, bijv. *Mijn Documenten*) en bureaubladachtergronden.
 * Beveiligingsbeperkingen (*Hardening*): toegang blokkeren tot het Configuratiescherm (*Control Panel*), de Register-editor (`regedit`), het tabblad *Security* in Verkenner, of het uitschakelen van systeemafsluiting en ballonmeldingen.
 * Uitvoeren van **Startup/Shutdown-scripts** (Computer) en **Logon/Logoff-scripts** (User), proxy-instellingen, netwerkprinters, bestandsauditing (*File Auditing*), Windows Time en energiebeheer (*Power Plans*).
+
+### GPO's koppelen en benoemen
+
+* Domein-GPO's maak je eerst en koppel (*link*) je daarna aan een site, domein of OU. Eén object kan meerdere GPO's hebben en één GPO kan aan meerdere objecten hangen.
+* In de GPMC: rechtsklik op een OU > **Create a GPO in this domain, and Link it here...**. Het tabblad **Linked Group Policy Objects** toont wat er gekoppeld is; standaard hangt alleen de *Default Domain Policy* aan het domein.
+* Child-OU's erven de GPO's van de bovenliggende OU.
+* Best practice: wat voor iedereen geldt, laat je via overerving naar beneden stromen (`Cybrary-All-Desktops`, `Cybrary-All-Users`, `Cybrary-All-Servers`). Granulaire GPO's op child-OU's zijn voor uitzonderingen.
+* Geef een GPO een naam die zegt wat hij doet (`Disable-Windows-Update`), zodat andere beheerders weten wat ze kunnen verwachten.
+* Om domein-GPO's te bewerken heb je rechten nodig (in het lab: lid van **Domain Admins**, daarna opnieuw aanmelden). Is **Edit** grijs, meld dan af en opnieuw aan.
+
+::: info Kleine fouten in de cursus
+* Stap 17 van deel 1 zegt "type type control": het commando is gewoon `control`.
+* Vraag 2 spreekt van `regedit.msc`; het commando in het lab is `regedit`.
+* `Install-AD.ps1` en `Invoke-ADInstaller` zijn een hulpscript van het lab, geen standaard Windows-commando's. Buiten het lab gebruik je `Install-ADDSForest`, zie [Active Directory](/windows/active-directory-basics).
+:::
+
+## SOC use
+
+* Een nieuwe of gewijzigde GPO kan domeinbreed scripts of malware uitrollen (MITRE T1484.001). Volg wijzigingen aan GPO's en aan `SYSVOL`.
+* Een GPO die Defender, de firewall of updates uitschakelt op een OU is een bevinding, ook als hij een duidelijke naam heeft.
+* `gpresult /Z` op een verdachte host toont welke policies er echt actief zijn.
 
 ## Commands
 

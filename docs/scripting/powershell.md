@@ -339,6 +339,12 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 
 <<< @/snippets/ps/windows-group-policy.ps1#gpo-import-module-new-adorganizationalunit-a{powershell}
 
+Het volledige lab uit [Group Policy](/windows/group-policy-basics) in volgorde, inclusief het importeren van het hulpscript en het testen met `regedit` en `control`:
+
+<<< @/snippets/ps/windows-group-policy.ps1#gpo-lab-local{powershell}
+
+<<< @/snippets/ps/windows-group-policy.ps1#gpo-lab-domain{powershell}
+
 ### Group Policy-cmdlets {#ps-group-policy-cmdlets}
 
 Native alternatieven voor `gpupdate` en `gpresult`. De CMD-varianten staan onder [Group Policy & Active Directory](/scripting/cmd#cmd-gpupdate).

@@ -28,3 +28,31 @@ gpupdate /force
 New-ADOrganizationalUnit -Name "Cybrary" -Path "DC=cybrary,DC=local"
 New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Cybrary,DC=cybrary,DC=local"
 #endregion scenario-2-stap-1
+
+#region gpo-lab-local
+# Deel 1: lokale policy meteen toepassen
+gpupdate /force
+
+# Testen in een nieuw (verhoogd) venster: beide worden geblokkeerd
+regedit
+control
+#endregion gpo-lab-local
+
+#region gpo-lab-domain
+# Deel 2: de lab-server promoveren met het meegeleverde script
+cd C:\Users\cybrary\Desktop
+Import-Module .\Install-AD.ps1
+Invoke-ADInstaller -DomainName cybrary.local
+
+# Na de herstart: cybrary toevoegen aan Domain Admins en controleren (daarna afmelden en opnieuw aanmelden)
+Add-ADGroupMember -Identity "Domain Admins" -Members "cybrary"
+Get-ADGroupMember -Identity "Domain Admins"
+
+# Na het wijzigen van de Default Domain Policy: toepassen en het RSoP-rapport bekijken
+gpupdate /force
+gpresult /Z
+
+# Deel 3: OU-structuur voor gelaagde GPO's
+New-ADOrganizationalUnit -Name "Cybrary" -Path "DC=cybrary,DC=local"
+New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Cybrary,DC=cybrary,DC=local"
+#endregion gpo-lab-domain
