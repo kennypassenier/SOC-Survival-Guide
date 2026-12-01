@@ -401,12 +401,22 @@ Vang met `tcpdump -w` en lees daarna zo vaak je wilt met `tcpdump -r` of `tshark
 | `-sV` | Serviceversie. |
 | `-O --osscan-guess` | OS-detectie. |
 | `-T<0-5>` | Timing: `T1` traag en stil, `T5` snel en luid. |
+| `-sT` / `-sS` | TCP connect-scan (standaard zonder root) / SYN-scan (standaard met root). |
+| `-sU` / `-sA` | UDP-scan / ACK-scan. |
+| `--top-ports <n>` | De n meest gebruikte poorten. |
+| `--reason` | Toont waarom een host of poort die status kreeg. |
 
 <<< @/snippets/bash/recon.sh#nmap_basic{bash}
 
 <<< @/snippets/bash/recon.sh#nmap_advanced{bash}
 
 <<< @/snippets/bash/recon.sh#nmap_os{bash}
+
+<<< @/snippets/bash/nmap-lab.sh#nmap-options{bash}
+
+Het volledige lab uit [Nmap](/tools/nmap-basics) in volgorde:
+
+<<< @/snippets/bash/nmap-lab.sh#nmap-lab{bash}
 
 ### tcpdump, tshark, nc & Wireshark {#sh-capture}
 

@@ -80,6 +80,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **EDR** | *Endpoint Detection and Response*: bewaakt endpoints op malware en reageert erop. |
 | **Effective Access** | Tabblad in Advanced Security Settings dat de berekende rechten van één account toont, inclusief groepslidmaatschappen. Zie [Access Control](/security/access-control-basics). |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
+| **Enumeration** | Details verzamelen over wat een scan vond: OS, softwareversies en bijhorende kwetsbaarheden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
@@ -91,6 +92,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **FCS** | *Frame Check Sequence*: de checksum in de Ethernet-trailer. |
 | **FHS** | *Filesystem Hierarchy Standard*: de standaardindeling van mappen in Linux. |
+| **Fingerprint** | Profiel van hoe een host of dienst op probes antwoordt, gebruikt om OS of software te herkennen. |
 | **Firewall** | Filtert netwerkverkeer op basis van regels. Zie [Firewalls](/security/firewall-basics). |
 | **Follow Stream** | Wireshark-functie die alle pakketten van één sessie samenvoegt; client in rood, server in blauw. |
 | **Forest** | De bovenste container van Active Directory en de security boundary. |
@@ -122,6 +124,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Hijack (BGP)** | Een AS dat een prefix aankondigt dat niet van hem is, bijvoorbeeld een specifieker prefix, zodat verkeer naar hem toe loopt. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Honeypot** | Een lokaas-systeem of -bestand dat aanvallers aantrekt en hun gedrag zichtbaar maakt. |
 | **Hop** | Eén router op de route van een pakket. |
+| **Host discovery** | Fase waarin Nmap bepaalt welke hosts online zijn, op een lokaal netwerk via ARP. |
 
 ## I
 
@@ -244,6 +247,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SA** | *Security Association*: de afgesproken sleutels en algoritmen voor één richting of één tunnel bij IPsec. Zie [Tunnels](/networking/tunnels-basics). |
 | **Salt** | Willekeurige extra data bij het hashen van een wachtwoord, zodat gelijke wachtwoorden verschillende hashes geven. |
 | **SAM** | *Security Account Manager*: de lokale database met Windows-accounts en wachtwoordhashes. |
+| **Scanning** | Een netwerk afzoeken naar actieve hosts, open poorten en het type dienst. Zie [Nmap](/tools/nmap-basics). |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
@@ -262,6 +266,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
+| **SYN scan** | Half-open poortscan (`nmap -sS`): SYN, SYN/ACK, RST. |
 | **Synthetic full backup** | Een nieuwe full back-up die in de opslag wordt samengesteld uit bestaande back-ups plus de recentste wijzigingen. Zie [Back-up & herstel](/security/data-backup-and-recovery-basics). |
 | **SYSVOL** | De gedeelde map op een domain controller met GPO's en logonscripts. |
 
@@ -270,6 +275,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **Tabletop exercise** | Een plan doorlopen aan tafel aan de hand van een scenario. |
+| **TCP connect scan** | Full-open poortscan (`nmap -sT`) die de handshake voltooit. |
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
