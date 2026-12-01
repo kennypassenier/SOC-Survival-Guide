@@ -342,6 +342,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Tabletop exercise** | Een plan doorlopen aan tafel aan de hand van een scenario. |
 | **TCP connect scan** | Full-open poortscan (`nmap -sT`) die de handshake voltooit. |
+| **Team Cymru** | Organisatie met een gratis DNS-dienst die bij een IP-adres het AS, prefix en registerland geeft. Zie [BGP](/networking/bgp-and-the-internet#van-een-ip-adres-naar-een-as). |
 | **Telemetry** | Ruwe gegevens over wat er in een omgeving gebeurt, zoals logs, ook als ze geen alert zijn. |
 | **TheHive** | Open-source platform voor security-tickets (cases). |
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |

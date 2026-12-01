@@ -40,6 +40,10 @@ Ping, traceroute, surf of scan nooit naar IP-adressen of domeinen die je onderzo
 
 VirusTotal (van Google) aanvaardt **gedefangde** waarden: `185.122.58[.]89` werkt gewoon.
 
+Zonder browser: de DNS-dienst van **Team Cymru** geeft het AS, prefix en registerland van een IP. De vraag gaat naar Team Cymru, niet naar het verdachte IP. Zie [Van een IP-adres naar een AS](/networking/bgp-and-the-internet#van-een-ip-adres-naar-een-as).
+
+<<< @/snippets/bash/netdiag.sh#netdiag-asn{bash}
+
 ### TLP en PAP
 
 | Kleur | TLP: met wie mag je delen? | PAP: wat mag je doen? |

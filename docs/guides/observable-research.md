@@ -35,6 +35,18 @@ Open [VirusTotal](https://www.virustotal.com) > **Search** en plak het gedefangd
 | **Relations** > *Passive DNS Replication* | Domeinen bij dit IP (maximaal 3 noteren, gedefangd) |
 | **Relations** > *Communicating Files* | Aantal bestanden en welke kwaadaardig zijn; bij grote aantallen volstaat "veel (1 miljoen+), deels malicious" |
 
+Snel het AS controleren vanaf de commandline kan via Team Cymru (een DNS-vraag aan Team Cymru, niet aan het IP zelf):
+
+::: code-group
+
+<<< @/snippets/bash/netdiag.sh#netdiag-asn{bash} [Linux]
+
+<<< @/snippets/ps/netdiag.ps1#netdiag-ps-asn{powershell} [PowerShell]
+
+<<< @/snippets/cmd/netdiag.bat#netdiag-cmd-asn{cmd} [CMD]
+
+:::
+
 Houd rekening met [tegenindicaties](/detection/network-observables#adjudicatie-wat-maakt-een-observable-verdacht): een cloud- of CDN-IP draagt veel onschuldige diensten.
 
 ### 4. Een domein onderzoeken {#stap-domein}
