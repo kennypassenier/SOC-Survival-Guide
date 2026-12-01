@@ -601,6 +601,14 @@ Uitleg: [Netwerkapparatuur](/networking/network-device-basics#pfsense-lab). `net
 
 <<< @/snippets/bash/network-devices.sh#ndev-test{bash}
 
+### Wireshark Basics {#sh-wireshark-lab}
+
+Uitleg en display filters: [Wireshark](/tools/wireshark-basics). `clabnet` start het Mininet-netwerk, `xterm h1` opent een terminal op host h1 en `pingall` laat elke host elke andere pingen. `&` start Wireshark op de achtergrond zodat de terminal bruikbaar blijft.
+
+<<< @/snippets/bash/wireshark-lab.sh#ws-setup{bash}
+
+<<< @/snippets/bash/wireshark-lab.sh#ws-traffic{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

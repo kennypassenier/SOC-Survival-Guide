@@ -41,11 +41,13 @@ Afkortingen en vaktermen uit de kennisbank.
 | **C2** | *Command and Control*: de server waarmee een aanvaller geïnfecteerde systemen aanstuurt. |
 | **CA** | *Certificate Authority*: de partij die certificaten uitgeeft en ondertekent. |
 | **Call tree** | De lijst van wie je in welke volgorde contacteert bij een ramp. Zie [IR, BC & DR](/security/continuity-planning). |
+| **Capture filter** | Filter (BPF-syntax) die bepaalt welke pakketten überhaupt worden vastgelegd. |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
 | **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
 | **Continuous backup** | Na één full back-up wordt nieuwe data doorlopend naar de opslag gestuurd. |
+| **Conversation** | In Wireshark: al het verkeer tussen twee endpoints, ongeacht sessie of protocol. |
 | **Cryptojacking** | Malware die de rekenkracht van een systeem gebruikt om cryptomunten te minen. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
@@ -65,6 +67,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DGA** | *Domain Generation Algorithm*: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden. Laat zich zien als veel NXDOMAIN-antwoorden. |
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
 | **Differential backup** | Back-up van alles wat gewijzigd is sinds de laatste full back-up. |
+| **Display filter** | Wireshark-filter die pakketten na de capture verbergt of toont, zoals `icmp or arp`. Zie [Wireshark](/tools/wireshark-basics). |
 | **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
@@ -89,6 +92,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **FCS** | *Frame Check Sequence*: de checksum in de Ethernet-trailer. |
 | **FHS** | *Filesystem Hierarchy Standard*: de standaardindeling van mappen in Linux. |
 | **Firewall** | Filtert netwerkverkeer op basis van regels. Zie [Firewalls](/security/firewall-basics). |
+| **Follow Stream** | Wireshark-functie die alle pakketten van één sessie samenvoegt; client in rood, server in blauw. |
 | **Forest** | De bovenste container van Active Directory en de security boundary. |
 | **FQDN** | *Fully Qualified Domain Name*: de volledige naam, zoals `www.voorbeeld.be`. |
 | **Frame** | De PDU op layer 2 (Data Link). |
@@ -164,6 +168,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | **MAC address** | Het hardwareadres van een netwerkkaart, geldig binnen het lokale netwerk. |
 | **Man-in-the-middle** | Een aanvaller die zich tussen twee partijen plaatst en meeleest of wijzigt, bijvoorbeeld via ARP-spoofing. Zie [Switching](/networking/switching-basics). |
 | **Microsoft Defender for Endpoint** | Uitbreiding op Defender Antivirus met EDR, onderzoek en centraal beheer. |
+| **Mininet** | Tool die een virtueel netwerk van hosts en switches op één machine emuleert. |
+| **Mirror port** | Switchpoort die een kopie van alle doorgestuurde pakketten uitstuurt voor capture (ook SPAN). |
 | **MITRE ATT&CK** | Een kennisbank van tactieken en technieken van aanvallers. Zie de [Roadmap](/roadmap). |
 | **MSS** | *Maximum Segment Size*: de grootste hoeveelheid TCP-data in één segment, meestal de MTU min 40. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **MTU** | *Maximum Transmission Unit*: de grootste pakketgrootte die een link kan dragen, op Ethernet 1500 bytes. Zie [MTU & MSS](/networking/mtu-and-mss). |
