@@ -270,6 +270,12 @@ Plekken waar een aanvaller op Linux toegang behoudt na een herstart.
 
 <<< @/snippets/bash/firewall.sh#iptables{bash}
 
+Het lab uit [Firewalls](/security/firewall-basics): eerst een omslachtige regelset, daarna testen met Mininet, `nc` en `nmap`. `ip addr add` geeft de interface een extra test-IP, `xhost +` laat de Mininet-hosts vensters openen.
+
+<<< @/snippets/bash/firewall-lab.sh#fw-lab-granular{bash}
+
+<<< @/snippets/bash/firewall-lab.sh#fw-lab-test{bash}
+
 <<< @/snippets/bash/firewall.sh#vpn{bash}
 
 ### Extra network commands {#sh-network-extra}

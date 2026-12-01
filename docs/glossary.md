@@ -65,6 +65,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
 | **DDoS** | *Distributed Denial of Service*: een dienst platleggen met verkeer van veel systemen tegelijk. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
+| **Default deny** | Principe dat alles wat niet expliciet is toegestaan, geweigerd wordt. |
 | **Default Domain Policy** | De GPO die standaard aan een domein gekoppeld is; bevat onder meer het wachtwoordbeleid voor domeinaccounts. |
 | **Default gateway** | De router waarnaar een host verkeer stuurt dat buiten het eigen subnet bestemd is. |
 | **Defense in depth** | Beveiliging in meerdere lagen van mensen, technologie en processen. Zie [Security Fundamentals](/security/security-fundamentals#defense-in-depth). |
@@ -195,6 +196,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **NAT** | *Network Address Translation*: vervangt private adressen en poorten door een publiek adres. |
 | **Need to know** | Toegang tot informatie alleen als je ze nodig hebt voor je werk. |
 | **NetBIOS-naam** | Korte domeinnaam van maximaal 15 tekens, zoals `LEGIONOFDOOM`. |
+| **NGFW** | *Next-Generation Firewall*: stateful plus applicatielaag, deep packet inspection, IPS en anti-malware. |
 | **NIC** | *Network Interface Card*: de netwerkkaart van een computer. |
 | **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
 | **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
@@ -216,6 +218,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Packet filtering** | Stateless filteren op IP, poort en protocol met een lijst regels van boven naar beneden. |
 | **PAM** | *Privileged Access Management*: beheerdersrechten afschermen en alleen gebruiken wanneer nodig. |
 | **Patch Tuesday** | De tweede dinsdag van de maand, waarop Microsoft zijn maandelijkse updates uitbrengt. Zie [Patching](/security/patching-basics#change-control). |
 | **Payload** | De nuttige data in een pakket, zonder de headers. |
@@ -226,6 +229,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Pipeline** | Het doorgeven van uitvoer aan het volgende commando met `\|`. In PowerShell gaan er objecten door, in BASH tekst. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
 | **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
+| **Policy chain** | In iptables: een lijst regels voor één soort verkeer (INPUT, OUTPUT, FORWARD). |
 | **PPTP** | *Point-to-Point Tunneling Protocol*: verouderd VPN-protocol met zwakke authenticatie (MS-CHAP) en RC4. |
 | **Privilege creep** | Rechten die blijven hangen na een functiewissel. |
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
@@ -282,6 +286,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **SSTP** | *Secure Socket Tunneling Protocol*: Microsoft-VPN over TCP 443. |
+| **Stateful firewall** | Firewall die sessies bijhoudt, zodat antwoorden op toegelaten verkeer automatisch terug mogen. Zie [Firewalls](/security/firewall-basics). |
 | **STP** | *Spanning Tree Protocol*: snijdt lussen in een switchnetwerk door op één plek een poort te blokkeren. Zie [Switching](/networking/switching-basics). |
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
 | **SYN scan** | Half-open poortscan (`nmap -sS`): SYN, SYN/ACK, RST. |
