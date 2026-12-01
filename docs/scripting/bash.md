@@ -641,6 +641,33 @@ Uitleg: [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). H
 
 <<< @/snippets/bash/troubleshooting-lab.sh#ts-names{bash}
 
+### Security Ticketing {#sh-ticketing-lab}
+
+Uitleg: [Security Ticketing](/soc/security-ticketing). Het lab gebeurt in de webinterface van TheHive; alleen als de snelkoppeling faalt start je de browser vanuit de terminal. `&` laat de terminal vrij.
+
+<<< @/snippets/bash/soc-lab.sh#ticket-browser{bash}
+
+### Log Analysis Basics {#sh-log-analysis-lab}
+
+Uitleg en de profileringsstappen: [Log Analysis](/detection/log-analysis-basics). `file` toont het bestandstype, `head` zonder `-n` toont 10 regels, `wc -l` telt regels (inclusief header en lege regels), `more` bladert met de spatiebalk, `xxd` toont de hexwaarden.
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `egrep "<term>"` | Zoekt regels met de term, hoofdlettergevoelig. Gelijk aan `grep -E`. |
+| `egrep -i` | Hoofdletterongevoelig. |
+| `egrep -v` | Regels zonder de term. |
+| `egrep -o` | Alleen het overeenkomende deel. |
+
+<<< @/snippets/bash/log-analysis.sh#la-egrep{bash}
+
+<<< @/snippets/bash/log-analysis.sh#la-practice{bash}
+
+<<< @/snippets/bash/log-analysis.sh#la-profile{bash}
+
+<<< @/snippets/bash/log-analysis.sh#la-search{bash}
+
+<<< @/snippets/bash/log-analysis.sh#la-xxd{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

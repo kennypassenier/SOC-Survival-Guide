@@ -98,6 +98,8 @@ export default withMermaid({
             { text: 'Linux', link: '/linux/', activeMatch: '/linux/' },
             { text: 'Security', link: '/security/', activeMatch: '/security/' },
             { text: 'Tools', link: '/tools/', activeMatch: '/tools/' },
+            { text: 'SOC', link: '/soc/', activeMatch: '/soc/' },
+            { text: 'Detection', link: '/detection/', activeMatch: '/detection/' },
             { text: 'Guides', link: '/guides/', activeMatch: '/guides/' },
             {
                 text: 'CLI Referentie',
@@ -248,6 +250,30 @@ export default withMermaid({
                         { text: 'Nmap', link: '/tools/nmap-basics' },
                         { text: 'Snort', link: '/tools/snort-basics' },
                         { text: 'OpenVAS', link: '/tools/openvas-basics' }
+                    ]
+                },
+                cliSidebar
+            ],
+
+            '/soc/': [
+                {
+                    text: 'SOC Operations',
+                    items: [
+                        { text: 'Overview', link: '/soc/' },
+                        { text: 'Defensive security & risk', link: '/soc/defensive-security-and-risk' },
+                        { text: 'SOC roles & operations', link: '/soc/soc-roles-and-operations' },
+                        { text: 'Security ticketing', link: '/soc/security-ticketing' }
+                    ]
+                },
+                cliSidebar
+            ],
+
+            '/detection/': [
+                {
+                    text: 'Logs',
+                    items: [
+                        { text: 'Overview', link: '/detection/' },
+                        { text: 'Log analysis', link: '/detection/log-analysis-basics' }
                     ]
                 },
                 cliSidebar

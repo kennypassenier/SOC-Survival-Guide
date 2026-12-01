@@ -41,6 +41,14 @@ features:
     details: Wireshark voor pakketanalyse en Nmap voor discovery en poortscans.
     link: /tools/
     linkText: Naar tools
+  - title: SOC Operations
+    details: Risico, rollen en technologie in een SOC, alerts beoordelen en tickets afhandelen.
+    link: /soc/
+    linkText: Naar SOC
+  - title: Logs & Detection
+    details: Logs lezen en profileren, zoeken en detecteren.
+    link: /detection/
+    linkText: Naar detection
   - title: Guides
     details: Stappenplannen in vaste volgorde, van een netwerkstoring tot een verdacht Windows-systeem.
     link: /guides/
@@ -58,5 +66,7 @@ features:
 | Wat doet dit pakket op de lijn? | [OSI-model](/networking/osi-model) en [TCP/IP-model](/networking/tcp-ip-model) |
 | Is een service of bestand verdacht? | [Windows Services](/windows/windows-services), [File System](/windows/windows-file-system-basics) |
 | Hoe verifieer ik een bestandshash? | [Hash Functions](/security/cryptographic-hash-functions) |
+| Welke closure code geef ik dit ticket? | [Security Ticketing](/soc/security-ticketing) |
+| Ik krijg een onbekend log: waar begin ik? | [Log Analysis](/detection/log-analysis-basics) |
 
 *[VPN]: Virtual Private Network: een versleutelde tunnel over een onvertrouwd netwerk

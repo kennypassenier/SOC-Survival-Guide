@@ -15,6 +15,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **AGDLP** | *Accounts, Global groups, Domain Local groups, Permissions*: de aanbevolen volgorde om rechten via groepen toe te kennen. |
 | **AH** | *Authentication Header*: IPsec-protocol voor authenticatie en integriteit, zonder versleuteling. |
 | **Alias** | Een korte naam die naar een commando wijst, zoals `cd` voor `Set-Location` in PowerShell. Zie [PowerShell Basics](/scripting/powershell-basics). |
+| **Anomaly-based detection** | Detectie van afwijkingen van een baseline van normaal gedrag. |
 | **apk** | Pakketbeheerder van Alpine Linux, vergelijkbaar met `apt`. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -48,10 +49,12 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Capture filter** | Filter (BPF-syntax) die bepaalt welke pakketten überhaupt worden vastgelegd. |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
+| **Closure code** | Eindstatus van een afgesloten ticket, zoals True positive, False positive of Indeterminate. |
 | **Cmdlet** | Een PowerShell-commando in de vorm werkwoord-zelfstandig naamwoord, zoals `Get-Process`. Zie [PowerShell Basics](/scripting/powershell-basics). |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
 | **Continuous backup** | Na één full back-up wordt nieuwe data doorlopend naar de opslag gestuurd. |
 | **Conversation** | In Wireshark: al het verkeer tussen twee endpoints, ongeacht sessie of protocol. |
+| **Correlation alert** | Alert op een combinatie of volgorde van events die apart onschuldig lijken, zoals impossible travel. |
 | **Cryptojacking** | Malware die de rekenkracht van een systeem gebruikt om cryptomunten te minen. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
@@ -75,6 +78,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Differential backup** | Back-up van alles wat gewijzigd is sinds de laatste full back-up. |
 | **Display filter** | Wireshark-filter die pakketten na de capture verbergt of toont, zoals `icmp or arp`. Zie [Wireshark](/tools/wireshark-basics). |
 | **Distinguished Name (DN)** | Volledige plaats van een object in AD, zoals `OU=Hall of Doom,DC=legionofdoom,DC=local`. Zie [Active Directory](/windows/active-directory-basics). |
+| **DLP** | *Data Loss Prevention*: voorkomt dat gevoelige data ongeoorloofd de organisatie verlaat. |
 | **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DNS resolver** | Dienst die DNS-vragen voor lokale clients doet, zonder zelf zonebestanden te hosten. Zie [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). |
@@ -87,6 +91,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **EDR** | *Endpoint Detection and Response*: bewaakt endpoints op malware en reageert erop. |
 | **Effective Access** | Tabblad in Advanced Security Settings dat de berekende rechten van één account toont, inclusief groepslidmaatschappen. Zie [Access Control](/security/access-control-basics). |
+| **egrep** | `grep` met uitgebreide reguliere expressies; verouderd alias van `grep -E`. |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
 | **Enumeration** | Details verzamelen over wat een scan vond: OS, softwareversies en bijhorende kwetsbaarheden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
@@ -98,8 +103,11 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **False negative** | Er gebeurde iets zonder dat er een alert kwam. |
+| **False positive** | De actie uit de alert is niet gebeurd. |
 | **FCS** | *Frame Check Sequence*: de checksum in de Ethernet-trailer. |
 | **FHS** | *Filesystem Hierarchy Standard*: de standaardindeling van mappen in Linux. |
+| **Field separator** | Teken dat velden in een logrecord scheidt, zoals komma, tab of pipe. |
 | **Fingerprint** | Profiel van hoe een host of dienst op probes antwoordt, gebruikt om OS of software te herkennen. |
 | **Firewall** | Filtert netwerkverkeer op basis van regels. Zie [Firewalls](/security/firewall-basics). |
 | **Follow Stream** | Wireshark-functie die alle pakketten van één sessie samenvoegt; client in rood, server in blauw. |
@@ -144,6 +152,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
 | **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
+| **Impossible travel** | Logins van hetzelfde account vanaf locaties die te ver uit elkaar liggen voor de tijd ertussen. |
 | **Incremental backup** | Back-up van alles wat gewijzigd is sinds de vorige back-up, van welk type ook. |
 | **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
@@ -171,6 +180,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
 | **Least privilege** | Elke persoon of dienst krijgt alleen de rechten die nodig zijn voor zijn taak. |
 | **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
+| **Log record** | Eén entry in een log, meestal één event of observatie. Zie [Log Analysis](/detection/log-analysis-basics). |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
 | **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
 | **LSDOU** | *Local, Site, Domain, OU*: de volgorde waarin GPO's worden toegepast. |
@@ -200,6 +210,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **NIC** | *Network Interface Card*: de netwerkkaart van een computer. |
 | **NIDS** | *Network-based Intrusion Detection System*: een IDS die netwerkverkeer analyseert, bijvoorbeeld Snort. Zie [IDS & IPS](/security/ids-basics). |
 | **NIPS** | *Network-based Intrusion Prevention System*: een IPS die inline in het netwerk staat. Zie [IDS & IPS](/security/ids-basics). |
+| **NIST CSF** | *NIST Cybersecurity Framework*: Govern, Identify, Protect, Detect, Respond en Recover. Zie [Defensive Security & Cyber Risk](/soc/defensive-security-and-risk#nist-cybersecurity-framework). |
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
 | **Non-repudiation** | Niet kunnen ontkennen dat je iets deed, bijvoorbeeld een bericht verstuurde. |
 | **NSM** | *Network Security Monitoring*: het verzamelen en analyseren van netwerkdata om inbraken te vinden. |
@@ -211,6 +222,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Originating alert** | De alert waaruit een ticket ontstond. |
 | **OSPF** | *Open Shortest Path First*: een link-state routeringsprotocol binnen één netwerk. Zie [Routering](/networking/routing-basics). |
 | **OU** | *Organizational Unit*: een container in Active Directory waaraan beleid kan worden gekoppeld. |
 
@@ -250,6 +262,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **RCE** | *Remote Code Execution*: een aanvaller kan op afstand code uitvoeren. |
 | **REPL** | *Read-Eval-Print Loop*: de interactieve Python-shell die elke regel meteen uitvoert. Zie [Python Basics](/scripting/python-basics). |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
+| **Risk** | Mate waarin een organisatie bedreigd wordt door een mogelijke gebeurtenis; vereenvoudigd: likelihood × impact. Zie [Defensive Security & Cyber Risk](/soc/defensive-security-and-risk). |
 | **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Rogue DHCP** | Ongeautoriseerde DHCP-server die clients een verkeerde gateway of DNS-server kan geven. |
 | **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -271,6 +284,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Search domain** | Domein in `/etc/resolv.conf` dat aan korte namen wordt toegevoegd, zodat `FILESERVER` werkt in plaats van de FQDN. |
 | **Security Association (SA)** | De afspraak over sleutels, algoritmes en levensduur van een IPsec-tunnel. Phase 1 levert de IKE SA, Phase 2 de IPsec SA. Zie [VPN](/networking/vpn-basics). |
+| **Security ticket** | Werkdocument rond een of meer alerts of aanvragen, met ruimte voor notities en overdracht. Zie [Security Ticketing](/soc/security-ticketing). |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **Segregation of duties** | Een taak die meer dan één persoon vraagt, om fraude en fouten te beperken. |
 | **SETA** | *Security Education, Training and Awareness*: het bewustmakingsprogramma voor alle medewerkers. |
@@ -282,6 +296,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Slicing** | Een deel van een string of lijst nemen met `s[start:stop]`; `stop` is niet inbegrepen. Zie [Python Basics](/scripting/python-basics#strings). |
 | **SMB** | *Server Message Block*: het protocol voor bestands- en printerdeling. |
 | **SOAR** | *Security Orchestration, Automation and Response*: automatiseert taken van de SOC. |
+| **SOC** | *Security Operations Center*: het team dat een organisatie bewaakt, alerts afhandelt en op incidenten reageert. Zie [SOC Roles & Operations](/soc/soc-roles-and-operations). |
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
@@ -299,10 +314,15 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Tabletop exercise** | Een plan doorlopen aan tafel aan de hand van een scenario. |
 | **TCP connect scan** | Full-open poortscan (`nmap -sT`) die de handshake voltooit. |
+| **TheHive** | Open-source platform voor security-tickets (cases). |
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
+| **Threat hunting** | Proactief zoeken naar dreigingen die de bestaande detectie mist. |
+| **TIP** | *Threat Intelligence Platform*: verzamelt en analyseert dreigingsinformatie, zoals MISP. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Transport mode** | IPsec-mode die alleen de payload beschermt; de originele IP-header blijft. Voor peer-to-peer. |
+| **Triage** | De belangrijkste alert of het belangrijkste ticket kiezen om eerst te behandelen. |
+| **True positive** | Volgens de Cybrary-definitie: de actie uit de alert is echt gebeurd (kwaadaardig of onschuldig). Zie [Adjudicatie](/soc/soc-roles-and-operations#adjudicatie). |
 | **TTL** | *Time To Live*: de teller in een IP-header die bij elke router met 1 daalt. |
 | **TTP** | *Tactics, Techniques and Procedures*: de manier waarop een aanvaller werkt. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#ttp). |
 | **Tunnel mode** | IPsec-mode die het hele pakket inpakt met een nieuwe IP-header. Voor site-to-site. |

@@ -7,7 +7,7 @@ Onderwerpen die in de kennisbank nog ontbreken en die je als SOC-analist in de p
 | Onderwerp | Status | Doel |
 | :--- | :--- | :--- |
 | Incident response | <Badge type="info" text="In uitwerking" /> | Fases, triage-checklist, containment en communicatie. Het IR-plan staat op [IR, BC & DR](/security/continuity-planning) |
-| Logging & detectie | <Badge type="warning" text="Gepland" /> | Windows Event ID's, Sysmon, syslog en wat je daarin zoekt |
+| Logging & detectie | <Badge type="info" text="In uitwerking" /> | Windows Event ID's, Sysmon, syslog en wat je daarin zoekt. Loganalyse staat op [Log Analysis](/detection/log-analysis-basics) |
 | MITRE ATT&CK | <Badge type="info" text="In uitwerking" /> | Tactieken en technieken als vocabulaire voor detecties. De tactieken staan op [Kill Chain & ATT&CK](/security/attack-frameworks) |
 | Firewall Basics (herziening) | <Badge type="info" text="In uitwerking" /> | Uitbreiden met regelbeheer en logging |
 
