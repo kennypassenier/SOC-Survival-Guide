@@ -643,7 +643,7 @@ Uitleg: [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). H
 
 ### Security Ticketing {#sh-ticketing-lab}
 
-Uitleg: [Security Ticketing](/soc/security-ticketing). Het lab gebeurt in de webinterface van TheHive; alleen als de snelkoppeling faalt start je de browser vanuit de terminal. `&` laat de terminal vrij.
+Uitleg: [Security Ticketing](/soc/security-ticketing) en [Network Observables](/detection/network-observables). Beide labs gebeuren in de webinterface van TheHive (en VirusTotal); alleen als de snelkoppeling faalt start je de browser vanuit de terminal. `&` laat de terminal vrij.
 
 <<< @/snippets/bash/soc-lab.sh#ticket-browser{bash}
 

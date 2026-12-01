@@ -16,6 +16,7 @@ Stappenplannen voor een situatie: wat je eerst controleert en wat daarna. Een on
 | :--- | :--- |
 | [Verdacht Windows-systeem](/guides/windows-triage) | Een Windows-host is mogelijk gecompromitteerd en je wilt snel vastleggen wat er draait. |
 | [Verdacht netwerkverkeer](/guides/pcap-analysis) | Je hebt een capture, of maakt er een, en zoekt wat er gebeurde. |
+| [Observables onderzoeken](/guides/observable-research) | Een ticket bevat IP-adressen of domeinen en je moet beoordelen of het IOC's zijn. |
 
 ## Beheer
 

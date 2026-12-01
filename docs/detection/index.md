@@ -16,6 +16,13 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | [SIEM Basics](/detection/siem-basics) | Wat een SIEM doet, Wazuh, alertniveaus, filters en een bruteforce terugvinden |
 | [SIEM Search Expressions](/detection/siem-search-expressions) | Querytalen (KQL, DQL, SPL, AQL), DQL-syntax, Windows-velden in Wazuh en tabelweergave |
 
+## Netwerk
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [Network Detection Basics](/detection/network-detection-basics) | Detectie per laag, visibility, sensorpositie en encryptie |
+| [Network Observables](/detection/network-observables) | IOC's, IP's en domeinen beoordelen, VirusTotal, TLP, PAP en de Pyramid of Pain |
+
 ## Snel naar
 
 | Vraag | Ga naar |
@@ -24,6 +31,8 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Signature, anomaly of correlation alert? | [Drie soorten alerts](/soc/soc-roles-and-operations#drie-soorten-alerts) |
 | Wat betekent Event ID 4624, 4625 of 4720? | [Veelgebruikte Event ID's](/detection/windows-event-logs#veelgebruikte-event-id-s-security-log) |
 | Hoe schrijf ik een DQL-query met `and`, `not` of een wildcard? | [DQL-syntax](/detection/siem-search-expressions#dql-syntax) |
+| Is dit IP of domein kwaadaardig? | [Observables onderzoeken](/guides/observable-research) |
+| Wat mag ik met TLP AMBER of PAP RED? | [TLP en PAP](/detection/network-observables#tlp-en-pap) |
 | Welke commando's om een log te filteren en te tellen? | [grep, cut, sort & uniq](/scripting/bash#sh-log-analysis) |
 
 ## Related

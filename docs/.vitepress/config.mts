@@ -284,6 +284,13 @@ export default withMermaid({
                         { text: 'Search expressions', link: '/detection/siem-search-expressions' }
                     ]
                 },
+                {
+                    text: 'Network',
+                    items: [
+                        { text: 'Network detection', link: '/detection/network-detection-basics' },
+                        { text: 'Network observables', link: '/detection/network-observables' }
+                    ]
+                },
                 cliSidebar
             ],
 
@@ -301,7 +308,8 @@ export default withMermaid({
                     text: 'Investigation',
                     items: [
                         { text: 'Windows triage', link: '/guides/windows-triage' },
-                        { text: 'Suspicious traffic', link: '/guides/pcap-analysis' }
+                        { text: 'Suspicious traffic', link: '/guides/pcap-analysis' },
+                        { text: 'Observable research', link: '/guides/observable-research' }
                     ]
                 },
                 {

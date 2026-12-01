@@ -50,6 +50,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Call tree** | De lijst van wie je in welke volgorde contacteert bij een ramp. Zie [IR, BC & DR](/security/continuity-planning). |
 | **CAM table** | De MAC-adrestabel van een switch: welk MAC-adres zit op welke poort. |
 | **Capture filter** | Filter (BPF-syntax) die bepaalt welke pakketten überhaupt worden vastgelegd. |
+| **CDN** | *Content Delivery Network*: netwerk van servers dat content voor veel websites levert, zoals Akamai. |
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
 | **Closure code** | Eindstatus van een afgesloten ticket, zoals True positive, False positive of Indeterminate. |
@@ -59,6 +60,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Conversation** | In Wireshark: al het verkeer tussen twee endpoints, ongeacht sessie of protocol. |
 | **Correlation alert** | Alert op een combinatie of volgorde van events die apart onschuldig lijken, zoals impossible travel. |
 | **Cryptojacking** | Malware die de rekenkracht van een systeem gebruikt om cryptomunten te minen. |
+| **CTI** | *Cyber Threat Intelligence*: dreigingsinformatie met context voor beslissingen. |
 | **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
 | **Cyber Kill Chain** | Het model van Lockheed Martin met zeven fasen van een aanval. Zie [Kill Chain & ATT&CK](/security/attack-frameworks#kill-chain). |
@@ -71,6 +73,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
 | **DDoS** | *Distributed Denial of Service*: een dienst platleggen met verkeer van veel systemen tegelijk. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
+| **Defangen** | Een observable onschadelijk maken zodat niemand er per ongeluk naartoe verbindt, zoals `badguy[.]com`. |
 | **Default deny** | Principe dat alles wat niet expliciet is toegestaan, geweigerd wordt. |
 | **Default Domain Policy** | De GPO die standaard aan een domein gekoppeld is; bevat onder meer het wachtwoordbeleid voor domeinaccounts. |
 | **Default gateway** | De router waarnaar een host verkeer stuurt dat buiten het eigen subnet bestemd is. |
@@ -87,6 +90,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DNS resolver** | Dienst die DNS-vragen voor lokale clients doet, zonder zelf zonebestanden te hosten. Zie [Netwerk Troubleshooting](/networking/network-troubleshooting-basics). |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
 | **DQL** | *Dashboards Query Language*: querytaal van OpenSearch Dashboards en Wazuh, met `veld:waarde`, `and`, `or`, `not`. |
+| **Dropped packets** | Pakketten die een sensor mist omdat hij de snelheid of het volume niet aankan. |
 | **DSRM** | *Directory Services Restore Mode*: de herstelmodus van een domain controller, met een eigen wachtwoord. |
 
 ## E
@@ -104,6 +108,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Event Viewer** | Ingebouwde Windows-tool om event logs te bekijken, te sorteren en te filteren. |
 | **EVTX** | Binair bestandsformaat van Windows Event Logs, in `C:\Windows\System32\winevt\Logs`. Zie [Windows Event Logs](/detection/windows-event-logs). |
 | **Exclusion** | Een map of proces dat een antivirusprogramma niet scant. |
+| **Exit node** | Laatste knooppunt van een anonimiseringsnetwerk zoals TOR; het IP dat de bestemming ziet. |
 
 ## F
 
@@ -233,6 +238,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Observable** | Aanwijzing (IP, domein, URL, hash, ...) om een event te begrijpen of te detecteren. Zie [Network Observables](/detection/network-observables). |
 | **Originating alert** | De alert waaruit een ticket ontstond. |
 | **OSPF** | *Open Shortest Path First*: een link-state routeringsprotocol binnen één netwerk. Zie [Routering](/networking/routing-basics). |
 | **OU** | *Organizational Unit*: een container in Active Directory waaraan beleid kan worden gekoppeld. |
@@ -243,6 +249,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **Packet filtering** | Stateless filteren op IP, poort en protocol met een lijst regels van boven naar beneden. |
 | **PAM** | *Privileged Access Management*: beheerdersrechten afschermen en alleen gebruiken wanneer nodig. |
+| **PAP** | *Permissible Actions Protocol*: CLEAR, GREEN, AMBER en RED bepalen welke onderzoeksacties toegestaan zijn. |
+| **Passive DNS** | Historische koppelingen tussen domeinnamen en IP-adressen, verzameld uit waargenomen DNS-antwoorden. |
 | **Patch Tuesday** | De tweede dinsdag van de maand, waarop Microsoft zijn maandelijkse updates uitbrengt. Zie [Patching](/security/patching-basics#change-control). |
 | **Payload** | De nuttige data in een pakket, zonder de headers. |
 | **PCI DSS** | *Payment Card Industry Data Security Standard*: beveiligingseisen voor wie betaalkaarten verwerkt. |
@@ -258,6 +266,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
 | **Promiscuous mode** | Netwerkkaart die al het verkeer op het segment doorgeeft, ook wat niet voor haar bedoeld is; nodig om te sniffen. |
 | **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
+| **Pyramid of Pain** | Model van David Bianco: hoe moeilijk het voor een aanvaller is om een soort indicator te veranderen, van hashes tot TTP's. |
 
 ## Q
 
@@ -333,6 +342,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **Threat hunting** | Proactief zoeken naar dreigingen die de bestaande detectie mist. |
 | **TIP** | *Threat Intelligence Platform*: verzamelt en analyseert dreigingsinformatie, zoals MISP. |
+| **TLP** | *Traffic Light Protocol*: CLEAR, GREEN, AMBER, AMBER+STRICT en RED bepalen met wie je informatie mag delen. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Transport mode** | IPsec-mode die alleen de payload beschermt; de originele IP-header blijft. Voor peer-to-peer. |
@@ -356,6 +366,8 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **VirusTotal** | Dienst van Google die bestanden, URL's, IP's en domeinen tegen veel securityleveranciers controleert. |
+| **Visibility** | Of een sensor het verkeer op een link kan zien en verwerken. Zie [Network Detection Basics](/detection/network-detection-basics). |
 | **VLAN** | *Virtual LAN*: een logische scheiding van een netwerk op layer 2. |
 | **VNI** | *VXLAN Network Identifier*: het netwerknummer in een VXLAN-pakket. |
 | **VPN** | *Virtual Private Network*: een versleutelde tunnel over een onvertrouwd netwerk. |
