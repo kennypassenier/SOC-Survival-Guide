@@ -62,7 +62,7 @@ flowchart LR
     L["1. Local"] --> S["2. Site"] --> D["3. Domain"] --> O["4. OU<br/>diepste OU laatst"]
     O --> R["Resultaat: laatste toegepaste instelling wint"]
 ```
-Wanneer meerdere GPO's op verschillende niveaus conflicterende instellingen bevatten, worden ze in een vaste volgorde verwerkt — onthouden met het acroniem **LSDOU** (*Local, Site, Domain, Organizational Unit*). **De laatst toegepaste GPO wint** en overschrijft eerdere instellingen:
+Wanneer meerdere GPO's op verschillende niveaus conflicterende instellingen bevatten, worden ze in een vaste volgorde verwerkt: onthouden met het acroniem **LSDOU** (*Local, Site, Domain, Organizational Unit*). **De laatst toegepaste GPO wint** en overschrijft eerdere instellingen:
 
 | Volgorde | Niveau | Bereik & Voorrangsregel |
 | :--- | :--- | :--- |
@@ -166,9 +166,9 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
   * Zie `PowerShell.md` (`gpupdate /force`, `gpresult /Z`, `Invoke-GPUpdate`, `Get-GPResultantSetOfPolicy`, `New-ADOrganizationalUnit`, `Add-ADGroupMember`) en `CMD.md` (`gpedit.msc`, `gpmc.msc`, `gpupdate`, `gpresult`).
   * Zie `BASH.md` voor Linux-configuratiebeheer (`ansible`, `sssd`).
 * **Officiële Documentatie & Security Referenties:**
-  * [Microsoft Learn: Group Policy Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview) — Officiële documentatie over GPO-architectuur, `SYSVOL`, LSDOU-verwerkingsvolgorde en RSoP.
-  * [Microsoft Security Compliance Toolkit (SCT)](https://www.microsoft.com/en-us/download/details.aspx?id=55319) — Officiële Microsoft Security Baselines (GPO-templates) om Windows-servers en werkstations te hardenen.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1484.001: Domain or Tenant Policy Modification — Group Policy Modification](https://attack.mitre.org/techniques/T1484/001/) — Overzicht van hoe aanvallers kwaadaardige GPO's misbruiken om malware of scripts domeinbreed uit te rollen.
+  * [Microsoft Learn: Group Policy Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-overview): Officiële documentatie over GPO-architectuur, `SYSVOL`, LSDOU-verwerkingsvolgorde en RSoP.
+  * [Microsoft Security Compliance Toolkit (SCT)](https://www.microsoft.com/en-us/download/details.aspx?id=55319): Officiële Microsoft Security Baselines (GPO-templates) om Windows-servers en werkstations te hardenen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1484.001: Domain or Tenant Policy Modification: Group Policy Modification](https://attack.mitre.org/techniques/T1484/001/): Overzicht van hoe aanvallers kwaadaardige GPO's misbruiken om malware of scripts domeinbreed uit te rollen.
 
 *[GPO]: Group Policy Object: een verzameling instellingen die centraal wordt afgedwongen
 *[LSDOU]: Local, Site, Domain, OU: de volgorde waarin GPO's worden toegepast

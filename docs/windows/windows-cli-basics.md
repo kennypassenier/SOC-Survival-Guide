@@ -138,8 +138,8 @@ Een gestandaardiseerd overzicht om een Windows-host snel in kaart te brengen met
   * Zie `CMD.md` voor het volledige, categorische overzicht van alle Windows Command Prompt-commando's, switches en permutaties.
   * Zie `PowerShell.md` en `BASH.md` voor de moderne PowerShell-cmdlets en Linux-equivalenten.
 * **Officiële Documentatie & Security Referenties:**
-  * [Microsoft Learn: Windows Commands Reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands) — Officiële documentatie voor alle `cmd.exe`-commando's en switches.
-  * [LOLBAS Project (Living Off The Land Binaries, Scripts and Libraries)](https://lolbas-project.github.io/) — Overzicht voor SOC-analisten van ingebouwde Windows-tools (`cmd.exe`, `certutil.exe`, `net.exe`, `sc.exe`) en hoe deze door aanvallers kunnen worden misbruikt.
+  * [Microsoft Learn: Windows Commands Reference](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands): Officiële documentatie voor alle `cmd.exe`-commando's en switches.
+  * [LOLBAS Project (Living Off The Land Binaries, Scripts and Libraries)](https://lolbas-project.github.io/): Overzicht voor SOC-analisten van ingebouwde Windows-tools (`cmd.exe`, `certutil.exe`, `net.exe`, `sc.exe`) en hoe deze door aanvallers kunnen worden misbruikt.
 
 ## Related
 

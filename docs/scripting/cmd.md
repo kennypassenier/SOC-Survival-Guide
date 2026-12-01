@@ -519,7 +519,7 @@ Dwingt een onmiddellijke vernieuwing (*refresh*) af van zowel de lokale als de A
 <<< @/snippets/ps/windows-group-policy.ps1#gpo-gpupdate{powershell}
 
 ::: tip Tips & valkuilen
-* Bepaalde beleidsinstellingen — zoals software-installaties, mapomleidingen (*Folder Redirection*) of computer-opstartscripts — kunnen niet altijd direct op de achtergrond worden toegepast en vereisen een herstart of opnieuw aanmelden (*logoff/logon*).
+* Bepaalde beleidsinstellingen (zoals software-installaties, mapomleidingen (*Folder Redirection*) of computer-opstartscripts) kunnen niet altijd direct op de achtergrond worden toegepast en vereisen een herstart of opnieuw aanmelden (*logoff/logon*).
 * **Extra `gpupdate`-switches & PowerShell-equivalent:**
   * `gpupdate /target:computer /force` of `gpupdate /target:user /force`: Vernieuwt uitsluitend het computer- of gebruikersgedeelte.
   * **PowerShell-cmdlet:** `Invoke-GPUpdate -Force` (onderdeel van de `GroupPolicy`-module; kan met `-Computer "<hostnaam>"` ook op afstand op een domeincomputer worden uitgevoerd).

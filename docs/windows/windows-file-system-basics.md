@@ -158,9 +158,9 @@ Bij het onderzoeken van een mogelijk gecompromitteerde Windows-werkplek controle
   * Zie `CMD.md` en `PowerShell.md` voor het volledige overzicht van Windows-commando's (`dir /x`, `echo %PATH%`, `Get-Item -Stream *`, `Get-Content -Stream`, `Get-WinEvent`).
   * Zie `BASH.md` voor de Linux-equivalenten (`ls`, `echo $PATH`, `cat /etc/hosts`).
 * **Officiële Documentatie & Security Referenties:**
-  * [Microsoft Learn: NTFS Overview](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview) — Technische documentatie over NTFS, bestandsgrootte-limieten en beveiligingsfuncties.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1564.004: Hide Artifacts — NTFS File Attributes (ADS)](https://attack.mitre.org/techniques/T1564/004/) — Uitleg over hoe aanvallers Alternate Data Streams misbruiken om malware en data te verbergen.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1547.001: Boot or Logon Autostart Execution — Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/) — Overzicht van persistence via de Windows Startup-map en Register-sleutels.
+  * [Microsoft Learn: NTFS Overview](https://learn.microsoft.com/en-us/windows-server/storage/file-server/ntfs-overview): Technische documentatie over NTFS, bestandsgrootte-limieten en beveiligingsfuncties.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1564.004: Hide Artifacts: NTFS File Attributes (ADS)](https://attack.mitre.org/techniques/T1564/004/): Uitleg over hoe aanvallers Alternate Data Streams misbruiken om malware en data te verbergen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1547.001: Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder](https://attack.mitre.org/techniques/T1547/001/): Overzicht van persistence via de Windows Startup-map en Register-sleutels.
 
 ## Related
 

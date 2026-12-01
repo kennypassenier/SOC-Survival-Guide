@@ -69,7 +69,7 @@ flowchart TD
     OU1 --> G["Groepen"]
     OU1 --> C["Computers"]
 ```
-* **Active Directory (AD):** Een hiërarchische, gecentraliseerde database die informatie opslaat over objecten op het netwerk — zoals **users**, **groups** en **computers** — om gebruikers te identificeren en gecontroleerde toegang tot netwerkbronnen te verlenen.
+* **Active Directory (AD):** Een hiërarchische, gecentraliseerde database die informatie opslaat over objecten op het netwerk (zoals **users**, **groups** en **computers**) om gebruikers te identificeren en gecontroleerde toegang tot netwerkbronnen te verlenen.
 * **Domain Controller (DC):** Een Windows Server waarop de **Active Directory Domain Services (AD DS)**-rol draait en die authenticatie- en autorisatiediensten levert aan gebruikers en computers binnen het domein.
 * **Forest (Het hoogste niveau & Security boundary):**
   * De eerste installatie van Active Directory creëert automatisch een **forest**: het hoogste niveau in de AD-hiërarchie.
@@ -184,9 +184,9 @@ Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveili
   * Zie `PowerShell.md` voor alle `ActiveDirectory`-cmdlets (`Install-ADDSForest`, `Get-ADDomain`, `New-ADOrganizationalUnit`, `New-ADUser`, `New-ADGroup`, `Add-ADGroupMember`, `Get-ADGroupMember`).
   * Zie `CMD.md` voor het openen van de ADUC-console (`dsa.msc`).
 * **Officiële Documentatie & Security Referenties:**
-  * [Microsoft Learn: Active Directory Domain Services Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview) — Officiële documentatie over Forests, Domeinen, Schema's en Global Catalogs.
-  * [Microsoft Learn: Active Directory PowerShell Module](https://learn.microsoft.com/en-us/powershell/module/activedirectory/) — Volledige cmdlet-referentie voor AD-beheer en automatisering.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK TA0006 / TA0007: Active Directory Discovery & Credential Access](https://attack.mitre.org/) — Overzicht van hoe SOC-analisten verdachte AD-enumeratie (zoals massale `Get-ADUser` / `Get-ADGroupMember`-queries) herkennen.
+  * [Microsoft Learn: Active Directory Domain Services Overview](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview): Officiële documentatie over Forests, Domeinen, Schema's en Global Catalogs.
+  * [Microsoft Learn: Active Directory PowerShell Module](https://learn.microsoft.com/en-us/powershell/module/activedirectory/): Volledige cmdlet-referentie voor AD-beheer en automatisering.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK TA0006 / TA0007: Active Directory Discovery & Credential Access](https://attack.mitre.org/): Overzicht van hoe SOC-analisten verdachte AD-enumeratie (zoals massale `Get-ADUser` / `Get-ADGroupMember`-queries) herkennen.
 
 *[AGDLP]: Accounts, Global groups, Domain Local groups, Permissions: de aanbevolen volgorde om rechten via groepen toe te kennen
 *[DC]: Domain Controller: de server die authenticatie en de AD-database beheert

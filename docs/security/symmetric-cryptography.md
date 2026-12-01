@@ -123,9 +123,9 @@ Dit stappenplan laat zien hoe twee lokale gebruikers (`cybrary` en `john`) een s
   * Zie `BASH.md` (Sectie 4 voor `base64` en Sectie 10 voor `openssl` en cryptografie) voor de bijgewerkte Linux-commando's.
   * Zie `CMD.md` (`certutil`, `runas`) en `PowerShell.md` (`Protect-CmsMessage`, `[Convert]::ToBase64String`) voor de Windows-equivalenten.
 * **Officiële Documentatie & Hulpmiddelen:**
-  * [OpenSSL `genpkey` Manual](https://docs.openssl.org/master/man1/openssl-genpkey/) & [OpenSSL `pkeyutl` Manual](https://docs.openssl.org/master/man1/openssl-pkeyutl/) — Officiële documentatie van de gebruikte OpenSSL-subcommando's.
-  * [NIST FIPS 197: Advanced Encryption Standard (AES)](https://csrc.nist.gov/pubs/fips/197/final) — De officiële standaard voor moderne symmetrische encryptie.
-  * [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446) — Technische specificatie van hybride cryptografie in HTTPS.
+  * [OpenSSL `genpkey` Manual](https://docs.openssl.org/master/man1/openssl-genpkey/) & [OpenSSL `pkeyutl` Manual](https://docs.openssl.org/master/man1/openssl-pkeyutl/): Officiële documentatie van de gebruikte OpenSSL-subcommando's.
+  * [NIST FIPS 197: Advanced Encryption Standard (AES)](https://csrc.nist.gov/pubs/fips/197/final): De officiële standaard voor moderne symmetrische encryptie.
+  * [RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3](https://datatracker.ietf.org/doc/html/rfc8446): Technische specificatie van hybride cryptografie in HTTPS.
 
 *[AES]: Advanced Encryption Standard: het gangbare symmetrische versleutelingsalgoritme, meestal met een sleutel van 256 bit
 *[TLS]: Transport Layer Security: versleutelt verkeer, onder meer voor HTTPS

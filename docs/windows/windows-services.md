@@ -170,9 +170,9 @@ Een praktisch stappenplan voor systeembeheerders en SOC-analisten om kwetsbare s
   * Zie `PowerShell.md` en `CMD.md` voor het volledige overzicht van alle service-commando's (`Get-Service`, `New-Service`, `Start-Service`, `Stop-Service`, `Get-CimInstance`, `wmic service`, `sc`).
   * Zie `BASH.md` voor de Linux `systemd`-equivalenten (`systemctl`).
 * **Officiële Documentatie & Security Referenties:**
-  * [Microsoft Learn: Windows Services Overview](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications) — Uitleg over Session Zero, `Win32OwnProcess`, `Win32ShareProcess` en de Service Control Manager.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1574.009: Hijack Execution Flow — Path Interception by Unquoted Path](https://attack.mitre.org/techniques/T1574/009/) — Analyse en detectie van Unquoted Service Path-aanvallen.
-  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1543.003: Create or Modify System Process — Windows Service](https://attack.mitre.org/techniques/T1543/003/) — Overzicht van persistence en privilege escalation via Windows Services.
+  * [Microsoft Learn: Windows Services Overview](https://learn.microsoft.com/en-us/dotnet/framework/windows-services/introduction-to-windows-service-applications): Uitleg over Session Zero, `Win32OwnProcess`, `Win32ShareProcess` en de Service Control Manager.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1574.009: Hijack Execution Flow: Path Interception by Unquoted Path](https://attack.mitre.org/techniques/T1574/009/): Analyse en detectie van Unquoted Service Path-aanvallen.
+  * <Badge type="danger" text="MITRE" /> [MITRE ATT&CK T1543.003: Create or Modify System Process: Windows Service](https://attack.mitre.org/techniques/T1543/003/): Overzicht van persistence en privilege escalation via Windows Services.
 
 ## Related
 
