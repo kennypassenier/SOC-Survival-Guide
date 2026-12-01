@@ -12,3 +12,20 @@ icacls C:\Leadership /grant "Leaders:(OI)(CI)M"
 icacls C:\Leadership /inheritance:d
 icacls C:\Leadership /remove "BUILTIN\Users"
 #endregion icacls
+
+#region ac-lab
+:: Toon alle mappen en bestanden onder een map
+tree Hall_of_Justice /F
+tree Hall_of_Doom /F
+
+:: Bekijk de ACL van een map, recursief, en van een submap
+icacls Hall_of_Justice
+icacls Hall_of_Justice /t
+icacls Hall_of_Justice\Leadership
+
+:: Toon de leden van de lokale groep Leaders
+net localgroup Leaders
+
+:: Na het verplaatsen naar C:\ opnieuw controleren
+icacls C:\Leadership
+#endregion ac-lab

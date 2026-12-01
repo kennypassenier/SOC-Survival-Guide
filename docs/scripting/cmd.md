@@ -277,11 +277,18 @@ Toont en wijzigt NTFS-rechten (ACL's) van bestanden en mappen.
 | `/t` | Verwerkt ook alle onderliggende mappen en bestanden. |
 | `/grant "<groep>:<rechten>"` | Kent rechten toe, bijvoorbeeld `Leaders:(OI)(CI)M`. |
 | `(OI)` / `(CI)` | *Object Inherit* en *Container Inherit*: overerving naar bestanden en naar submappen. |
-| `M`, `F`, `R`, `W` | Modify, Full control, Read en Write. |
+| `(IO)` | *Inherit Only*: geldt enkel voor onderliggende objecten, niet voor de map zelf. |
+| `(I)` | Overgeërfde ACE (in de uitvoer). |
+| `M`, `F`, `R`, `W`, `RX` | Modify, Full control, Read, Write en Read & Execute. |
+| `AD`, `WD` | Append data (submappen maken) en Write data (bestanden maken). |
 | `/inheritance:d` | Schakelt overerving uit en behoudt de overgenomen rechten als expliciete rechten. |
 | `/remove "<account>"` | Verwijdert alle rechten van een account of groep. |
 
 <<< @/snippets/cmd/access-control.bat#icacls{cmd}
+
+Labcommando's uit [Access Control](/security/access-control-basics), samen met `tree /F` en `net localgroup <groep>` (leden van één groep):
+
+<<< @/snippets/cmd/access-control.bat#ac-lab{cmd}
 
 ### Alternate Data Streams (ADS) {#cmd-alternate-data-streams-ads}
 

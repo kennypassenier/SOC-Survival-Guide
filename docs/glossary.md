@@ -70,6 +70,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **EDR** | *Endpoint Detection and Response*: bewaakt endpoints op malware en reageert erop. |
+| **Effective Access** | Tabblad in Advanced Security Settings dat de berekende rechten van één account toont, inclusief groepslidmaatschappen. Zie [Access Control](/security/access-control-basics). |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
@@ -117,9 +118,11 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **icacls** | Windows-commando om ACL's te tonen, kopiëren en wijzigen. Zie [icacls](/scripting/cmd#cmd-icacls). |
 | **ICMP** | *Internet Control Message Protocol*: foutmeldingen en diagnose, onder andere `ping`. |
 | **IDS** | *Intrusion Detection System*: detecteert verdacht verkeer of gedrag en geeft een alert, zonder in te grijpen. Zie [IDS & IPS](/security/ids-basics) en [Verdacht netwerkverkeer](/guides/pcap-analysis#stap-ids). |
 | **IKE** | *Internet Key Exchange*: het protocol waarmee IPsec sleutels en parameters afspreekt. |
+| **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
 | **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
@@ -191,6 +194,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **PCI DSS** | *Payment Card Industry Data Security Standard*: beveiligingseisen voor wie betaalkaarten verwerkt. |
 | **PDU** | *Protocol Data Unit*: de naam van de data per laag: segment, packet, frame, bits. |
 | **Persistence** | Technieken waarmee een aanvaller na een herstart toegang behoudt. |
+| **Pinhole** | Een uitzondering in het rechtenmodel, zoals een los Traverse-recht, om één gebruiker toegang te geven. Maakt het model op termijn onoverzichtelijk. |
 | **Pipeline** | Het doorgeven van uitvoer aan het volgende commando met `\|`. In PowerShell gaan er objecten door, in BASH tekst. |
 | **PKI** | *Public Key Infrastructure*: certificaten, CA's en regels voor vertrouwen. |
 | **PMTUD** | *Path MTU Discovery*: het mechanisme waarmee een afzender de kleinste MTU op het pad leert via ICMP-meldingen. Zie [MTU & MSS](/networking/mtu-and-mss). |
@@ -233,6 +237,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SETA** | *Security Education, Training and Awareness*: het bewustmakingsprogramma voor alle medewerkers. |
 | **SFTP** | Bestandsoverdracht door een SSH-verbinding. Zie [Poorten & Protocollen](/networking/ports-and-protocols#shells). |
 | **Shebang** | De eerste regel van een script, zoals `#!/bin/bash`, die zegt met welke interpreter het draait. |
+| **SID** | *Security Identifier*: unieke identificatie van een gebruiker, groep of computer in Windows. Een ACE is SID + machtiging. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
 | **Slicing** | Een deel van een string of lijst nemen met `s[start:stop]`; `stop` is niet inbegrepen. Zie [Python Basics](/scripting/python-basics#strings). |
