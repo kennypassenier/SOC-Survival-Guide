@@ -1,4 +1,4 @@
-:: #region svc-wmic-service
+#region svc-wmic-service
 :: Toon alle service-details pagina voor pagina
 wmic service | more
 
@@ -14,9 +14,9 @@ wmic service get name,displayname,started,processid,pathname
 
 :: Detecteer kwetsbare Unquoted Service Paths (automatisch startend, buiten C:\Windows, zonder quotes)
 wmic service get name,pathname,startmode | findstr /i "auto" | findstr /i /v "c:\windows\\" | findstr /i /v """
-:: #endregion svc-wmic-service
+#endregion svc-wmic-service
 
-:: #region scenario-1-stap-1
+#region scenario-1-stap-1
 :: Zoek services met Auto-start buiten C:\Windows waarvan het pad geen aanhalingstekens heeft
 wmic service get name,pathname,startmode | findstr /i "auto" | findstr /i /v "c:\windows\\" | findstr /i /v """
-:: #endregion scenario-1-stap-1
+#endregion scenario-1-stap-1
