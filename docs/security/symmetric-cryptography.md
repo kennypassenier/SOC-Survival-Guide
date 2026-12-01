@@ -1,6 +1,34 @@
+---
+outline: [2, 3]
+---
+
 # Symmetric Cryptography
 
 Versleuteling met één gedeelde sleutel: werking, nadelen en het gebruik in hybride systemen zoals TLS.
+
+## Quick reference
+
+| Taak | Commando |
+| :--- | :--- |
+| Sleutel maken | `openssl genpkey -algorithm rsa -out <sleutel>.key` |
+| Versleutelen | `openssl pkeyutl -encrypt -inkey <sleutel>.key -in <bestand> -out <bestand>.enc` |
+| Ontsleutelen | `openssl pkeyutl -decrypt -inkey <sleutel>.key -in <bestand>.enc -out <bestand>` |
+| Binair naar tekst voor transport | `base64 <bestand> > <bestand>.send` |
+| Tekst terug naar binair | `base64 -d <bestand>.base64 > <bestand>` |
+| Wisselen van gebruiker | `su - <gebruiker>` |
+| Lokale mail lezen | `mail`, dan het nummer van het bericht, `exit` om te stoppen |
+
+| Eigenschap | Symmetrisch |
+| :--- | :--- |
+| Sleutels | Eén gedeelde sleutel (*secret key*, *shared secret*) |
+| Sterk in | Snelheid: bulkdata, databases at rest, betalingen |
+| Zwak in | Sleutelbeheer ($N(N-1)/2$ sleutels) en sleuteldistributie |
+
+::: warning Het lab gebruikt eigenlijk RSA
+`openssl genpkey -algorithm rsa` maakt een RSA-sleutelpaar; het `.key`-bestand bevat de privésleutel en daarin zit ook de publieke. Beide gebruikers hebben dus hetzelfde bestand, en zo werkt het als een gedeelde sleutel. Echte symmetrische encryptie gebruikt een algoritme zoals AES. Verder is encoderen (Base64) iets anders dan versleutelen: het maakt binaire data verstuurbaar, niet geheim.
+:::
+
+<<< @/snippets/bash/symmetric.sh#sym-lab-inspect{bash}
 
 ## Concepts
 

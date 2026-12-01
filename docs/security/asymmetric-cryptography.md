@@ -1,6 +1,57 @@
+---
+outline: [2, 3]
+---
+
 # Asymmetric Cryptography
 
 Asymmetrische cryptografie gebruikt een key pair: een publieke sleutel die je deelt en een private sleutel die je geheimhoudt. Wat met de ene sleutel wordt gedaan, kan alleen met de andere worden teruggedraaid.
+
+## Quick reference
+
+| Taak | Commando |
+| :--- | :--- |
+| Privésleutel maken | `openssl genpkey -algorithm rsa -out <naam>private.key` |
+| Publieke sleutel afleiden | `openssl rsa -pubout -in <naam>private.key -out <naam>public.key` |
+| Versleutelen voor iemand | `openssl pkeyutl -encrypt -inkey <ontvanger>public.key -pubin -in <in> -out <uit>.enc` |
+| Ontsleutelen | `openssl pkeyutl -decrypt -inkey <eigen>private.key -in <in>.enc -out <uit>` |
+
+| Optie van `pkeyutl` | Betekenis |
+| :--- | :--- |
+| `-inkey` | De sleutel die gebruikt wordt |
+| `-pubin` | Die sleutel is een publieke sleutel |
+| `-in` / `-out` | Invoer- en uitvoerbestand; zonder `-out` naar het scherm |
+
+| Eigenschap | Asymmetrisch |
+| :--- | :--- |
+| Lost op | Sleuteldistributie (de privésleutel gaat nooit weg) en sleutelbeheer (één paar per persoon) |
+| Nadeel | Trager en minder efficiënt; niet geschikt voor lange sessies |
+| Levert ook | Authenticiteit en non-repudiation via handtekeningen |
+
+### Lab: een bericht voor Sally {#lab}
+
+::: code-group
+
+<<< @/snippets/bash/asymmetric.sh#asym-keys{bash} [1. Sleutels]
+
+<<< @/snippets/bash/asymmetric.sh#asym-send{bash} [2. Versturen]
+
+<<< @/snippets/bash/asymmetric.sh#asym-receive{bash} [3. Ontvangen]
+
+:::
+
+Cybrary versleutelt met `sallypublic.key`; Sally ontsleutelt met `sallyprivate.key`. Omgekeerd heeft Sally `cybrarypublic.key` nodig om iets voor Cybrary te versleutelen.
+
+### Wat staat in een certificaat {#certificaat}
+
+| Veld | Inhoud |
+| :--- | :--- |
+| **Issuer** | De CA die het certificaat uitgaf |
+| **Subject** | De eigenaar (*subscriber*): persoon, organisatie, server, applicatie of apparaat |
+| **Validity** | Datum van uitgifte en vervaldatum |
+| **Public key** | De publieke sleutel van de subject |
+| **Signature** | De digitale handtekening van de CA |
+
+Netwerken gebruiken certificaten om alleen vertrouwde apparaten en applicaties toe te laten. Persoonlijke certificaten in Chrome staan onder **Settings > Privacy and Security > Security > Manage Certificates**.
 
 ## Concepts
 
@@ -40,6 +91,7 @@ sequenceDiagram
 - **Digitaal certificaat:** koppelt een publieke sleutel aan een identiteit en is ondertekend door een **Certificate Authority (CA)**.
 - **Public Key Infrastructure (PKI):** het geheel van CA's, certificaten en regels voor uitgifte en intrekking.
 - **Chain of trust:** een certificaat wordt vertrouwd als de keten naar een vertrouwde root-CA klopt.
+- **Digitale handtekening:** gemaakt met de privésleutel van de afzender, gecontroleerd met diens publieke sleutel. E-signing-diensten zoals DocuSign steunen hierop.
 
 ```mermaid
 flowchart TD

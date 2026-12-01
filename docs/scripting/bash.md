@@ -439,6 +439,20 @@ Sleutels genereren, versleutelen, hashen en ondertekenen.
 
 <<< @/snippets/bash/security.sh#openssl{bash}
 
+Het volledige sleutel- en berichtenlab staat op [Symmetric Cryptography](/security/symmetric-cryptography). Inhoud van sleutel en versleuteld bestand bekijken, en het Caesar-programma uit Cryptography Basics:
+
+<<< @/snippets/bash/symmetric.sh#sym-lab-inspect{bash}
+
+<<< @/snippets/bash/symmetric.sh#crypto-caesar{bash}
+
+Het asymmetrische lab ([Asymmetric Cryptography](/security/asymmetric-cryptography#lab)): publieke sleutel afleiden, delen via de webserver, versleutelen met `-pubin`.
+
+<<< @/snippets/bash/asymmetric.sh#asym-keys{bash}
+
+<<< @/snippets/bash/asymmetric.sh#asym-send{bash}
+
+<<< @/snippets/bash/asymmetric.sh#asym-receive{bash}
+
 ### sha256sum {#sh-sha256sum}
 
 | Parameter | Betekenis |
@@ -447,6 +461,14 @@ Sleutels genereren, versleutelen, hashen en ondertekenen.
 | `sha256sum -c <lijst>` | Controleert hashes tegen een lijst. |
 
 <<< @/snippets/bash/security.sh#hashes{bash}
+
+Met OpenSSL: `openssl dgst -md5` of `-sha256`. Het hashlab ([Hash Functions](/security/cryptographic-hash-functions#lab)):
+
+<<< @/snippets/bash/hash-lab.sh#hash-prepare{bash}
+
+<<< @/snippets/bash/hash-lab.sh#hash-dgst{bash}
+
+<<< @/snippets/bash/hash-lab.sh#hash-avalanche{bash}
 
 ### mail {#sh-mail}
 

@@ -54,3 +54,15 @@ base64 -d message.base64 > message.enc
 openssl pkeyutl -decrypt -inkey keyforjohn.key -in message.enc -out message.txt
 cat message.txt
 #endregion sym-lab-step4-decode
+
+#region sym-lab-inspect
+# Bekijk de sleutel en het versleutelde bericht; message.enc is binair en dus onleesbaar
+cat keyforjohn.key
+cat keyfromcybrary.key
+cat message.enc
+#endregion sym-lab-inspect
+
+#region crypto-caesar
+# Start het Caesar-programma; typ encrypt voor versleutelen, iets anders voor ontsleutelen
+python3 caesar.py
+#endregion crypto-caesar
