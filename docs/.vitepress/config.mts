@@ -211,6 +211,13 @@ export default withMermaid({
                     ]
                 },
                 {
+                    text: 'Vulnerabilities',
+                    items: [
+                        { text: 'Vulnerability scanning', link: '/security/vulnerability-scanning-basics' },
+                        { text: 'Patching', link: '/security/patching-basics' }
+                    ]
+                },
+                {
                     text: 'Cryptography',
                     items: [
                         { text: 'Basics', link: '/security/cryptography-basics' },
@@ -230,7 +237,8 @@ export default withMermaid({
                         { text: 'Wireshark', link: '/tools/wireshark-basics' },
                         { text: 'tcpdump & TShark', link: '/tools/packet-capture' },
                         { text: 'Nmap', link: '/tools/nmap-basics' },
-                        { text: 'Snort', link: '/tools/snort-basics' }
+                        { text: 'Snort', link: '/tools/snort-basics' },
+                        { text: 'OpenVAS', link: '/tools/openvas-basics' }
                     ]
                 },
                 cliSidebar

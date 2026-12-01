@@ -36,6 +36,8 @@ Afkortingen en vaktermen uit de kennisbank.
 | **CIA triad** | *Confidentiality, Integrity, Availability*: de drie basisdoelen van informatiebeveiliging. |
 | **CIDR** | *Classless Inter-Domain Routing*: de notatie `192.168.1.0/24` die netwerk en prefix lengte aangeeft. |
 | **Collision** | Twee verschillende invoeren met dezelfde hash. |
+| **CVE** | *Common Vulnerabilities and Exposures*: een publiek bekende kwetsbaarheid met een eigen ID, zoals CVE-2020-1938. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
+| **CVSS** | *Common Vulnerability Scoring System*: score van 0.0 tot 10.0 voor de ernst van een kwetsbaarheid. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics#cvss). |
 
 ## D
 
@@ -48,6 +50,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DF** | *Don't Fragment*: een IP-vlag die verbiedt dat een router een pakket knipt. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **DGA** | *Domain Generation Algorithm*: malware die steeds nieuwe domeinnamen verzint om haar C2-server te vinden. Laat zich zien als veel NXDOMAIN-antwoorden. |
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
+| **DMZ** | *Demilitarized Zone*: een netwerksegment voor diensten die vanaf internet bereikbaar zijn. |
 | **DNS** | *Domain Name System*: vertaalt namen naar IP-adressen. |
 | **DORA** | De vier berichten van DHCP: Discover, Offer, Request en ACK. Zie [DHCP](/networking/dhcp-basics). |
 | **DSRM** | *Directory Services Restore Mode*: de herstelmodus van een domain controller, met een eigen wachtwoord. |
@@ -57,6 +60,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
+| **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
 | **Exclusion** | Een map of proces dat een antivirusprogramma niet scant. |
@@ -79,6 +83,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **giaddr** | *Gateway IP address*: het veld waarin een DHCP-relay zijn eigen adres zet, zodat de server weet uit welk netwerk de vraag komt. Zie [DHCP](/networking/dhcp-basics). |
 | **GPO** | *Group Policy Object*: een verzameling instellingen die centraal wordt afgedwongen. Zie [Group Policy](/windows/group-policy-basics). |
 | **Gratuitous ARP** | Een ARP-bericht dat niemand vroeg. Het wordt gebruikt om anderen een nieuwe koppeling te laten leren (bij VRRP), en misbruikt bij ARP-spoofing. |
+| **GSA** | *Greenbone Security Assistant*: de webinterface van OpenVAS. Zie [OpenVAS](/tools/openvas-basics). |
 
 ## H
 
@@ -104,11 +109,18 @@ Afkortingen en vaktermen uit de kennisbank.
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
 | **IXP** | *Internet Exchange Point*: een gedeeld switchnetwerk waar veel netwerken met elkaar peeren. |
 
+## K
+
+| Term | Betekenis |
+| :--- | :--- |
+| **KB** | *Knowledge Base*: het nummer van een Microsoft-update, dat verwijst naar het artikel erover, zoals KB890830. Zie [Patching](/security/patching-basics). |
+
 ## L
 
 | Term | Betekenis |
 | :--- | :--- |
 | **Lease** | De tijd dat een client een DHCP-adres mag gebruiken. T1 en T2 bepalen wanneer hij verlengt. Zie [DHCP](/networking/dhcp-basics). |
+| **LFI** | *Local File Inclusion*: een lek waarmee een aanvaller lokale bestanden laat openen door de applicatie. |
 | **LOLBin** | *Living off the Land Binary*: een legitiem systeemprogramma dat misbruikt wordt, bijvoorbeeld `certutil`. |
 | **LSA** | *Link-State Advertisement*: een stuk OSPF-informatie over een router, zijn kabels en kosten. Zie [Routering](/networking/routing-basics). |
 | **LSDOU** | *Local, Site, Domain, OU*: de volgorde waarin GPO's worden toegepast. |
@@ -134,6 +146,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **NODATA** | Een DNS-antwoord met status NOERROR en een lege ANSWER SECTION: de naam bestaat, het gevraagde type niet. Zie [DNS](/networking/dns-basics). |
 | **NSM** | *Network Security Monitoring*: het verzamelen en analyseren van netwerkdata om inbraken te vinden. |
 | **NTFS** | Het standaard bestandssysteem van Windows, met ACL's en Alternate Data Streams. |
+| **NVD** | *National Vulnerability Database*: de databank van NIST met alle CVE's en hun scores. |
 | **NXDOMAIN** | Een DNS-status: de gevraagde naam bestaat niet. Zie [DNS](/networking/dns-basics). |
 
 ## O
@@ -147,6 +160,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Patch Tuesday** | De tweede dinsdag van de maand, waarop Microsoft zijn maandelijkse updates uitbrengt. Zie [Patching](/security/patching-basics#change-control). |
 | **Payload** | De nuttige data in een pakket, zonder de headers. |
 | **PDU** | *Protocol Data Unit*: de naam van de data per laag: segment, packet, frame, bits. |
 | **Persistence** | Technieken waarmee een aanvaller na een herstart toegang behoudt. |
@@ -155,11 +169,18 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Privilege escalation** | Het verkrijgen van hogere rechten dan bedoeld. |
 | **PTR** | Een DNS-record dat een adres naar een naam omzet (omgekeerd opzoeken, `dig -x`). Zie [DNS](/networking/dns-basics). |
 
+## Q
+
+| Term | Betekenis |
+| :--- | :--- |
+| **QoD** | *Quality of Detection*: hoe betrouwbaar een detectie van OpenVAS is. |
+
 ## R
 
 | Term | Betekenis |
 | :--- | :--- |
 | **RBAC** | *Role-Based Access Control*: rechten volgen uit functierollen. |
+| **RCE** | *Remote Code Execution*: een aanvaller kan op afstand code uitvoeren. |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
 | **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -176,6 +197,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Salt** | Willekeurige extra data bij het hashen van een wachtwoord, zodat gelijke wachtwoorden verschillende hashes geven. |
 | **SAM** | *Security Account Manager*: de lokale database met Windows-accounts en wachtwoordhashes. |
 | **SCM** | *Service Control Manager*: het onderdeel van Windows dat services beheert. |
+| **SDLC** | *Software Development Life Cycle*: de fasen van ontwerp tot onderhoud van software. |
 | **Segment** | De PDU op layer 4 (Transport) voor TCP. |
 | **SIEM** | *Security Information and Event Management*: platform dat logs verzamelt en correleert. |
 | **Signature** | Een patroon van een bekende aanval waarmee een IDS of antivirus verkeer of bestanden vergelijkt. Bij Snort een regel. Zie [Snort](/tools/snort-basics#regelsyntax). |
@@ -190,6 +212,7 @@ Afkortingen en vaktermen uit de kennisbank.
 
 | Term | Betekenis |
 | :--- | :--- |
+| **Threat** | De mogelijkheid dat iemand een kwetsbaarheid misbruikt. Samen met een vulnerability geeft dat risico. |
 | **TLS** | *Transport Layer Security*: versleutelt verkeer, onder meer voor HTTPS. |
 | **Transit** | Een afspraak waarbij een klant een provider betaalt om zijn verkeer naar het hele internet te brengen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **TTL** | *Time To Live*: de teller in een IP-header die bij elke router met 1 daalt. |
@@ -209,6 +232,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **VNI** | *VXLAN Network Identifier*: het netwerknummer in een VXLAN-pakket. |
 | **VPN** | *Virtual Private Network*: een versleutelde tunnel over een onvertrouwd netwerk. |
 | **VRRP** | *Virtual Router Redundancy Protocol*: twee routers delen één virtueel gateway-adres, en de Backup neemt over als de Master uitvalt. Zie [Routering](/networking/routing-basics). |
+| **Vulnerability** | Een zwakte in een systeem die misbruikt kan worden. Zie [Vulnerability Scanning](/security/vulnerability-scanning-basics). |
 | **VXLAN** | *Virtual Extensible LAN*: een tunnel die Ethernet-frames in UDP-pakketten (poort 4789) pakt, zonder versleuteling. Zie [Tunnels](/networking/tunnels-basics). |
 
 ## W
@@ -218,6 +242,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **WAF** | *Web Application Firewall*: filtert HTTP-verkeer op applicatieniveau. |
 | **WireGuard** | Een VPN-protocol in de Linux-kernel dat over UDP (standaard poort 51820) werkt. Zie [Tunnels](/networking/tunnels-basics). |
 | **WMI** | *Windows Management Instrumentation*: het raamwerk om Windows-systemen te bevragen en te beheren. |
+| **WSUS** | *Windows Server Update Services*: verdeelt Microsoft-updates vanaf een eigen server. |
 
 ## X
 

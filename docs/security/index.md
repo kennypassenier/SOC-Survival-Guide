@@ -12,6 +12,13 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 | [Antivirus Basics](/security/antivirus-basics) | Detectiemethoden, quarantaine en Microsoft Defender |
 | [Data Backup & Recovery](/security/data-backup-and-recovery-basics) | Back-uptypen en de 3-2-1-1-0-regel |
 
+## Kwetsbaarheden
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [Vulnerability Scanning](/security/vulnerability-scanning-basics) | Risico, CVE en CVSS, soorten kwetsbaarheden |
+| [Patching](/security/patching-basics) | Windows, apt en Docker patchen, change control |
+
 ## Cryptografie
 
 | Pagina | Inhoud |

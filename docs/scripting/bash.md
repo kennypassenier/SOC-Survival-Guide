@@ -475,6 +475,12 @@ Simuleer een upgrade met `-s` voor je die uitvoert, en houd kritieke pakketten t
 
 <<< @/snippets/bash/patching.sh#docker-patching{bash}
 
+::: warning docker inspect zonder naam
+De cursus controleert de versie achteraf met `sudo docker inspect | grep MYSQL_VERSION`. Zonder containernaam geeft `docker inspect` een fout; gebruik `sudo docker inspect mysql | grep MYSQL_VERSION`.
+:::
+
+<<< @/snippets/bash/patching.sh#docker-cleanup{bash}
+
 ### Snort {#sh-snort}
 
 | Parameter | Betekenis |

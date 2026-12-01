@@ -443,10 +443,26 @@ Updatebeheer vanaf de command line.
 
 | Parameter | Betekenis |
 | :--- | :--- |
+| `Install-Module -Name PSWindowsUpdate -Force` | Installeert de module (vraagt eenmalig om de NuGet-provider). |
+| `Get-WindowsUpdate` | Toont beschikbare updates. |
 | `Get-WindowsUpdate -IsInstalled` | Toont geïnstalleerde updates. |
 | `-AcceptAll -Install -AutoReboot` | Installeert alle updates zonder interactie en herstart zo nodig. |
 | `-KBArticleID <KB>` | Beperkt de actie tot één update. |
 | `-Hide` | Verbergt een update zodat die niet meer wordt aangeboden. |
+| `Show-WindowsUpdate -KBArticleID <KB>` | Maakt een verborgen update weer zichtbaar, gelijk aan `-Hide:$false`. |
+
+| Status | Betekenis |
+| :--- | :--- |
+| `D` | Downloaded |
+| `I` | Installed |
+| `M` | Mandatory |
+| `H` | Hidden |
+| `U` | Uninstallable: kan verwijderd worden |
+| `B` | Beta |
+
+::: warning Verbergen ongedaan maken
+De cursus wist de verborgen lijst door `$HideList = ""` te zetten en opnieuw `-Hide` te draaien, en noemt `Show-WindowsUpdate` als controle. Een lege lijst verbergt niets en maakt ook niets zichtbaar. Gebruik `Show-WindowsUpdate` of `-Hide:$false` met het KB-nummer.
+:::
 
 <<< @/snippets/ps/patching.ps1#windows-update{powershell}
 

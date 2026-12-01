@@ -10,6 +10,7 @@ Tools voor netwerkanalyse en verkenning. Gebruik ze alleen op systemen waarvoor 
 | [tcpdump & TShark](/tools/packet-capture) | Pakketten vangen, bewaren en teruglezen op de opdrachtregel | Een capture maken op een server of router en later analyseren |
 | [Nmap](/tools/nmap-basics) | Host discovery en poortscanning | Inventariseren welke diensten bereikbaar zijn |
 | [Snort](/tools/snort-basics) | Netwerk-IDS met regels | Een capture op bekende aanvallen controleren, eigen regels testen |
+| [OpenVAS](/tools/openvas-basics) | Vulnerability scanner met webinterface | Systemen scannen en een kwetsbaarhedenrapport lezen |
 
 ## Kiezen tussen de tools
 
@@ -17,6 +18,7 @@ Tools voor netwerkanalyse en verkenning. Gebruik ze alleen op systemen waarvoor 
 - **tcpdump en TShark** doen hetzelfde op de opdrachtregel: ze vangen op een server of router en lezen captures terug.
 - **Nmap** stuurt zelf pakketten om te achterhalen wat een host aanbiedt.
 - **Snort** legt verkeer of een capture naast regels en meldt wat overeenkomt met bekende aanvallen.
+- **OpenVAS** zoekt op systemen naar kwetsbaarheden en rangschikt ze op ernst.
 
 ## Related
 

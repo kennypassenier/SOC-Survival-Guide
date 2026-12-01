@@ -46,7 +46,9 @@ Moet een update of pakket voorlopig wachten, bijvoorbeeld omdat een applicatie e
 
 :::
 
-Noteer waarom je iets tegenhoudt, en haal de uitzondering weg zodra het kan. `apt-mark showhold` toont wat er nog vastgehouden wordt.
+Noteer waarom je iets tegenhoudt, en haal de uitzondering weg zodra het kan. `apt-mark showhold` toont wat er nog vastgehouden wordt. Een verborgen Windows-update maak je zo weer zichtbaar:
+
+<<< @/snippets/ps/patching.ps1#wu-unhide{powershell}
 
 ### 4. Installeren {#stap-installeren}
 
@@ -82,7 +84,9 @@ Is alles geïnstalleerd en draait de dienst weer?
 
 :::
 
-Op Linux hoort `apt list --upgradable` nu leeg te zijn, op de pakketten na die je bewust vasthoudt. Bij Docker toont `docker inspect` de nieuwe versie.
+Op Linux hoort `apt list --upgradable` nu leeg te zijn, op de pakketten na die je bewust vasthoudt. Bij Docker toont `docker inspect` de nieuwe versie. Draait de nieuwe container, ruim dan het oude image op:
+
+<<< @/snippets/bash/patching.sh#docker-cleanup{bash}
 
 ## Checklist
 
@@ -98,3 +102,4 @@ Op Linux hoort `apt list --upgradable` nu leeg te zijn, op de pakketten na die j
 
 - De parameters staan bij [apt & Docker](/scripting/bash#sh-apt) en [PSWindowsUpdate](/scripting/powershell#ps-pswindowsupdate).
 - [Windows Services](/windows/windows-services): `wuauserv` is de Windows Update-service.
+- [Patching](/security/patching-basics) voor change control en patch management, en [Vulnerability Scanning](/security/vulnerability-scanning-basics) om te bepalen wat eerst moet.
