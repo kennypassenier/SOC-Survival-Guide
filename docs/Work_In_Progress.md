@@ -233,3 +233,5 @@ Dan moet er gekeken worden of het nieuwe content is, of dat het bestaande conten
 Als het commando's in CMD, PowerShell of BASH zijn, dan moet er uitgezocht worden of er interessante argumenten of opties zijn, die relevant zijn voor deze knowledge base. Deze moeten dan ook toegevoegd worden, samen met hun uitleg. Ook moeten we ervoor zorgen dat de CMD, Powershell en BASH pagina's altijd geupdatet worden, zodat deze alle commando's bevatten en een compleet naslagwerk vormen. Snippets zelf worden apart opgeslagen en kunnen als referentie ingevoegd worden in andere markdown files zodat we DRY altijd toepassen. 
 
 Voor dat we deze skill effectief gaan aanpassen, wil ik dat je eerst zelf is kijkt wat er eventueel nog gemist is. 
+
+
