@@ -40,6 +40,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Brace expansion** | BASH-syntax die reeksen maakt: `{1..5}` wordt `1 2 3 4 5`. Zie [BASH Scripting Basics](/scripting/bash-scripting-basics#lussen). |
 | **Broadcast storm** | Een broadcast die eindeloos rondgaat in een lus, omdat een Ethernet-frame geen TTL heeft. Zie [Switching](/networking/switching-basics). |
 | **Brute force** | Alle mogelijkheden proberen, bijvoorbeeld wachtwoorden of sleutels. |
+| **BYOD** | *Bring Your Own Device*: eigen toestellen van medewerkers die voor werk gebruikt worden. Zie [Host Detection Basics](/detection/host-detection-basics#uitdagingen). |
 
 ## C
 
@@ -104,6 +105,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Enumeration** | Details verzamelen over wat een scan vond: OS, softwareversies en bijhorende kwetsbaarheden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
+| **ETW** | *Event Tracing for Windows*: Windows-API voor gedetailleerde auditing van gebeurtenissen. Zie [Host Detection Basics](/detection/host-detection-basics#hoe-de-agent-bij-de-data-komt). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
 | **Event Viewer** | Ingebouwde Windows-tool om event logs te bekijken, te sorteren en te filteren. |
 | **EVTX** | Binair bestandsformaat van Windows Event Logs, in `C:\Windows\System32\winevt\Logs`. Zie [Windows Event Logs](/detection/windows-event-logs). |
@@ -123,6 +125,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Firewall** | Filtert netwerkverkeer op basis van regels. Zie [Firewalls](/security/firewall-basics). |
 | **Follow Stream** | Wireshark-functie die alle pakketten van één sessie samenvoegt; client in rood, server in blauw. |
 | **Forest** | De bovenste container van Active Directory en de security boundary. |
+| **Forward proxy** | Proxy aan de uitgang van het netwerk die uitgaande verzoeken van clients logt en doorstuurt. Zie [Web Activity Logs](/detection/web-activity-logs#forward-en-reverse-proxy). |
 | **Forwarded Events** | Windows-log met events die andere machines naar een verzamelcomputer sturen. |
 | **FQDN** | *Fully Qualified Domain Name*: de volledige naam, zoals `www.voorbeeld.be`. |
 | **Frame** | De PDU op layer 2 (Data Link). |
@@ -153,6 +156,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **HIPS** | *Host-based Intrusion Prevention System*: een IPS op één host. Zie [IDS & IPS](/security/ids-basics). |
 | **Hijack (BGP)** | Een AS dat een prefix aankondigt dat niet van hem is, bijvoorbeeld een specifieker prefix, zodat verkeer naar hem toe loopt. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Honeypot** | Een lokaas-systeem of -bestand dat aanvallers aantrekt en hun gedrag zichtbaar maakt. |
+| **Hooking** | Communicatie tussen programma's onderscheppen om die te bekijken of te wijzigen. Gebruikt door agents en door aanvallers. Zie [Host Detection Basics](/detection/host-detection-basics#hoe-de-agent-bij-de-data-komt). |
 | **Hop** | Eén router op de route van een pakket. |
 | **Host discovery** | Fase waarin Nmap bepaalt welke hosts online zijn, op een lokaal netwerk via ARP. |
 
@@ -171,7 +175,9 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Inheritance** | Overerving: ACE's van een bovenliggende map stromen door naar submappen en bestanden. Zie [Access Control](/security/access-control-basics#overerving). |
 | **Insider threat** | Iemand met legitieme toegang die bewust of onbewust schade doet. |
 | **Interesting traffic** | Verkeer naar het subnet aan de andere kant van een IPsec-tunnel, dat de opbouw van de tunnel start. |
+| **IOA** | *Indicator of Attack*: een aanwijzing dat een aanval bezig is, zoals een bezoek aan een kwaadaardige site. Zie [Web Activity Logs](/detection/web-activity-logs#server-based-en-client-based). |
 | **IOC** | *Indicator of Compromise*: een aanwijzing voor een inbreuk, zoals een hash, IP-adres of domein. |
+| **IoT** | *Internet of Things*: toestellen zoals camera's of klimaatregeling die op het netwerk hangen en vaak geen standaardagent draaien. Zie [Host Detection Basics](/detection/host-detection-basics#uitdagingen). |
 | **IPS** | *Intrusion Prevention System*: detecteert verdacht verkeer zoals een IDS, maar staat inline en kan het blokkeren. Zie [IDS & IPS](/security/ids-basics). |
 | **IPsec** | Een suite van protocollen die IP-verkeer versleutelt en authenticeert. Zie [VPN](/networking/vpn-basics). |
 | **ISE** | *Integrated Scripting Environment*: de oudere PowerShell-editor van Windows. |
@@ -214,6 +220,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Microsoft Defender for Endpoint** | Uitbreiding op Defender Antivirus met EDR, onderzoek en centraal beheer. |
 | **Mininet** | Tool die een virtueel netwerk van hosts en switches op één machine emuleert. |
 | **Mirror port** | Switchpoort die een kopie van alle doorgestuurde pakketten uitstuurt voor capture (ook SPAN). |
+| **MITM** | *Man-in-the-Middle*: een partij die verkeer tussen twee kanten onderschept. Een proxy met TLS-inspectie doet dat bij je eigen gebruikers. Zie [Web Activity Logs](/detection/web-activity-logs#tls-breken-op-de-proxy). |
 | **MITRE ATT&CK** | Een kennisbank van tactieken en technieken van aanvallers. Zie de [Roadmap](/roadmap). |
 | **MSS** | *Maximum Segment Size*: de grootste hoeveelheid TCP-data in één segment, meestal de MTU min 40. Zie [MTU & MSS](/networking/mtu-and-mss). |
 | **MTU** | *Maximum Transmission Unit*: de grootste pakketgrootte die een link kan dragen, op Ethernet 1500 bytes. Zie [MTU & MSS](/networking/mtu-and-mss). |
@@ -287,8 +294,10 @@ Afkortingen en vaktermen uit de kennisbank.
 | **RCE** | *Remote Code Execution*: een aanvaller kan op afstand code uitvoeren. |
 | **Remmina** | RDP-client voor Linux. |
 | **REPL** | *Read-Eval-Print Loop*: de interactieve Python-shell die elke regel meteen uitvoert. Zie [Python Basics](/scripting/python-basics). |
+| **Reverse proxy** | Proxy aan de ingang van het netwerk die inkomende verzoeken over webservers verdeelt. Zie [Web Activity Logs](/detection/web-activity-logs#forward-en-reverse-proxy). |
 | **RIB** | *Routing Information Base*: de tabel met alle routes die een router kent, ook de routes die hij niet kiest. |
 | **Risk** | Mate waarin een organisatie bedreigd wordt door een mogelijke gebeurtenis; vereenvoudigd: likelihood × impact. Zie [Defensive Security & Cyber Risk](/soc/defensive-security-and-risk). |
+| **RMM** | *Remote Monitoring and Management*: agent waarmee een IT-afdeling systemen op afstand beheert en bewaakt. Zie [Host Detection Basics](/detection/host-detection-basics#agent-based-of-agent-less). |
 | **ROA** | *Route Origin Authorization*: een RPKI-verklaring dat een AS een prefix mag aankondigen. Zie [BGP](/networking/bgp-and-the-internet). |
 | **Rogue DHCP** | Ongeautoriseerde DHCP-server die clients een verkeerde gateway of DNS-server kan geven. |
 | **Route leak** | Een route die verder wordt doorgegeven dan de afspraak toestaat (RFC 7908). RPKI ziet dit niet als de origin klopt. Zie [BGP](/networking/bgp-and-the-internet). |
@@ -327,6 +336,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SPAN** | *Switched Port Analyzer*: een switchpoort die een kopie van het verkeer van andere poorten krijgt, bijvoorbeeld voor een NIDS. |
 | **SPI** | *Security Parameter Index*: een nummer op elk ESP-pakket dat zegt welke SA de ontvanger moet gebruiken. |
 | **SPL** | *Search Processing Language*: querytaal van Splunk, met `veld=waarde`. |
+| **Squid** | Open-source webproxy, in het lab de bron van het proxylog. Zie [Web Activity Logs](/detection/web-activity-logs#squid-access-log-zo-lees-je-het). |
 | **SSH** | *Secure Shell*: versleutelde shell over een onvertrouwd netwerk, poort 22. |
 | **SSTP** | *Secure Socket Tunneling Protocol*: Microsoft-VPN over TCP 443. |
 | **Stateful firewall** | Firewall die sessies bijhoudt, zodat antwoorden op toegelaten verkeer automatisch terug mogen. Zie [Firewalls](/security/firewall-basics). |
@@ -334,6 +344,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **SUID** | Een Linux-bit waardoor een programma met de rechten van de eigenaar draait. |
 | **SYN scan** | Half-open poortscan (`nmap -sS`): SYN, SYN/ACK, RST. |
 | **Synthetic full backup** | Een nieuwe full back-up die in de opslag wordt samengesteld uit bestaande back-ups plus de recentste wijzigingen. Zie [Back-up & herstel](/security/data-backup-and-recovery-basics). |
+| **Sysmon** | *System Monitor* van Microsoft Sysinternals: agent die telemetrie over processen, bestanden, netwerkacties en de Registry logt. Zie [Host Detection Basics](/detection/host-detection-basics#sysmon). |
 | **SYSVOL** | De gedeelde map op een domain controller met GPO's en logonscripts. |
 
 ## T
@@ -365,6 +376,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **udhcpc** | Lichte DHCP-client van BusyBox, onder meer op Alpine Linux. |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
 | **UPN** | *User Principal Name*: aanmeldnaam in e-mailvorm, zoals `lex.luthor@legionofdoom.local`. |
+| **URLhaus** | Database van gemelde kwaadaardige URL's van abuse.ch, bruikbaar als CTI-bron in een SIEM. Zie [Web Activity Logs](/detection/web-activity-logs#stappen-in-wazuh). |
 | **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
 | **UTP** | *Unshielded Twisted Pair*: de gangbare netwerkkabel. |
 
@@ -400,6 +412,12 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **XDR** | *Extended Detection and Response*: detectie en respons over endpoints, netwerk en andere bronnen heen. |
 | **xid** | *Transaction ID*: het willekeurige getal dat alle vier de DHCP-berichten van één uitwisseling dragen. Zie [DHCP](/networking/dhcp-basics). |
+
+## Y
+
+| Term | Betekenis |
+| :--- | :--- |
+| **YARA** | Open formaat voor regels die malware herkennen aan strings en condities. Zie [Host Detection Basics](/detection/host-detection-basics#regelvoorbeelden). |
 
 ## Z
 

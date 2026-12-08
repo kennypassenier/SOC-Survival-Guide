@@ -289,7 +289,14 @@ export default withMermaid({
                     text: 'Network',
                     items: [
                         { text: 'Network detection', link: '/detection/network-detection-basics' },
-                        { text: 'Network observables', link: '/detection/network-observables' }
+                        { text: 'Network observables', link: '/detection/network-observables' },
+                        { text: 'Web activity logs', link: '/detection/web-activity-logs' }
+                    ]
+                },
+                {
+                    text: 'Host',
+                    items: [
+                        { text: 'Host detection', link: '/detection/host-detection-basics' }
                     ]
                 },
                 cliSidebar

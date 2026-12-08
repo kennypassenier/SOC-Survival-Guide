@@ -23,6 +23,13 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | :--- | :--- |
 | [Network Detection Basics](/detection/network-detection-basics) | Detectie per laag, visibility, sensorpositie en encryptie |
 | [Network Observables](/detection/network-observables) | IOC's, IP's en domeinen beoordelen, VirusTotal, TLP, PAP en de Pyramid of Pain |
+| [Web Activity Logs](/detection/web-activity-logs) | Proxy-, DNS-, firewall-, IDS- en EDR-logs, het Squid-logformat en een dreigingsgroep opsporen in Wazuh |
+
+## Host
+
+| Pagina | Inhoud |
+| :--- | :--- |
+| [Host Detection Basics](/detection/host-detection-basics) | Agent-based en agent-less, processen, bestanden en configuratie, visibility, detectieregels en YARA |
 
 ## Snel naar
 
