@@ -21,6 +21,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **AQL** | *Ariel Query Language*: querytaal van IBM QRadar. |
 | **ARP** | *Address Resolution Protocol*: koppelt een IP-adres aan een MAC address binnen het lokale netwerk. |
 | **ASN** | *Autonomous System Number*: het nummer van een AS, een netwerk met één routeringsbeleid. Zie [BGP](/networking/bgp-and-the-internet). |
+| **Atomic Red Team** | Bibliotheek van scripts (atomics) die ATT&CK-technieken nabootsen om detecties te testen. Zie [EDR Basics](/detection/edr-basics#atomic-red-team). |
 | **Attack vector** | De route waarlangs een aanvaller binnenkomt of rechten verhoogt, zoals een kwetsbare service. |
 | **Audit Success / Audit Failure** | Niveaus in het Security-log: een gebruikersrecht werd met succes of zonder succes uitgeoefend. |
 | **Authentication** | Bewijzen dat je bent wie je zegt, met een wachtwoord, token of biometrie. Zie [Security Fundamentals](/security/security-fundamentals#aaa). |
@@ -71,6 +72,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | Term | Betekenis |
 | :--- | :--- |
 | **DAC** | *Discretionary Access Control*: de eigenaar bepaalt de rechten. Standaard in NTFS en Linux. |
+| **Dashboard** | Scherm met visualisaties, invoer en tijdsbereik om data in één oogopslag te monitoren. Zie [SIEM Dashboards](/detection/siem-dashboards#wat-een-dashboard-is). |
 | **DC** | *Domain Controller*: de server die authenticatie en de AD-database beheert. |
 | **DDoS** | *Distributed Denial of Service*: een dienst platleggen met verkeer van veel systemen tegelijk. |
 | **Decapsulation** | Het verwijderen van een header door de ontvangende laag. Het omgekeerde van encapsulation. |
@@ -104,6 +106,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **Encapsulation** | Het toevoegen van een header (en soms trailer) door elke laag bij het verzenden. |
 | **Enumeration** | Details verzamelen over wat een scan vond: OS, softwareversies en bijhorende kwetsbaarheden. |
 | **EOL** | *End of Life*: de leverancier geeft geen updates meer. |
+| **EPP** | *Endpoint Protection Platform*: het geheel van technologieën voor endpointbeveiliging, waarvan EDR een onderdeel is. Zie [EDR Basics](/detection/edr-basics#termen). |
 | **ESP** | *Encapsulating Security Payload*: het IPsec-protocol (IP-protocol 50) dat de data versleutelt en authenticeert. Zie [Tunnels](/networking/tunnels-basics). |
 | **ETW** | *Event Tracing for Windows*: Windows-API voor gedetailleerde auditing van gebeurtenissen. Zie [Host Detection Basics](/detection/host-detection-basics#hoe-de-agent-bij-de-data-komt). |
 | **Event ID** | Het nummer van een gebeurtenis in de Windows Event Log, bijvoorbeeld 4625 voor een mislukte aanmelding. |
@@ -217,6 +220,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **MAC (access control)** | *Mandatory Access Control*: het systeem bepaalt toegang op basis van labels. |
 | **MAC address** | Het hardwareadres van een netwerkkaart, geldig binnen het lokale netwerk. |
 | **Man-in-the-middle** | Een aanvaller die zich tussen twee partijen plaatst en meeleest of wijzigt, bijvoorbeeld via ARP-spoofing. Zie [Switching](/networking/switching-basics). |
+| **MDR** | *Managed Detection and Response*: uitbestede EDR of XDR. Zie [EDR Basics](/detection/edr-basics#termen). |
 | **Microsoft Defender for Endpoint** | Uitbreiding op Defender Antivirus met EDR, onderzoek en centraal beheer. |
 | **Mininet** | Tool die een virtueel netwerk van hosts en switches op één machine emuleert. |
 | **Mirror port** | Switchpoort die een kopie van alle doorgestuurde pakketten uitstuurt voor capture (ook SPAN). |

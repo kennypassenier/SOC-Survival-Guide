@@ -16,6 +16,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | [SIEM Basics](/detection/siem-basics) | Wat een SIEM doet, Wazuh, alertniveaus, filters en een bruteforce terugvinden |
 | [SIEM Search Expressions](/detection/siem-search-expressions) | Querytalen (KQL, DQL, SPL, AQL), DQL-syntax, Windows-velden in Wazuh en tabelweergave |
 | [SIEM Detection & Alerting](/detection/siem-detection-and-alerting) | Eigen detectieregels in Wazuh, logon types en een alert voor RDP met Administrator |
+| [SIEM Dashboards](/detection/siem-dashboards) | Onderdelen en visualisatietypes, het Security Events-dashboard en een eigen dashboard en rapport maken |
 
 ## Netwerk
 
@@ -30,6 +31,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Pagina | Inhoud |
 | :--- | :--- |
 | [Host Detection Basics](/detection/host-detection-basics) | Agent-based en agent-less, processen, bestanden en configuratie, visibility, detectieregels en YARA |
+| [EDR Basics](/detection/edr-basics) | EDR, XDR en MDR, de Wazuh-componenten, een agent koppelen en een aanval simuleren met Atomic Red Team |
 
 ## Snel naar
 
@@ -41,6 +43,8 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Hoe schrijf ik een DQL-query met `and`, `not` of een wildcard? | [DQL-syntax](/detection/siem-search-expressions#dql-syntax) |
 | Wat betekent logon type 3 of 10? | [Logon types](/detection/siem-detection-and-alerting#logon-types-event-4624) |
 | Hoe maak ik een eigen Wazuh-regel? | [Eigen regel in Wazuh](/detection/siem-detection-and-alerting#eigen-regel-in-wazuh) |
+| Wat betekent `TCP_DENIED` in een proxylog? | [Squid access log](/detection/web-activity-logs#squid-access-log-zo-lees-je-het) |
+| Hoe test ik of mijn EDR een aanval ziet? | [Atomic Red Team](/detection/edr-basics#atomic-red-team-invoke-atomictest) |
 | Is dit IP of domein kwaadaardig? | [Observables onderzoeken](/guides/observable-research) |
 | Wat mag ik met TLP AMBER of PAP RED? | [TLP en PAP](/detection/network-observables#tlp-en-pap) |
 | Welke commando's om een log te filteren en te tellen? | [grep, cut, sort & uniq](/scripting/bash#sh-log-analysis) |

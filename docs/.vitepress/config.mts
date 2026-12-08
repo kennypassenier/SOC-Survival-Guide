@@ -282,7 +282,8 @@ export default withMermaid({
                     items: [
                         { text: 'SIEM basics', link: '/detection/siem-basics' },
                         { text: 'Search expressions', link: '/detection/siem-search-expressions' },
-                        { text: 'Detection & alerting', link: '/detection/siem-detection-and-alerting' }
+                        { text: 'Detection & alerting', link: '/detection/siem-detection-and-alerting' },
+                        { text: 'Dashboards', link: '/detection/siem-dashboards' }
                     ]
                 },
                 {
@@ -296,7 +297,8 @@ export default withMermaid({
                 {
                     text: 'Host',
                     items: [
-                        { text: 'Host detection', link: '/detection/host-detection-basics' }
+                        { text: 'Host detection', link: '/detection/host-detection-basics' },
+                        { text: 'EDR basics', link: '/detection/edr-basics' }
                     ]
                 },
                 cliSidebar
