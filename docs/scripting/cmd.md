@@ -408,6 +408,31 @@ Maakt back-ups met Windows Server Backup.
 * **Windows Event Logs (`.evtx`):** `Get-WinEvent -LogName Security -MaxEvents 20` of `Get-WinEvent -Path .\Application.evtx` (leest `.evtx`-bestanden direct uit in PowerShell).
 :::
 
+### Persistence aanmaken (lab) {#cmd-persistence-lab}
+
+Testdata uit het lab *Persistence in Windows*. Drie manieren om een programma bij het opstarten of volgens schema te laten draaien. Voer ze alleen uit in een testomgeving.
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `reg add <sleutel>` | Maakt een registerwaarde aan. |
+| `/v <naam>` | `v` = **v**alue name: naam van de nieuwe waarde. |
+| `/d <data>` | `d` = **d**ata: de data van de waarde, hier het pad naar het programma. |
+| `sc create <naam>` | Maakt een service aan. |
+| `binPath=` | Pad naar de executable die de service draait (komt in de `ImagePath`-waarde van de service in het register). |
+| `start=auto` | De service start automatisch met Windows. Alternatieven: `demand` (handmatig) en `disabled`. |
+| `sc query <naam>` | Controleert of de service bestaat. |
+| `schtasks /create` | Maakt een geplande taak aan. |
+| `/tn` | `tn` = **t**ask **n**ame: naam van de taak. |
+| `/tr` | `tr` = **t**ask **r**un: pad van het programma dat de taak uitvoert. |
+| `/sc daily` | `sc` = **sc**hedule: het schema, hier dagelijks. |
+| `schtasks /query /tn <naam>` | Controleert of de taak bestaat. |
+
+<<< @/snippets/cmd/persistence-lab.bat#persist-registry{cmd}
+
+<<< @/snippets/cmd/persistence-lab.bat#persist-service{cmd}
+
+<<< @/snippets/cmd/persistence-lab.bat#persist-task{cmd}
+
 ### Triage commands {#cmd-triage}
 
 Snelle controles op een systeem zonder PowerShell.

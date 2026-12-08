@@ -298,7 +298,16 @@ export default withMermaid({
                     text: 'Host',
                     items: [
                         { text: 'Host detection', link: '/detection/host-detection-basics' },
-                        { text: 'EDR basics', link: '/detection/edr-basics' }
+                        { text: 'EDR basics', link: '/detection/edr-basics' },
+                        { text: 'Execution in Windows', link: '/detection/execution-in-windows' },
+                        { text: 'Persistence in Windows', link: '/detection/persistence-in-windows' }
+                    ]
+                },
+                {
+                    text: 'Phishing',
+                    items: [
+                        { text: 'Spearphishing link', link: '/detection/spearphishing-with-a-link' },
+                        { text: 'Spearphishing attachment', link: '/detection/spearphishing-with-an-attachment' }
                     ]
                 },
                 cliSidebar
