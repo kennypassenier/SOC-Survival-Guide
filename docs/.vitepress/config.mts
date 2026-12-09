@@ -282,14 +282,32 @@ export default withMermaid({
                     items: [
                         { text: 'SIEM basics', link: '/detection/siem-basics' },
                         { text: 'Search expressions', link: '/detection/siem-search-expressions' },
-                        { text: 'Detection & alerting', link: '/detection/siem-detection-and-alerting' }
+                        { text: 'Detection & alerting', link: '/detection/siem-detection-and-alerting' },
+                        { text: 'Dashboards', link: '/detection/siem-dashboards' }
                     ]
                 },
                 {
                     text: 'Network',
                     items: [
                         { text: 'Network detection', link: '/detection/network-detection-basics' },
-                        { text: 'Network observables', link: '/detection/network-observables' }
+                        { text: 'Network observables', link: '/detection/network-observables' },
+                        { text: 'Web activity logs', link: '/detection/web-activity-logs' }
+                    ]
+                },
+                {
+                    text: 'Host',
+                    items: [
+                        { text: 'Host detection', link: '/detection/host-detection-basics' },
+                        { text: 'EDR basics', link: '/detection/edr-basics' },
+                        { text: 'Execution in Windows', link: '/detection/execution-in-windows' },
+                        { text: 'Persistence in Windows', link: '/detection/persistence-in-windows' }
+                    ]
+                },
+                {
+                    text: 'Phishing',
+                    items: [
+                        { text: 'Spearphishing link', link: '/detection/spearphishing-with-a-link' },
+                        { text: 'Spearphishing attachment', link: '/detection/spearphishing-with-an-attachment' }
                     ]
                 },
                 cliSidebar

@@ -33,3 +33,14 @@ sudo systemctl restart wazuh-manager.service
 cd ~/Desktop
 sudo ./lab-flag.sh
 #endregion siem-rule
+
+#region edr-wazuh-ip
+# EDR Basics: IP-adres van de Wazuh-server opzoeken (alleen de regels met 10.)
+ip a | grep 10.
+#endregion edr-wazuh-ip
+
+#region dashboards-flag
+# SIEM Dashboards: scorescript van het lab, uit te voeren na het opslaan van het rapport als grademe.png
+cd ~/Desktop
+./lab-flag.sh
+#endregion dashboards-flag

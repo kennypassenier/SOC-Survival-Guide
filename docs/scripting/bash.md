@@ -702,6 +702,18 @@ Uitleg en de regel zelf: [SIEM Detection & Alerting](/detection/siem-detection-a
 
 <<< @/snippets/bash/soc-lab.sh#siem-rule{bash}
 
+### EDR Basics {#sh-edr-lab}
+
+Uitleg: [EDR Basics](/detection/edr-basics). `ip a | grep 10.` toont alleen de regels met `10.`, dus het IP-adres van de labserver. De rest van het lab gebeurt op Windows, zie [Invoke-AtomicTest](/scripting/powershell#ps-invoke-atomictest).
+
+<<< @/snippets/bash/soc-lab.sh#edr-wazuh-ip{bash}
+
+### SIEM Dashboards {#sh-siem-dashboards-lab}
+
+Uitleg: [SIEM Dashboards](/detection/siem-dashboards). Voorbereiding zoals bij [Windows Event Logs](#sh-wel-lab) (`ip a` op de Wazuh-server). `lab-flag.sh` is het scorescript van het lab.
+
+<<< @/snippets/bash/soc-lab.sh#dashboards-flag{bash}
+
 ## Scripting
 
 Begin elk script met een shebang (`#!/bin/bash`), zodat het met de juiste shell draait.

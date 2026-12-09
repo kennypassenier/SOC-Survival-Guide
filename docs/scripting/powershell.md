@@ -165,6 +165,31 @@ In [SIEM Search Expressions](/detection/siem-search-expressions) volgt daarna no
 
 <<< @/snippets/ps/event-logs.ps1#siem-search-windows{powershell}
 
+[SIEM Dashboards](/detection/siem-dashboards) gebruikt dezelfde voorbereiding: hosts-bestand en agent herstarten, zoals hierboven.
+
+### EDR Basics {#ps-edr-lab}
+
+Uitleg: [EDR Basics](/detection/edr-basics). De voorbereiding is dezelfde als hierboven (hosts-bestand en `ping wazuh`). Daarna volgen de configuratie van de Wazuh-agent, een herstart met [`Restart-Service`](#ps-new-service-start-service-stop-service) en een controle met [`Get-Service`](#ps-get-service).
+
+<<< @/snippets/ps/edr-lab.ps1#edr-agent-config{powershell}
+
+<<< @/snippets/ps/edr-lab.ps1#edr-agent-restart{powershell}
+
+### Invoke-AtomicTest {#ps-invoke-atomictest}
+
+Voert een atomic uit van Atomic Red Team: een script dat één ATT&CK-techniek nabootst, om te testen of je detecties afgaan. De cmdlet komt uit de module `Invoke-AtomicRedTeam`, die je eerst laadt met [`Import-Module`](#ps-import-module). Draai atomics alleen op een testsysteem.
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `<techniek>` | Alle atomics van een (sub)techniek, zoals `T1548.002` |
+| `<techniek>-<nummer>` | Eén atomic, zoals `T1548.002-3` |
+| `-ShowDetailsBrief` | Kort overzicht van de atomics |
+| `-ShowDetails` | Alle commando's, inclusief opruimcommando's |
+| `-CheckPrereqs` | Controleert of aan de vereisten voldaan is |
+| `-GetPrereqs` | Downloadt ontbrekende vereisten |
+
+<<< @/snippets/ps/edr-lab.ps1#edr-atomic{powershell}
+
 ### Processen en verbindingen uitgebreid {#ps-process-extended}
 
 | Parameter | Betekenis |
