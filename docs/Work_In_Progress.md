@@ -234,4 +234,166 @@ Als het commando's in CMD, PowerShell of BASH zijn, dan moet er uitgezocht worde
 
 Voor dat we deze skill effectief gaan aanpassen, wil ik dat je eerst zelf is kijkt wat er eventueel nog gemist is. 
 
+### Details
 
+Weird email
+feb 6 2024 18:30-18:40
+"no interaction with email"
+
+#### Test details
+
+1. What does TLS encryption primarily render unreadable to network monitoring solutions?
+IP addresses
+Application layer payload <>
+Transport layer headers 
+Network interface information
+Application layer payload
+
+2. Which of the following is NOT available for inspection and detection in network monitoring?
+Binary data <>
+Application protocol wrappers <potentially corrected> 
+Network protocol structure
+User-transferred content
+
+3. What distinguishes normal activity from potentially malicious activity at the Application Layer?
+Uniformity of packet sizes
+Frequency of packet retransmissions
+Compliance with protocol standards and expected behavior <corrected>
+Volume of network traffic <>
+
+4. What is the primary factor affecting network monitoring for high-speed and high-bandwidth links?
+Protocol comprehension
+Packet data access
+Link speed and throughput capacity
+Monitoring location <>
+
+5. What term is often used interchangeably with “observable"?
+TTP 
+IoC <>
+Threat Vector
+Vulnerability
+
+6. What is the primary purpose of de-fanging observables?
+To enhance the visibility of observables in network traffic.
+To standardize reporting.
+To prevent accidental interaction with potentially harmful infrastructure. <>
+To ensure data integrity.
+
+7. What does the term "adjudication" refer to?
+The process of transforming raw data into threat intelligence reports.
+Making a formal judgment about an observable. <>
+Analyzing network traffic patterns to identify anomalies.
+Monitoring and managing security incidents in real-time.
+
+8. What is one notable difference between domain names and IP addresses as observables? <>
+IP addresses can be more easily associated with specific malware campaigns.
+Domain names cannot be de-fanged.
+IP addresses can point to multiple domain names.
+Domain names are more commonly used for network adjudication.
+
+9. What is the purpose of breaking TLS connections at the web proxy in cybersecurity monitoring?
+To improve network latency
+To simplify network architecture
+To increase encryption strength
+To decrypt HTTPS traffic for inspection <>
+
+10. Which of the following sources of web activity telemetry would be the best choice for examining outbound connections to the target IP address or domain on port 80 (HTTP) or 443 (HTTPS)?
+Web Proxy Logs <>
+DNS Logs
+Firewall Logs
+EDR Logs
+
+11. Which of the following sources of web activity telemetry would be the best choice for analyzing network communication events on the client system for connections to the desired destination?
+Web Proxy Logs
+DNS Logs
+Firewall Logs <corrected>
+EDR Logs <>
+
+12. What is the purpose of SPF and DKIM in email security?
+To encrypt email attachments
+To verify the authenticity of the sender's domain <>
+To prevent users from opening suspicious emails
+To manage email routingng embedded malware. 
+A configuration file containing routing information.
+
+13. Which of the following correctly describes the structure of a URL?
+Protocol, Path, Top-Level Domain, Second-Level Domain, Subdomain, Query Parameters
+Top-Level Domain, Second-Level Domain, Subdomain, Protocol, Query Parameters, Path
+Subdomain, Second-Level Domain, Top-Level Domain, Query Parameters, Path, Protocol
+Protocol, Subdomain, Second-Level Domain, Top-Level Domain, Path, Query Parameters <>
+
+14. Which of the following correctly describes a carrier file?
+Software that takes advantage of a vulnerability in a system.
+An email that includes a malicious attachment.
+An otherwise legitimate document containi
+
+15. Which of the following is a common indication of a phishing email?
+Discrepancy between From and Reply-To headers. <>
+Discrepancy between Content-Type and Message-ID headers.
+Discrepancy between Return-Path and Received headers.
+Discrepancy between Date and Received headers.
+
+#### Practical Exercises
+
+##### Case 3
+
+Observable associated with AS 8455:
+- 178.237.33.50
+
+According to VirusTotal, what is the most malicious domain that RF083209.xls contacts?
+- dermolik.duckdns.org
+
+ In TheHive, open Case #2. If clicked, where does the malicious link send the victim? (Hint: domain name only).
+ - jobswipe.app.link
+
+How many web requests were made through the squid proxy?
+decoder.name = squid-accesslog + data.url exists
+- 58
+
+How many DNS requests were made?
+- ?
+
+###### All answers
+
+178.237.33.50
+dermolik.duckdns.org
+jobswipe.app.link
+58
+?
+
+### Execution in Windows (Host based monitoring)
+
+Wazuh machine: 10.111.7.169
+
+Filter op mspaint process: data.win.system.eventID:4688 and data.win.eventdata.newProcessName: *mspaint*
+
+Service manager: services.msc
+
+New task id within security event logs: data.win.system.eventID:4688 and data.win.eventdata.newProcessName: *taskmgr*
+
+reg add HKLM\Software\Microsoft\Windows\CurrentVersion\Run /v TestRegRun /d "C:\Windows\System32\notepad.exe"
+sc create NewService binPath="C:\windows\system32\notepad.exe" start=auto
+sc query NewService
+schtasks /create /tn "MyTestTask" /tr "C:\windows\system32\notepad.exe" /sc daily
+schtasks /query /tn "MyTestTask"
+
+Event ID 13 indicates a registry value was added or modified. Created by Sysmon monitoring service.
+- data.win.eventdata.image which program created the registry entry
+- data.win.eventdata.user is the user who created or modified the registry entry
+- data.win.eventdata.targetObject is the registry key that was added or modified
+- data.win.eventdata.details contains additional details about the registry change
+
+Event ID 7045 indicates a new service was installed. Created by Sysmon monitoring service.
+- data.win.eventdata.imagePath is the path to the executable of the newly installed service
+- data.win.eventdata.serviceName is the name of the newly installed service
+- data.win.eventdata.accountName is the account under which the service runs
+- data.win.eventdata.startType is the start type of the newly installed service
+
+Event ID 4698 indicates a new scheduled task was created. Created by Sysmon monitoring service.
+- data.win.eventdata.imagePath is the path to the executable of the scheduled task
+- data.win.eventdata.subjectUserName is the user who created the scheduled task
+- data.win.system.message is the message associated with the scheduled task creation event
+
+The actual program being executed as part of a task does not show as a separate field in event ID 4698. 
+If you want to find this, you have to expand the content of data.win.system.message and skim through the XML to 
+look for the full path withing the <Command></Command> tags.
