@@ -27,7 +27,7 @@ Access control bepaalt wie met welke rechten bij welke resource mag. Het is de b
 Voorbeeld uit het lab na het verplaatsen van een map naar `C:\`:
 
 ```text
-Leadership EC2AMAZ-...\Leaders:(OI)(CI)(M)          <- expliciet, meeverhuisd
+Leadership HOST01\Leaders:(OI)(CI)(M)          <- expliciet, meeverhuisd
            BUILTIN\Users:(I)(OI)(CI)(RX)            <- overgeërfd van C:\
            CREATOR OWNER:(I)(OI)(CI)(IO)(F)         <- maker krijgt Full op eigen bestanden
 ```
@@ -59,7 +59,7 @@ Overgeërfde rechten van de oude map gaan bij kopiëren en verplaatsen altijd ve
 
 - **Subject:** wie toegang vraagt (gebruiker, groep of computer), herkenbaar aan een **SID** (*Security Identifier*).
 - **Object:** waartoe toegang gevraagd wordt (bestand, map, ...).
-- **ACE** (*Access Control Entry*): koppelt één SID aan één machtiging, bijvoorbeeld "John: Allow Read".
+- **ACE** (*Access Control Entry*): koppelt één SID aan één machtiging, bijvoorbeeld "Bob: Allow Read".
 - **ACL** (*Access Control List*): de volledige lijst van ACE's op een object.
 
 Access control gebeurt **na** authenticatie: eerst wordt vastgesteld wie je bent, daarna wat je mag.
@@ -103,12 +103,12 @@ Daarnaast bestaan er 14 **geavanceerde machtigingen** (zoals *Traverse folder / 
 :::
 
 ::: tip Vermijd Deny
-Heeft John *Allow Modify* maar *Deny Read*, dan kan hij het bestand niet openen om het te wijzigen. Deny heeft vaak onverwachte gevolgen. Een recht gewoon niet toekennen is meestal beter.
+Heeft Bob *Allow Modify* maar *Deny Read*, dan kan hij het bestand niet openen om het te wijzigen. Deny heeft vaak onverwachte gevolgen. Een recht gewoon niet toekennen is meestal beter.
 :::
 
 ### Overerving
 
-ACE's op een bovenliggende map stromen door naar submappen en bestanden. Heeft John *Allow Read* op `C:\Documents`, dan heeft hij dat ook op alles wat eronder wordt aangemaakt. Zie de tabel [Kopiëren en verplaatsen](#kopieren-en-verplaatsen) voor wat er gebeurt bij het verhuizen van objecten.
+ACE's op een bovenliggende map stromen door naar submappen en bestanden. Heeft Bob *Allow Read* op `C:\Documents`, dan heeft hij dat ook op alles wat eronder wordt aangemaakt. Zie de tabel [Kopiëren en verplaatsen](#kopieren-en-verplaatsen) voor wat er gebeurt bij het verhuizen van objecten.
 
 - Een overgeërfde ACE (`(I)`) kan je niet rechtstreeks verwijderen. Schakel eerst overerving uit via **Advanced > Disable inheritance** en kies daarbij om de bestaande regels te **kopiëren** (`icacls <map> /inheritance:d`). Daarna worden ze expliciet en kan je ze verwijderen.
 - Bij uitschakelen moet je kiezen: de huidige regels kopiëren of met een lege ACL starten.

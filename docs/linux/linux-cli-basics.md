@@ -6,6 +6,10 @@ outline: [2, 3]
 
 Essentiële terminal-commando's voor navigatie, bestandsbeheer en systeeminspectie.
 
+::: info Voorbeeldnamen
+Gebruikersnamen, wachtwoorden en adressen in de voorbeelden zijn verzonnen (zoals `student`) of staan als placeholder tussen vierkante haken, zoals `[password]`. Vervang ze door je eigen waarden.
+:::
+
 ## Quick reference
 
 | Taak | Commando |
@@ -25,13 +29,13 @@ Essentiële terminal-commando's voor navigatie, bestandsbeheer en systeeminspect
 
 ### De prompt lezen {#prompt}
 
-`cybrary@linux:~/Desktop$`
+`student@linux:~/Desktop$`
 
 | Deel | Betekenis |
 | :--- | :--- |
-| `cybrary` | De gebruiker |
+| `student` | De gebruiker |
 | `@linux` | De hostnaam |
-| `:~/Desktop` | De huidige map; `~` is de homemap, hier `/home/cybrary` |
+| `:~/Desktop` | De huidige map; `~` is de homemap, hier `/home/student` |
 | `$` | Gewone gebruiker; `#` betekent root |
 
 Niet elke terminal toont dit. Controleer het met `whoami`, `hostname` en `pwd`.
@@ -39,8 +43,8 @@ Niet elke terminal toont dit. Controleer het met `whoami`, `hostname` en `pwd`.
 ### ls -l lezen {#ls-l}
 
 ```txt :no-line-numbers
-drwxr-xr-x 2 cybrary cybrary 4096 Jul 12 16:27 Desktop
--rw-rw-r-- 1 cybrary cybrary  123 Jun 27 19:30 unsorted
+drwxr-xr-x 2 student student 4096 Jul 12 16:27 Desktop
+-rw-rw-r-- 1 student student  123 Jun 27 19:30 unsorted
 ```
 
 | Deel | Betekenis |
@@ -48,7 +52,7 @@ drwxr-xr-x 2 cybrary cybrary 4096 Jul 12 16:27 Desktop
 | `d` of `-` | Map of bestand |
 | `rwx` `r-x` `r-x` | Rechten voor eigenaar, groep en alle anderen: read, write, execute; `-` is niet gezet |
 | `2` | Aantal links |
-| `cybrary cybrary` | Eigenaar en groep |
+| `student student` | Eigenaar en groep |
 | `4096` | Grootte in bytes |
 | `Jul 12 16:27` | Laatst gewijzigd |
 
@@ -57,7 +61,7 @@ Meer over rechten: [Linux File System](/linux/linux-file-system-basics) en [Acce
 ### id lezen {#id}
 
 ```txt :no-line-numbers
-uid=1001(cybrary) gid=1001(cybrary) groups=1001(cybrary),27(sudo)
+uid=1001(student) gid=1001(student) groups=1001(student),27(sudo)
 ```
 
 Gewone gebruikers beginnen bij UID 1000. Elke gebruiker heeft een groep met dezelfde naam. Lid van `sudo` betekent dat de gebruiker commando's als root mag uitvoeren.

@@ -18,6 +18,15 @@ Netwerkkennis is de basis van elke analyse: je kunt alleen afwijkend verkeer her
 | [BGP & het internet](/networking/bgp-and-the-internet) | Sessies, routekeuze, AS-opzoeking en RPKI, met animatie |
 | [Tunnels](/networking/tunnels-basics) | WireGuard, IPsec en VXLAN naast elkaar, met animatie |
 | [MTU & MSS](/networking/mtu-and-mss) | Path MTU Discovery en het zwarte gat, met animatie |
+| [Netwerk meten](/networking/network-measurement) | Tellers, `mtr`, `iperf3` en met `tc` vertraging en verlies veroorzaken |
+| [Frame](/networking/frame) | De PDU van layer 2: opbouw, MAC-adressen, VLAN-tag en wat een switch ermee doet |
+| [Packet](/networking/packet) | De PDU van layer 3: de IP-header, TTL, fragmentatie en IPv4 naast IPv6 |
+| [Segment](/networking/segment) | TCP-segment en UDP-datagram: poorten, flags, de 5-tuple |
+| [Encapsulation](/networking/encapsulation) | Hoe de lagen om elkaar heen zitten, ook bij tunnels en VPN |
+| [MAC address](/networking/mac-address) | Opbouw, OUI, randomized MAC en wat een MAC in een onderzoek zegt |
+| [Three-way handshake](/networking/three-way-handshake) | SYN, SYN-ACK, ACK: open, gesloten en gefilterde poorten, SYN-scan en SYN-flood |
+| [NAT & connection tracking](/networking/nat) | SNAT, DNAT en PAT, de conntrack-tabel en wat NAT betekent voor je logs |
+| [DNSSEC](/networking/dnssec) | Handtekeningen op DNS, de vertrouwensketen en `SERVFAIL` onderzoeken |
 
 ## Leerpad
 

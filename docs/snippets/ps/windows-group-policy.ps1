@@ -9,13 +9,13 @@ gpresult /Z
 #endregion gpo-gpresult
 
 #region gpo-import-module-new-adorganizationalunit-a
-# Voeg gebruiker 'cybrary' toe aan Domain Admins en verifieer
-Add-ADGroupMember -Identity "Domain Admins" -Members "cybrary"
+# Voeg gebruiker 'student' toe aan Domain Admins en verifieer
+Add-ADGroupMember -Identity "Domain Admins" -Members "student"
 Get-ADGroupMember -Identity "Domain Admins"
 
 # Maak een hoofd-OU en een geneste sub-OU aan voor gelaagde GPO-toepassing
-New-ADOrganizationalUnit -Name "Cybrary" -Path "DC=cybrary,DC=local"
-New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Cybrary,DC=cybrary,DC=local"
+New-ADOrganizationalUnit -Name "Company" -Path "DC=company,DC=example"
+New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Company,DC=company,DC=example"
 #endregion gpo-import-module-new-adorganizationalunit-a
 
 #region scenario-1-stap-1
@@ -25,8 +25,8 @@ gpupdate /force
 
 #region scenario-2-stap-1
 # Bouw een OU-hiërarchie met een geneste OU voor gelaagde GPO-toepassing
-New-ADOrganizationalUnit -Name "Cybrary" -Path "DC=cybrary,DC=local"
-New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Cybrary,DC=cybrary,DC=local"
+New-ADOrganizationalUnit -Name "Company" -Path "DC=company,DC=example"
+New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Company,DC=company,DC=example"
 #endregion scenario-2-stap-1
 
 #region gpo-lab-local
@@ -40,12 +40,12 @@ control
 
 #region gpo-lab-domain
 # Deel 2: de lab-server promoveren met het meegeleverde script
-cd C:\Users\cybrary\Desktop
+cd C:\Users\student\Desktop
 Import-Module .\Install-AD.ps1
-Invoke-ADInstaller -DomainName cybrary.local
+Invoke-ADInstaller -DomainName company.example
 
-# Na de herstart: cybrary toevoegen aan Domain Admins en controleren (daarna afmelden en opnieuw aanmelden)
-Add-ADGroupMember -Identity "Domain Admins" -Members "cybrary"
+# Na de herstart: student toevoegen aan Domain Admins en controleren (daarna afmelden en opnieuw aanmelden)
+Add-ADGroupMember -Identity "Domain Admins" -Members "student"
 Get-ADGroupMember -Identity "Domain Admins"
 
 # Na het wijzigen van de Default Domain Policy: toepassen en het RSoP-rapport bekijken
@@ -53,6 +53,6 @@ gpupdate /force
 gpresult /Z
 
 # Deel 3: OU-structuur voor gelaagde GPO's
-New-ADOrganizationalUnit -Name "Cybrary" -Path "DC=cybrary,DC=local"
-New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Cybrary,DC=cybrary,DC=local"
+New-ADOrganizationalUnit -Name "Company" -Path "DC=company,DC=example"
+New-ADOrganizationalUnit -Name "Engineering" -Path "OU=Company,DC=company,DC=example"
 #endregion gpo-lab-domain

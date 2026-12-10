@@ -38,7 +38,7 @@ eventvwr.msc
 #region service-lab-setup
 # Maak de map met spaties aan en kopieer de service-executable erheen
 mkdir "C:\Program Files\my service"
-copy C:\Users\cybrary\Desktop\WindowsService1.exe "C:\Program Files\my service"
+copy C:\Users\student\Desktop\WindowsService1.exe "C:\Program Files\my service"
 # Registreer de service zonder aanhalingstekens in het pad (kwetsbaar) en start hem
 New-Service -Name MyService -BinaryPathName "C:\Program Files\my service\WindowsService1.exe"
 Start-Service -Name MyService
@@ -46,7 +46,7 @@ Start-Service -Name MyService
 
 #region service-lab-hijack
 # Plaats een kwaadaardige executable op C:\Program.exe, waar Windows als eerste zoekt
-copy C:\Users\cybrary\Desktop\EvilWindowsService.exe C:\Program.exe
+copy C:\Users\student\Desktop\EvilWindowsService.exe C:\Program.exe
 # Herstart de service: Windows start nu C:\Program.exe in plaats van de echte service
 Stop-Service -Name MyService
 Start-Service -Name MyService

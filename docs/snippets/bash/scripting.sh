@@ -38,14 +38,14 @@ echo a{1..5}b
 #endregion script-loops-more
 
 #region script-array-index
-names=('John' 'Fred' 'Sally' 'Billy' 'Charlie')
+names=('Alice' 'Fred' 'Bob' 'Billy' 'Charlie')
 # Eerste en tweede item (de telling begint bij 0)
 echo ${names[0]}
 echo ${names[1]}
 # Doorlopen via de index
 for a in {0..4}; do echo ${names[$a]}; done
 # Een item toevoegen achteraan (index 5)
-names[5]='Sally'
+names[5]='Bob'
 echo ${names[@]}
 #endregion script-array-index
 
@@ -142,7 +142,7 @@ for a in {1..254}; do (ping -c 1 X.X.X.$a | grep "bytes from" &); done
 
 #region script-arrays
 # Maak een array
-names=('John' 'Fred' 'Sally' 'Billy' 'Charlie')
+names=('Alice' 'Fred' 'Bob' 'Billy' 'Charlie')
 # Alle items
 echo ${names[@]}
 # Alleen de indices (0 tot en met 4)

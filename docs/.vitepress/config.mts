@@ -134,9 +134,21 @@ export default withMermaid({
                     ]
                 },
                 {
+                    text: 'Core concepts',
+                    items: [
+                        { text: 'Frame', link: '/networking/frame' },
+                        { text: 'Packet', link: '/networking/packet' },
+                        { text: 'Segment', link: '/networking/segment' },
+                        { text: 'Encapsulation', link: '/networking/encapsulation' },
+                        { text: 'MAC address', link: '/networking/mac-address' },
+                        { text: 'Three-way handshake', link: '/networking/three-way-handshake' }
+                    ]
+                },
+                {
                     text: 'Network & infrastructure',
                     items: [
                         { text: 'IP addressing', link: '/networking/ip-addressing-basics' },
+                        { text: 'NAT & connection tracking', link: '/networking/nat' },
                         { text: 'Network devices', link: '/networking/network-device-basics' },
                         { text: 'VPN', link: '/networking/vpn-basics' },
                         { text: 'Troubleshooting', link: '/networking/network-troubleshooting-basics' }
@@ -146,7 +158,8 @@ export default withMermaid({
                     text: 'Services',
                     items: [
                         { text: 'DHCP', link: '/networking/dhcp-basics' },
-                        { text: 'DNS', link: '/networking/dns-basics' }
+                        { text: 'DNS', link: '/networking/dns-basics' },
+                        { text: 'DNSSEC', link: '/networking/dnssec' }
                     ]
                 },
                 {
@@ -162,7 +175,8 @@ export default withMermaid({
                     items: [
                         { text: 'Tunnels', link: '/networking/tunnels-basics' },
                         { text: 'MTU & MSS', link: '/networking/mtu-and-mss' },
-                        { text: 'Troubleshooting per layer', link: '/networking/troubleshooting-by-layer' }
+                        { text: 'Troubleshooting per layer', link: '/networking/troubleshooting-by-layer' },
+                        { text: 'Network measurement', link: '/networking/network-measurement' }
                     ]
                 },
                 cliSidebar
@@ -175,7 +189,8 @@ export default withMermaid({
                         { text: 'Overview', link: '/windows/' },
                         { text: 'CLI Basics', link: '/windows/windows-cli-basics' },
                         { text: 'File system', link: '/windows/windows-file-system-basics' },
-                        { text: 'Services', link: '/windows/windows-services' }
+                        { text: 'Services', link: '/windows/windows-services' },
+                        { text: 'Important files', link: '/windows/important-files' }
                     ]
                 },
                 {
@@ -194,7 +209,9 @@ export default withMermaid({
                     items: [
                         { text: 'Overview', link: '/linux/' },
                         { text: 'CLI Basics', link: '/linux/linux-cli-basics' },
-                        { text: 'File system', link: '/linux/linux-file-system-basics' }
+                        { text: 'File system', link: '/linux/linux-file-system-basics' },
+                        { text: 'Important files', link: '/linux/important-files' },
+                        { text: 'SSH keys & files', link: '/linux/ssh-keys' }
                     ]
                 },
                 cliSidebar
@@ -216,7 +233,8 @@ export default withMermaid({
                     text: 'Vulnerabilities',
                     items: [
                         { text: 'Vulnerability scanning', link: '/security/vulnerability-scanning-basics' },
-                        { text: 'Patching', link: '/security/patching-basics' }
+                        { text: 'Patching', link: '/security/patching-basics' },
+                        { text: 'Container security', link: '/security/container-security' }
                     ]
                 },
                 {
@@ -249,7 +267,8 @@ export default withMermaid({
                         { text: 'tcpdump & TShark', link: '/tools/packet-capture' },
                         { text: 'Nmap', link: '/tools/nmap-basics' },
                         { text: 'Snort', link: '/tools/snort-basics' },
-                        { text: 'OpenVAS', link: '/tools/openvas-basics' }
+                        { text: 'OpenVAS', link: '/tools/openvas-basics' },
+                        { text: 'Prometheus & Grafana', link: '/tools/prometheus-grafana' }
                     ]
                 },
                 cliSidebar
@@ -291,7 +310,10 @@ export default withMermaid({
                     items: [
                         { text: 'Network detection', link: '/detection/network-detection-basics' },
                         { text: 'Network observables', link: '/detection/network-observables' },
-                        { text: 'Web activity logs', link: '/detection/web-activity-logs' }
+                        { text: 'Web activity logs', link: '/detection/web-activity-logs' },
+                        { text: 'VPN & tunnel traffic', link: '/detection/vpn-traffic' },
+                        { text: 'C2 & beaconing', link: '/detection/c2-beaconing' },
+                        { text: 'IOC', link: '/detection/ioc' }
                     ]
                 },
                 {
@@ -300,7 +322,8 @@ export default withMermaid({
                         { text: 'Host detection', link: '/detection/host-detection-basics' },
                         { text: 'EDR basics', link: '/detection/edr-basics' },
                         { text: 'Execution in Windows', link: '/detection/execution-in-windows' },
-                        { text: 'Persistence in Windows', link: '/detection/persistence-in-windows' }
+                        { text: 'Persistence in Windows', link: '/detection/persistence-in-windows' },
+                        { text: 'Lateral movement', link: '/detection/lateral-movement' }
                     ]
                 },
                 {
@@ -320,7 +343,9 @@ export default withMermaid({
                         { text: 'Overview', link: '/guides/' },
                         { text: 'Network outage', link: '/guides/network-outage' },
                         { text: 'Service unreachable', link: '/guides/service-unreachable' },
-                        { text: 'VPN tunnel down', link: '/guides/vpn-tunnel' }
+                        { text: 'VPN tunnel down', link: '/guides/vpn-tunnel' },
+                        { text: 'SSH login fails', link: '/guides/ssh-login-fails' },
+                        { text: 'Explore an unknown network', link: '/guides/unknown-network' }
                     ]
                 },
                 {
@@ -328,13 +353,22 @@ export default withMermaid({
                     items: [
                         { text: 'Windows triage', link: '/guides/windows-triage' },
                         { text: 'Suspicious traffic', link: '/guides/pcap-analysis' },
-                        { text: 'Observable research', link: '/guides/observable-research' }
+                        { text: 'Observable research', link: '/guides/observable-research' },
+                        { text: 'SIEM or EDR alert', link: '/guides/siem-alert-triage' },
+                        { text: 'Login attempts', link: '/guides/login-attempts' },
+                        { text: 'New or changed account', link: '/guides/new-account' },
+                        { text: 'New service or task', link: '/guides/new-persistence' },
+                        { text: 'Suspicious process', link: '/guides/suspicious-process' },
+                        { text: 'Web activity of a host', link: '/guides/web-activity-hunt' },
+                        { text: 'Suspicious email', link: '/guides/phishing-mail' },
+                        { text: 'Unknown log file', link: '/guides/log-analysis' }
                     ]
                 },
                 {
                     text: 'Maintenance',
                     items: [
-                        { text: 'Patching', link: '/guides/patching' }
+                        { text: 'Patching', link: '/guides/patching' },
+                        { text: 'Unquoted service path', link: '/guides/unquoted-service-path' }
                     ]
                 },
                 cliSidebar

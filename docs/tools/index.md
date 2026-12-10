@@ -11,6 +11,7 @@ Tools voor netwerkanalyse en verkenning. Gebruik ze alleen op systemen waarvoor 
 | [Nmap](/tools/nmap-basics) | Host discovery en poortscanning | Inventariseren welke diensten bereikbaar zijn |
 | [Snort](/tools/snort-basics) | Netwerk-IDS met regels | Een capture op bekende aanvallen controleren, eigen regels testen |
 | [OpenVAS](/tools/openvas-basics) | Vulnerability scanner met webinterface | Systemen scannen en een kwetsbaarhedenrapport lezen |
+| [Prometheus & Grafana](/tools/prometheus-grafana) | Metrics verzamelen en tonen: node_exporter, PromQL, dashboards | Een baseline van een host of netwerk maken |
 
 ## Kiezen tussen de tools
 

@@ -27,7 +27,7 @@ Asymmetrische cryptografie gebruikt een key pair: een publieke sleutel die je de
 | Nadeel | Trager en minder efficiënt; niet geschikt voor lange sessies |
 | Levert ook | Authenticiteit en non-repudiation via handtekeningen |
 
-### Lab: een bericht voor Sally {#lab}
+### Lab: een bericht voor Bob {#lab}
 
 ::: code-group
 
@@ -39,7 +39,7 @@ Asymmetrische cryptografie gebruikt een key pair: een publieke sleutel die je de
 
 :::
 
-Cybrary versleutelt met `sallypublic.key`; Sally ontsleutelt met `sallyprivate.key`. Omgekeerd heeft Sally `cybrarypublic.key` nodig om iets voor Cybrary te versleutelen.
+Alice versleutelt met `bobpublic.key`; Bob ontsleutelt met `bobprivate.key`. Omgekeerd heeft Bob `alicepublic.key` nodig om iets voor Alice te versleutelen.
 
 ### Wat staat in een certificaat {#certificaat}
 

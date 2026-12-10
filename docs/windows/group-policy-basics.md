@@ -98,7 +98,7 @@ Met duizenden beschikbare instellingen regelt Group Policy onder meer:
 * Domein-GPO's maak je eerst en koppel (*link*) je daarna aan een site, domein of OU. Eén object kan meerdere GPO's hebben en één GPO kan aan meerdere objecten hangen.
 * In de GPMC: rechtsklik op een OU > **Create a GPO in this domain, and Link it here...**. Het tabblad **Linked Group Policy Objects** toont wat er gekoppeld is; standaard hangt alleen de *Default Domain Policy* aan het domein.
 * Child-OU's erven de GPO's van de bovenliggende OU.
-* Best practice: wat voor iedereen geldt, laat je via overerving naar beneden stromen (`Cybrary-All-Desktops`, `Cybrary-All-Users`, `Cybrary-All-Servers`). Granulaire GPO's op child-OU's zijn voor uitzonderingen.
+* Best practice: wat voor iedereen geldt, laat je via overerving naar beneden stromen (`Company-All-Desktops`, `Company-All-Users`, `Company-All-Servers`). Granulaire GPO's op child-OU's zijn voor uitzonderingen.
 * Geef een GPO een naam die zegt wat hij doet (`Disable-Windows-Update`), zodat andere beheerders weten wat ze kunnen verwachten.
 * Om domein-GPO's te bewerken heb je rechten nodig (in het lab: lid van **Domain Admins**, daarna opnieuw aanmelden). Is **Edit** grijs, meld dan af en opnieuw aan.
 
@@ -150,14 +150,14 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
 2. **Bouw een geneste OU-structuur met een algemene en een uitzonderings-GPO:**
 
    <<< @/snippets/ps/windows-group-policy.ps1#scenario-2-stap-1{powershell}
-   * **Bovenliggende OU (`Cybrary`):** Maak en koppel via *Create a GPO in this domain, and Link it here...* de GPO **`Cybrary-All-Desktops`**, en zet onder *Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update* de optie **Configure Automatic Updates** op **Enabled**.
+   * **Bovenliggende OU (`Company`):** Maak en koppel via *Create a GPO in this domain, and Link it here...* de GPO **`Company-All-Desktops`**, en zet onder *Computer Configuration → Policies → Administrative Templates → Windows Components → Windows Update* de optie **Configure Automatic Updates** op **Enabled**.
    * **Geneste sub-OU (`Engineering`):** Maak en koppel op de OU `Engineering` de GPO **`Disable-Windows-Update`** en zet **Configure Automatic Updates** op **Disabled**.
 3. **Simuleer en controleer de winnende GPO met Group Policy Modeling:**
    * Klik in de GPMC met rechts op **Group Policy Modeling → Group Policy Modeling Wizard**.
-   * Selecteer bij *Computer Information* de container van de sub-OU (`OU=Engineering,OU=Cybrary,DC=cybrary,DC=local`) en rond de wizard af.
+   * Selecteer bij *Computer Information* de container van de sub-OU (`OU=Engineering,OU=Company,DC=company,DC=example`) en rond de wizard af.
 
    ::: info Resultaat
-   In het *Group Policy Report* is **`Disable-Windows-Update`** de *Winning GPO* voor computers in `Engineering`, omdat een child-OU altijd voorrang heeft op een parent-OU (`Cybrary-All-Desktops`).
+   In het *Group Policy Report* is **`Disable-Windows-Update`** de *Winning GPO* voor computers in `Engineering`, omdat een child-OU altijd voorrang heeft op een parent-OU (`Company-All-Desktops`).
    :::
 
 ## References

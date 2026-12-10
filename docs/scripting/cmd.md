@@ -77,7 +77,7 @@ Toont de lijst met commando's die tijdens de huidige CMD-sessie zijn uitgevoerd.
 
 **Parameters & Omgevingsvariabelen**
 
-* `%HOMEPATH%`: Windows-omgevingsvariabele die verwijst naar het pad van de persoonlijke gebruikersmap (bijv. `\Users\cybrary`).
+* `%HOMEPATH%`: Windows-omgevingsvariabele die verwijst naar het pad van de persoonlijke gebruikersmap (bijv. `\Users\student`).
 
 <<< @/snippets/cmd/windows-cli-basics.bat#cli-cd{cmd}
 
@@ -147,7 +147,7 @@ Geeft de mappenstructuur van een pad visueel weer als boomdiagram.
 ### echo %PATH%, cd %HOMEPATH% & sysdm {#cmd-echo-path-cd-homepath-sysdm}
 
 * `echo %PATH%`: Toont alle mappen (gescheiden door puntkomma's `;`) waarin Windows automatisch zoekt naar uitvoerbare programma's en DLL's (gecombineerde Systeem- en Gebruikers-`PATH`).
-* `cd %HOMEPATH%`: Navigeert naar de persoonlijke home-directory van de ingelogde gebruiker (bijv. `\Users\cybrary`, vergelijkbaar met `cd ~` in Linux).
+* `cd %HOMEPATH%`: Navigeert naar de persoonlijke home-directory van de ingelogde gebruiker (bijv. `\Users\student`, vergelijkbaar met `cd ~` in Linux).
 * `sysdm` (of `sysdm.cpl`): Opent het venster *System Properties* om via *Advanced → Environment Variables* de gebruikers- en systeemomgevingsvariabelen (zoals `Path`) te beheren.
 
 <<< @/snippets/cmd/windows-file-system.bat#fs-echo-path-cd-homepath-sysdm{cmd}
@@ -263,8 +263,18 @@ Start Python-scripts en genereer key pairs.
 | :--- | :--- |
 | `python <script>` / `py <script>` | Voert een script uit. `py` is de launcher die de juiste Python-versie kiest. |
 | `ssh-keygen -t ed25519` | Genereert een modern Ed25519-key pair. `-t` kiest het sleuteltype. |
+| `ssh-keygen -t ed25519 -f <bestand> -C <commentaar>` | `-f` kiest de bestandsnaam, `-C` voegt commentaar toe. |
+| `ssh-keygen -R <host>` | Wist de opgeslagen host key van een server uit `known_hosts`. |
+| `ssh-add <bestand>` / `ssh-add -l` | Laadt een sleutel in de agent, of toont wat er geladen is. |
+| `ssh -i <bestand> <gebruiker>@<host>` | Inloggen met een bepaalde sleutel. |
+| `ssh -v <gebruiker>@<host>` | Toont elke stap van het inloggen. |
+| `icacls <bestand> /inheritance:r` en `/grant:r "<gebruiker>:(R)"` | Beperkt de rechten op een private key tot jezelf. |
 
 <<< @/snippets/cmd/processing.bat#script{cmd}
+
+<<< @/snippets/cmd/ssh.bat#cmd-ssh{cmd}
+
+Zie [SSH-sleutels & bestanden](/linux/ssh-keys).
 
 ## Permissies & Alternate Data Streams
 

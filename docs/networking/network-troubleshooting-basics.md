@@ -41,8 +41,8 @@ Met de [beslisboom per laag](/networking/troubleshooting-by-layer) beantwoord je
 | :--- | :--- | :--- |
 | `apk add` geeft *temporary error*, ping op IP werkt, op naam niet | Geen nameserver in `/etc/resolv.conf` | `echo "nameserver 192.168.1.5" > /etc/resolv.conf` |
 | Geen IP, `udhcpc` blijft *sending discover* | DHCP-server staat uit op pfSense | **Services > DHCP Server > LAN**: Enable, range, DNS en gateway |
-| `FILESERVER` niet gevonden, ook niet als FQDN | Geen A-record in de zone `clab.local` | A-record (en PTR) toevoegen op de DNS-server |
-| FQDN werkt, korte naam niet | Geen zoekdomein | `echo "search clab.local" >> /etc/resolv.conf` |
+| `FILESERVER` niet gevonden, ook niet als FQDN | Geen A-record in de zone `office.example` | A-record (en PTR) toevoegen op de DNS-server |
+| FQDN werkt, korte naam niet | Geen zoekdomein | `echo "search office.example" >> /etc/resolv.conf` |
 | Naam werkt, host over de VPN onbereikbaar | IPsec-tunnel *Disconnected* (SA verlopen) | **Status > IPsec > Connect P1 and P2s** |
 
 ### Labcommando's
@@ -145,7 +145,7 @@ Alle commando's uit het lab in volgorde staan bij [Network Troubleshooting Basic
 In het lab: **Services > DHCP Server > LAN**, *Enable DHCP server on LAN interface*, range 10.10.10.100 tot 10.10.10.110, DNS-server en gateway 10.10.10.1. Controleer daarna dat **Services > DNS Resolver** aanstaat.
 
 ::: info DNS resolver of DNS-server
-Een resolver doet DNS-opvragingen voor de lokale clients, maar host zelf geen zonebestanden. Een DNS-server met zones (zoals `clab.local`) bevat de A-, NS- en SOA-records van een domein.
+Een resolver doet DNS-opvragingen voor de lokale clients, maar host zelf geen zonebestanden. Een DNS-server met zones (zoals `office.example`) bevat de A-, NS- en SOA-records van een domein.
 :::
 
 ### Naamresolutie op een client

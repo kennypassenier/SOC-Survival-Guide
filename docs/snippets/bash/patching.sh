@@ -46,7 +46,7 @@ sudo docker pull mysql
 sudo docker images
 # Start een nieuwe container: --name = naam, --restart=always = herstart automatisch,
 # -e = omgevingsvariabele, -v = koppel hostmap aan containermap voor behoud van data, -d = op de achtergrond
-sudo docker run --name=mysql --restart=always -e MYSQL_ROOT_PASSWORD=cybrary -v /home/cybrary/mysql:/var/lib/mysql -d mysql
+sudo docker run --name=mysql --restart=always -e MYSQL_ROOT_PASSWORD=[password] -v /home/student/mysql:/var/lib/mysql -d mysql
 #endregion docker-replace
 #region docker-cleanup
 # Verwijder het oude image (rmi) met zijn versielabel en controleer de lijst

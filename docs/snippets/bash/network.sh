@@ -30,14 +30,14 @@ ping -c 4 google.com
 traceroute -n 8.8.8.8
 #endregion net-traceroute
 # Vraag DNS-records op; dig toont het volledige antwoord
-dig FILESERVER.clab.local
+dig FILESERVER.office.example
 # Eenvoudiger DNS-opzoeking
 nslookup google.com
 
 # Stel een interne DNS-server in (> overschrijft het bestand)
 echo "nameserver 192.168.1.5" > /etc/resolv.conf
-# Voeg een zoekdomein toe zodat je FILESERVER kunt typen in plaats van FILESERVER.clab.local
-echo "search clab.local" >> /etc/resolv.conf
+# Voeg een zoekdomein toe zodat je FILESERVER kunt typen in plaats van FILESERVER.office.example
+echo "search office.example" >> /etc/resolv.conf
 # Statische naam-naar-IP-koppeling, heeft voorrang op DNS
 echo "192.168.1.20 FILESERVER" >> /etc/hosts
 #endregion dns

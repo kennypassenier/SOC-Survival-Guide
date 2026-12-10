@@ -99,6 +99,27 @@ Het antwoord heeft vijf velden met `|` ertussen: origin-AS, prefix, land, RIR en
 
 Welke paden de verzamelpunten van RIPE NCC (RIS) nu naar een prefix kennen, toont de *looking glass* van RIPEstat. In de meting waren er 365 paden naar `1.1.1.0/24`, gezien vanaf 23 verzamelpunten; één daarvan was het kortst.
 
+## Een prefix en zijn origin controleren {#praktijk}
+
+RIPEstat geeft twee antwoorden die je bij een verdacht adres kunt gebruiken. De eerste toont de paden die de verzamelpunten van RIS kennen, de tweede toetst de origin tegen RPKI.
+
+<<< @/snippets/bash/bgp-lookup.sh#bgp-lg{bash}
+
+In de looking glass zijn `rrcs` de verzamelpunten, `peers` de buren daarvan en `as_path` het pad. In de meting kwamen alle 365 paden naar `1.1.1.0/24` uit bij AS 13335 als laatste AS. Verschillende origins voor hetzelfde prefix zijn een reden om verder te kijken.
+
+<<< @/snippets/bash/bgp-lookup.sh#bgp-rpki{bash}
+
+| Status | Betekenis |
+| :--- | :--- |
+| `valid` | Een ROA past: dit AS mag dit prefix aankondigen |
+| `invalid_asn` | Er is een ROA, maar voor een ander AS |
+| `invalid_length` | Het aangekondigde prefix is specifieker dan de ROA toestaat |
+| `unknown` | Er is geen ROA voor dit prefix (*NotFound*) |
+
+::: warning Een geldige origin is geen geldig pad
+RPKI toetst alleen wie het prefix aankondigt. Een route leak met een kloppende origin geeft toch `valid`. Een afwijkend `as_path` in de looking glass is dan het enige spoor.
+:::
+
 ## Commands
 
 De commando's met parameters staan in de referenties:
@@ -123,6 +144,7 @@ De commando's met parameters staan in de referenties:
   * [RFC 4271: BGP-4](https://datatracker.ietf.org/doc/html/rfc4271) en [RFC 8212: standaard-beleid voor eBGP](https://datatracker.ietf.org/doc/html/rfc8212).
   * [RFC 6480: RPKI](https://datatracker.ietf.org/doc/html/rfc6480), [RFC 6811: origin validation](https://datatracker.ietf.org/doc/html/rfc6811) en [RFC 7908: route leaks](https://datatracker.ietf.org/doc/html/rfc7908).
   * [RFC 5398](https://datatracker.ietf.org/doc/html/rfc5398) en [RFC 6996](https://datatracker.ietf.org/doc/html/rfc6996) voor documentatie- en private AS-nummers.
+* **RIPEstat:** [Data API](https://stat.ripe.net/docs/02.data-api/), [rpki-validation](https://stat.ripe.net/docs/02.data-api/rpki-validation.html) (parameters `resource` en `prefix`; statussen `valid`, `invalid_asn`, `invalid_length`, `unknown`) en [looking-glass](https://stat.ripe.net/docs/02.data-api/looking-glass.html).
 * **Meetgegevens:** FRR 10.3, Debian 13, gemeten op 26 november 2026.
 
 *[ASN]: Autonomous System Number: het nummer van een AS.

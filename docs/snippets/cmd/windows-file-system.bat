@@ -19,7 +19,7 @@ sysdm
 echo This is not a secret. > notasecret.txt
 
 :: Verberg tekst in een Alternate Data Stream genaamd 'secret' achter het bestand
-echo The password is MUSTARD1234 > notasecret.txt:secret
+echo The password is [example-text] > notasecret.txt:secret
 
 :: Controleer bestandsgrootte en reguliere inhoud (blijven ogenschijnlijk ongewijzigd)
 dir notasecret.txt
@@ -38,7 +38,7 @@ type C:\Windows\System32\drivers\etc\hosts
 :: Ga naar de home-map, maak een onschuldig bestand en schrijf een geheim in een verborgen stream (:secret)
 cd %HOMEPATH%
 echo This is not a secret. > notasecret.txt
-echo The password is MUSTARD1234 > notasecret.txt:secret
+echo The password is [example-text] > notasecret.txt:secret
 #endregion scenario-1-stap-1
 
 #region scenario-1-stap-2

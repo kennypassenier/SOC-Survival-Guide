@@ -11,7 +11,7 @@ De opbouw van Active Directory, het opzetten van een domein en het beheren van O
 | Niveau | Rol |
 | :--- | :--- |
 | **Forest** | Hoogste niveau en **security boundary**. Gedeeld schema, global catalog en configuratie |
-| **Tree** | Domeinen onder één DNS-naamruimte (`cybrary.it`, `eu.cybrary.it`) |
+| **Tree** | Domeinen onder één DNS-naamruimte (`company.example`, `eu.company.example`) |
 | **Domain** | Administratieve grens met eigen AD-database |
 | **OU** | Logische map voor users, groups en computers; GPO's koppelbaar |
 | **Container** | Standaardmap zoals *Users*; **geen** GPO's koppelbaar |
@@ -28,12 +28,12 @@ De opbouw van Active Directory, het opzetten van een domein en het beheren van O
 
 | ADUC-veld | PowerShell-parameter | Voorbeeld |
 | :--- | :--- | :--- |
-| First name | `-GivenName` | `Lex` |
-| Last name | `-Surname` | `Luthor` |
-| Full name | `-Name` | `Lex Luthor` |
-| User logon name | `-UserPrincipalName` | `lex.luthor@legionofdoom.local` |
-| User logon name (pre-Windows 2000) | `-SamAccountName` | `LEGIONOFDOOM\lex.luthor` |
-| *(locatie)* | `-Path` | `OU=Hall of Doom,DC=legionofdoom,DC=local` |
+| First name | `-GivenName` | `Alice` |
+| Last name | `-Surname` | `Example` |
+| Full name | `-Name` | `Alice Example` |
+| User logon name | `-UserPrincipalName` | `alice.example@company.example` |
+| User logon name (pre-Windows 2000) | `-SamAccountName` | `COMPANY\alice.example` |
+| *(locatie)* | `-Path` | `OU=Staff,DC=company,DC=example` |
 
 ### Labcommando's
 
@@ -61,10 +61,10 @@ GUI: `dsa.msc` opent **Active Directory Users and Computers** (ADUC). Zie [dsa.m
 
 ```mermaid
 flowchart TD
-    F["Forest<br/>security boundary"] --> D1["Domein: legionofdoom.local"]
+    F["Forest<br/>security boundary"] --> D1["Domein: company.example"]
     F --> D2["Extra domein of tree"]
     D1 --> DC["Domain Controllers"]
-    D1 --> OU1["OU: Hall of Doom"]
+    D1 --> OU1["OU: Staff"]
     OU1 --> U["Gebruikers"]
     OU1 --> G["Groepen"]
     OU1 --> C["Computers"]
@@ -78,7 +78,7 @@ flowchart TD
   * **Gedeelde onderdelen binnen een forest:** Alle domeinen in een forest delen hetzelfde **Schema** (de blauwdruk van alle mogelijke objecttypen en hun attributen), dezelfde **Global Catalog** en dezelfde **Configuration Container**.
 * **Domain (Administratieve grens):**
   * Een logische groepering binnen een forest die fungeert als **administratieve grens** (*administrative boundary*).
-  * Elk domein beheert zijn eigen AD-database, groepsbeleid (GPO's), wachtwoordbeleid en beveiligingsinstellingen. Meerdere domeinen binnen een forest vormen samen een boomstructuur onder een gedeelde DNS-naamruimte (bijv. `cybrary.it`, `eu.cybrary.it` en `sa.cybrary.it`).
+  * Elk domein beheert zijn eigen AD-database, groepsbeleid (GPO's), wachtwoordbeleid en beveiligingsinstellingen. Meerdere domeinen binnen een forest vormen samen een boomstructuur onder een gedeelde DNS-naamruimte (bijv. `company.example`, `eu.company.example` en `sa.company.example`).
 * **Organizational Units (OUs) vs. Standaard Containers:**
   * Een domein wordt onderverdeeld in **Organizational Units (OUs)** om de structuur van een organisatie (afdelingen, locaties, rollen) logisch weer te geven.
   * **Cruciaal verschil:** Standaard aangemaakte mappen in AD (zoals *Users* en *Computers*) zijn **Containers**, geen OU's. **Group Policy Objects (GPO's) kunnen niet rechtstreeks aan Containers worden gekoppeld**, maar wél aan **OUs**. Plaats nieuwe gebruikers en computers daarom altijd in zelf aangemaakte OU's.
@@ -115,17 +115,17 @@ flowchart LR
 
 * Elke Windows Server-versie kan gepromoveerd worden; gebruik bij voorkeur de nieuwste en voorzie genoeg CPU en geheugen.
 * Twee stappen: eerst de rol **AD DS** installeren (Server Manager > *Add Roles and Features*, of `Install-WindowsFeature`), daarna de server **promoveren** (melding *Promote this server to a domain controller*, of `Install-ADDSForest`).
-* Bij een nieuw forest geef je de **root domain name** (bijvoorbeeld `superfriends.local`) en een **DSRM-wachtwoord** op, nodig om AD te herstellen of te repareren.
+* Bij een nieuw forest geef je de **root domain name** (bijvoorbeeld `corp.example`) en een **DSRM-wachtwoord** op, nodig om AD te herstellen of te repareren.
 * De **NetBIOS-naam** wordt automatisch afgeleid (`SUPERFRIENDS`) en is maximaal 15 tekens. Houd daar rekening mee bij het kiezen van de domeinnaam.
 * Standaardpaden: database en logs in `C:\Windows\NTDS`, SYSVOL in `C:\Windows\SYSVOL`.
 * Na de installatie herstart de server; een nieuwe DC kan tot 5 minuten nodig hebben.
 
 ### Distinguished Name
 
-Een **DN** beschrijft de plaats van een object in de directory, van specifiek naar algemeen: `OU=Hall of Doom,DC=legionofdoom,DC=local`. `Get-ADDomain` toont de DN van het domein (`DC=legionofdoom,DC=local`). Spaties in OU-namen zijn toegestaan.
+Een **DN** beschrijft de plaats van een object in de directory, van specifiek naar algemeen: `OU=Staff,DC=company,DC=example`. `Get-ADDomain` toont de DN van het domein (`DC=company,DC=example`). Spaties in OU-namen zijn toegestaan.
 
 ::: info Kleine fout in de cursus
-De laatste stap laat je `C:\Users\cybrary\Desktop` typen om naar het bureaublad te gaan. Dat werkt pas met `cd` ervoor: `cd C:\Users\cybrary\Desktop`.
+De laatste stap laat je `C:\Users\student\Desktop` typen om naar het bureaublad te gaan. Dat werkt pas met `cd` ervoor: `cd C:\Users\student\Desktop`.
 :::
 
 ## SOC use
@@ -149,7 +149,7 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 ## Scenarios
 
 ### Scenario 1: Een Nieuw AD Forest & Domain Controller Opzetten via PowerShell
-Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdoom.local`) inclusief DNS op een schone Windows Server:
+Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`company.example`) inclusief DNS op een schone Windows Server:
 
 1. **Installeer de AD DS-rol en beheertools:**
 
@@ -165,7 +165,7 @@ Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`legionofdo
 3. **Verifieer na herstart de domeinconfiguratie:**
 
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-3{powershell}
-   * Controleer de `DistinguishedName` (`DC=legionofdoom,DC=local`) en controleer of de DNS- en AD-services draaien.
+   * Controleer de `DistinguishedName` (`DC=company,DC=example`) en controleer of de DNS- en AD-services draaien.
 
 ### Scenario 2: OU's, Gebruikers en Security Groups Inrichten (PowerShell vs. ADUC GUI)
 Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveiligingsgroepen:
@@ -174,7 +174,7 @@ Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveili
 
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-2-stap-1{powershell}
 2. **Via Active Directory Users and Computers (`dsa.msc`):**
-   * Start `dsa.msc`, klik met rechts op het domein (`superfriends.local`) → **New → Organizational Unit** (`Hall of Justice`).
+   * Start `dsa.msc`, klik met rechts op het domein (`corp.example`) → **New → Organizational Unit** (`Hall of Justice`).
    * Klik met rechts op de OU `Hall of Justice` → **New → User** (`bruce.wayne`) en stel het wachtwoord in.
    * Klik met rechts op de OU `Hall of Justice` → **New → Group** (`Heroes`, Scope: *Global*, Type: *Security*), open de eigenschappen van de groep en voeg `Bruce Wayne` toe op het tabblad **Members**.
 

@@ -8,6 +8,8 @@ Linux draait de meeste servers, firewalls en security-appliances. Deze sectie be
 | :--- | :--- | :--- |
 | [Linux CLI Basics](/linux/linux-cli-basics) | Navigatie, bestandsbeheer, pagers en redirection | Dagelijks werken in de shell |
 | [Linux File System](/linux/linux-file-system-basics) | Mappenstructuur (FHS), gebruikers, rechten en schijven | Weten waar logs en configuratie staan |
+| [Belangrijke bestanden](/linux/important-files) | Per onderwerp welk bestand waarvoor dient en hoe je het aanpast: netwerk, SSH, gebruikers, logs, persistence | Snel opzoeken waar iets ingesteld staat |
+| [SSH-sleutels & bestanden](/linux/ssh-keys) | Sleutelpaar, `authorized_keys`, `known_hosts`, `config` en `sshd_config` | Inloggen met sleutels en een SSH-fout oplossen |
 
 ## Belangrijke locaties
 

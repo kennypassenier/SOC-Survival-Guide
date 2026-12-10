@@ -10,7 +10,7 @@ id
 sudo ls /root
 
 # Wissel naar een ander account met een volledige login-shell (-); sluit af met exit
-su - sally
+su - bob
 #endregion sudo
 
 #region users

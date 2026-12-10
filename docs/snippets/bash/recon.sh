@@ -39,7 +39,7 @@ sudo tshark -i eth0 -Y "http or dns"
 
 #region smb
 # -L: toon de shares van de server, -U: gebruikersnaam
-smbclient -L FILESERVER -U cybrary
+smbclient -L FILESERVER -U student
 
 # Onversleutelde sessies, alleen voor een lab: wachtwoorden zijn op het netwerk mee te lezen
 ftp fileserver

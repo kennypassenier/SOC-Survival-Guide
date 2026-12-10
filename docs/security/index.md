@@ -18,6 +18,7 @@ De concepten achter detectie en verdediging. Elke pagina combineert theorie met 
 | :--- | :--- |
 | [Vulnerability Scanning](/security/vulnerability-scanning-basics) | Risico, CVE en CVSS, soorten kwetsbaarheden |
 | [Patching](/security/patching-basics) | Windows, apt en Docker patchen, change control |
+| [Container security](/security/container-security) | Risico's van Docker, onderzoek van een container en een checklist om veilig te draaien |
 
 ## Basis
 

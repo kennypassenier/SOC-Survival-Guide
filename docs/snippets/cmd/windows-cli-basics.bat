@@ -4,7 +4,7 @@ cmd
 #endregion cli-cmd
 
 #region cli-whoami
-:: Toon de huidige gebruikerscontext (bijv. EC2AMAZ-MVQDHPB\cybrary)
+:: Toon de huidige gebruikerscontext (bijv. HOST01\student)
 whoami
 #endregion cli-whoami
 
@@ -14,7 +14,7 @@ help dir
 #endregion cli-help
 
 #region cli-cd
-:: Navigeer naar de home-directory van de ingelogde gebruiker (C:\Users\cybrary)
+:: Navigeer naar de home-directory van de ingelogde gebruiker (C:\Users\student)
 cd %HOMEPATH%
 #endregion cli-cd
 
@@ -196,5 +196,5 @@ netstat -ant
 #region scenario-2-stap-4
 :: Netwerkconfiguratie en een ping sweep om actieve hosts te vinden
 ipconfig
-for /L %a in (1,1,255) do @ping -n 1 -w 10 10.91.17.%a > nul && echo 10.91.17.%a is up!
+for /L %a in (1,1,255) do @ping -n 1 -w 10 10.10.10.%a > nul && echo 10.10.10.%a is up!
 #endregion scenario-2-stap-4

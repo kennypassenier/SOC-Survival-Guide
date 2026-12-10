@@ -376,10 +376,28 @@ Vang met `tcpdump -w` en lees daarna zo vaak je wilt met `tcpdump -r` of `tshark
 | `tracepath -n <adres>` | Toont de pad-MTU per hop. |
 | `mtr -n -r -c <n>` | Pad en verlies per hop als rapport. |
 | `iperf3 -s` / `iperf3 -c <adres>` | Doorvoer meten met een server en een client. |
+| `iperf3 -s -1 -D` | Server voor één client (`-1`) en op de achtergrond (`-D`). |
+| `iperf3 -c <adres> -t <s> -R` | Duur in seconden; `-R` laat de server sturen. |
+| `iperf3 -c <adres> -u -b <snelheid>` | UDP met een vaste snelheid; verlies en jitter lees je bij de ontvanger. |
+| `iperf3 --get-server-output` | Toont ook het rapport van de server. |
+| `ip -s link show <interface>` | Tellers per interface: bytes, pakketten, fouten, drops. |
+| `tc qdisc add dev <interface> root tbf rate <snelheid> burst <bits> latency <ms>` | Begrenst wat deze host verstuurt; `burst` moet minstens één frame (1514 bytes) bevatten. |
+| `tc qdisc add\|change dev <interface> root netem delay <ms> [<jitter>] \| loss <procent>` | Voegt vertraging, jitter of verlies toe aan wat deze host verstuurt. |
+| `tc -s qdisc show dev <interface>` / `tc qdisc del dev <interface> root` | Toont de wachtrij met tellers, of verwijdert hem. |
 
 <<< @/snippets/bash/netdiag.sh#netdiag-mtu{bash}
 
 <<< @/snippets/bash/netdiag.sh#netdiag-perf{bash}
+
+<<< @/snippets/bash/netmeasure.sh#nm-counters{bash}
+
+<<< @/snippets/bash/netmeasure.sh#nm-iperf{bash}
+
+<<< @/snippets/bash/netmeasure.sh#nm-tbf{bash}
+
+<<< @/snippets/bash/netmeasure.sh#nm-netem{bash}
+
+Zie [Netwerk meten](/networking/network-measurement) voor de uitleg.
 
 ### nftables {#sh-nft}
 
@@ -404,6 +422,38 @@ Vang met `tcpdump -w` en lees daarna zo vaak je wilt met `tcpdump -r` of `tshark
 <<< @/snippets/bash/netdiag.sh#netdiag-tunnels{bash}
 
 <<< @/snippets/bash/netdiag.sh#netdiag-frr{bash}
+
+### Monitoring (Prometheus & Grafana) {#sh-monitoring}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `curl -s http://<host>:9100/metrics` | De metrics van een node_exporter (poort 9100). |
+| `curl -s http://<host>:9090/api/v1/targets` | Welke targets Prometheus ophaalt en hun status. |
+| `curl -s 'http://<host>:9090/api/v1/query?query=<query>'` | Een PromQL-query via de API, bijvoorbeeld `up`. |
+| `promtool check config <bestand>` | Controleert `prometheus.yml` voor een herstart. |
+| `curl -s http://<host>:3000/api/health` | Gezondheidscheck van Grafana (poort 3000). |
+
+<<< @/snippets/bash/monitoring.sh#mon-exporter{bash}
+
+<<< @/snippets/bash/monitoring.sh#mon-prometheus{bash}
+
+<<< @/snippets/bash/monitoring.sh#mon-grafana{bash}
+
+Zie [Prometheus & Grafana](/tools/prometheus-grafana).
+
+### Prefix en origin opzoeken (RIPEstat) {#sh-bgp-lookup}
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `wget -q --no-hsts -O <bestand> '<url>'` | Haalt de JSON van RIPEstat op: `-q` stil, `--no-hsts` zonder HSTS-bestand, `-O` uitvoerbestand (`-` is het scherm). |
+| `.../data/looking-glass/data.json?resource=<prefix>` | De paden die RIS-verzamelpunten kennen. |
+| `.../data/rpki-validation/data.json?resource=<AS>&prefix=<prefix>` | Toetst de origin tegen RPKI. |
+
+<<< @/snippets/bash/bgp-lookup.sh#bgp-lg{bash}
+
+<<< @/snippets/bash/bgp-lookup.sh#bgp-rpki{bash}
+
+Zie [BGP & het echte internet](/networking/bgp-and-the-internet#praktijk).
 
 ## Recon & packet capture
 
@@ -449,6 +499,42 @@ Het volledige lab uit [Nmap](/tools/nmap-basics) in volgorde:
 Onversleutelde protocollen: gebruik ze alleen in een lab.
 
 <<< @/snippets/bash/recon.sh#smb{bash}
+
+### SSH {#sh-ssh}
+
+Inloggen met sleutels en de bestanden eromheen. Uitleg staat op [SSH-sleutels & bestanden](/linux/ssh-keys).
+
+| Parameter | Betekenis |
+| :--- | :--- |
+| `ssh-keygen -t ed25519 -f <bestand> -C <commentaar>` | Maakt een sleutelpaar: `-t` type, `-f` bestandsnaam, `-C` commentaar. Er ontstaan `<bestand>` (privé) en `<bestand>.pub`. |
+| `ssh-copy-id -i <bestand>.pub <gebruiker>@<host>` | Zet de public key in `~/.ssh/authorized_keys` op de server. |
+| `ssh -i <bestand> <gebruiker>@<host>` | Inloggen met een bepaalde sleutel. |
+| `ssh <naam>` | Inloggen met een korte naam uit `~/.ssh/config`. |
+| `ssh -v <host>` | Toont elke stap: welke sleutels worden aangeboden en waarom de server weigert. |
+| `ssh -G <naam>` | Toont de instellingen die ssh echt gebruikt na config en standaardwaarden. |
+| `ssh-add <bestand>` / `ssh-add -l` | Laadt een sleutel in de agent, of toont wat er geladen is. |
+| `ssh-keygen -R <host>` | Wist de opgeslagen host key van een server uit `known_hosts` (bewaart een back-up als `known_hosts.old`). |
+| `ssh-keygen -F <host>` | Zoekt of er een regel voor een host in `known_hosts` staat. |
+| `ssh-keyscan -t ed25519 <host>` | Haalt de host key op die de server nu aanbiedt. |
+| `ssh-keygen -lf <bestand>` | Toont de fingerprint van een sleutelbestand (met `-` als bestand leest hij van stdin). |
+| `ssh-keygen -y -f <bestand>` | Leidt de public key af van een private key. |
+| `sshd -t` | Controleert de configuratie van de SSH-server. |
+
+<<< @/snippets/bash/ssh.sh#ssh-keygen{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-copy{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-login{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-agent{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-hostkey{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-perms{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-debug{bash}
+
+<<< @/snippets/bash/ssh.sh#ssh-server{bash}
 
 ### openssl {#sh-openssl}
 
@@ -704,7 +790,7 @@ Uitleg en de regel zelf: [SIEM Detection & Alerting](/detection/siem-detection-a
 
 ### EDR Basics {#sh-edr-lab}
 
-Uitleg: [EDR Basics](/detection/edr-basics). `ip a | grep 10.` toont alleen de regels met `10.`, dus het IP-adres van de labserver. De rest van het lab gebeurt op Windows, zie [Invoke-AtomicTest](/scripting/powershell#ps-invoke-atomictest).
+Uitleg: [EDR Basics](/detection/edr-basics). `ip a | grep 10.` toont alleen de regels met `10.`, dus het IP-adres van de [host-alias]. De rest van het lab gebeurt op Windows, zie [Invoke-AtomicTest](/scripting/powershell#ps-invoke-atomictest).
 
 <<< @/snippets/bash/soc-lab.sh#edr-wazuh-ip{bash}
 

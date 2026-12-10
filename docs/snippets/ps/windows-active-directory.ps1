@@ -5,17 +5,17 @@ Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 
 #region ad-install-addsforest
 # Maak een nieuw AD-forest en root-domein aan en promoveer de server tot Domain Controller
-Install-ADDSForest -DomainName "legionofdoom.local" -CreateDnsDelegation:$false -DatabasePath "C:\Windows\NTDS" -DomainMode "7" -DomainNetbiosName "LEGIONOFDOOM" -ForestMode "7" -InstallDns:$true -LogPath "C:\Windows\NTDS" -NoRebootOnCompletion:$False -SysvolPath "C:\Windows\SYSVOL" -Force:$true
+Install-ADDSForest -DomainName "company.example" -CreateDnsDelegation:$false -DatabasePath "C:\Windows\NTDS" -DomainMode "7" -DomainNetbiosName "LEGIONOFDOOM" -ForestMode "7" -InstallDns:$true -LogPath "C:\Windows\NTDS" -NoRebootOnCompletion:$False -SysvolPath "C:\Windows\SYSVOL" -Force:$true
 #endregion ad-install-addsforest
 
 #region ad-get-addomain
-# Bekijk de domeininformatie en de Distinguished Name (bijv. DC=legionofdoom,DC=local)
+# Bekijk de domeininformatie en de Distinguished Name (bijv. DC=company,DC=example)
 Get-ADDomain
 #endregion ad-get-addomain
 
 #region ad-new-adorganizationalunit-get-adorganizat
 # Maak een nieuwe Organizational Unit aan
-New-ADOrganizationalUnit -Name "Hall of Doom" -Path "DC=legionofdoom,DC=local"
+New-ADOrganizationalUnit -Name "Staff" -Path "DC=company,DC=example"
 
 # Controleer alle aangemaakte OU's in tabelformaat
 Get-ADOrganizationalUnit -Filter ' Name -like "*" ' | Format-Table Name
@@ -23,24 +23,24 @@ Get-ADOrganizationalUnit -Filter ' Name -like "*" ' | Format-Table Name
 
 #region ad-new-aduser-get-aduser
 # Maak een nieuw actief AD-gebruikersaccount aan in een specifieke OU
-New-ADUser -Name "Lex Luthor" -DisplayName "Lex Luthor" -GivenName "Lex" -Surname "Luthor" -SamAccountName "lex.luthor" -UserPrincipalName "lex.luthor@legionofdoom.local" -Path "OU=Hall of Doom,DC=legionofdoom,DC=local" -AccountPassword (Read-Host -AsSecureString "Input Password") -Enabled:$true
+New-ADUser -Name "Alice Example" -DisplayName "Alice Example" -GivenName "Alice" -Surname "Example" -SamAccountName "alice.example" -UserPrincipalName "alice.example@company.example" -Path "OU=Staff,DC=company,DC=example" -AccountPassword (Read-Host -AsSecureString "Input Password") -Enabled:$true
 
 # Zoek een gebruiker op naam
-Get-ADUser -Filter ' Name -like "Lex*" '
+Get-ADUser -Filter ' Name -like "Alice*" '
 #endregion ad-new-aduser-get-aduser
 
 #region ad-new-adgroup-get-adgroup-add-adgroupmembe
 # Maak een nieuwe Global Security Group aan binnen een OU
-New-ADGroup -Name "Villains" -SamAccountName "Villains" -GroupCategory Security -GroupScope Global -DisplayName "Villains" -Path "OU=Hall of Doom,DC=legionofdoom,DC=local"
+New-ADGroup -Name "Staff-All" -SamAccountName "Staff-All" -GroupCategory Security -GroupScope Global -DisplayName "Staff-All" -Path "OU=Staff,DC=company,DC=example"
 
 # Controleer of de groep bestaat
-Get-ADGroup -Filter ' Name -like "Villains" '
+Get-ADGroup -Filter ' Name -like "Staff-All" '
 
-# Voeg gebruiker 'lex.luthor' toe aan de groep 'Villains'
-Add-ADGroupMember -Identity "Villains" -Members lex.luthor
+# Voeg gebruiker 'alice.example' toe aan de groep 'Staff-All'
+Add-ADGroupMember -Identity "Staff-All" -Members alice.example
 
-# Controleer alle leden van de groep 'Villains'
-Get-ADGroupMember -Identity "Villains"
+# Controleer alle leden van de groep 'Staff-All'
+Get-ADGroupMember -Identity "Staff-All"
 #endregion ad-new-adgroup-get-adgroup-add-adgroupmembe
 
 #region scenario-1-stap-1
@@ -50,7 +50,7 @@ Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
 
 #region scenario-1-stap-2
 # Promoveer de server tot eerste domain controller van een nieuw forest, inclusief DNS
-Install-ADDSForest -DomainName "legionofdoom.local" -CreateDnsDelegation:$false -DatabasePath "C:\Windows\NTDS" -DomainMode "7" -DomainNetbiosName "LEGIONOFDOOM" -ForestMode "7" -InstallDns:$true -LogPath "C:\Windows\NTDS" -NoRebootOnCompletion:$False -SysvolPath "C:\Windows\SYSVOL" -Force:$true
+Install-ADDSForest -DomainName "company.example" -CreateDnsDelegation:$false -DatabasePath "C:\Windows\NTDS" -DomainMode "7" -DomainNetbiosName "LEGIONOFDOOM" -ForestMode "7" -InstallDns:$true -LogPath "C:\Windows\NTDS" -NoRebootOnCompletion:$False -SysvolPath "C:\Windows\SYSVOL" -Force:$true
 #endregion scenario-1-stap-2
 
 #region scenario-1-stap-3
@@ -60,15 +60,15 @@ Get-ADDomain
 
 #region scenario-2-stap-1
 # 1. Maak de Organizational Unit aan
-New-ADOrganizationalUnit -Name "Hall of Doom" -Path "DC=legionofdoom,DC=local"
+New-ADOrganizationalUnit -Name "Staff" -Path "DC=company,DC=example"
 
 # 2. Maak het actieve gebruikersaccount aan in de nieuwe OU
-New-ADUser -Name "Lex Luthor" -DisplayName "Lex Luthor" -GivenName "Lex" -Surname "Luthor" -SamAccountName "lex.luthor" -UserPrincipalName "lex.luthor@legionofdoom.local" -Path "OU=Hall of Doom,DC=legionofdoom,DC=local" -AccountPassword (Read-Host -AsSecureString "Input Password") -Enabled:$true
+New-ADUser -Name "Alice Example" -DisplayName "Alice Example" -GivenName "Alice" -Surname "Example" -SamAccountName "alice.example" -UserPrincipalName "alice.example@company.example" -Path "OU=Staff,DC=company,DC=example" -AccountPassword (Read-Host -AsSecureString "Input Password") -Enabled:$true
 
 # 3. Maak een Global Security Group aan en voeg de gebruiker toe
-New-ADGroup -Name "Villains" -SamAccountName "Villains" -GroupCategory Security -GroupScope Global -DisplayName "Villains" -Path "OU=Hall of Doom,DC=legionofdoom,DC=local"
-Add-ADGroupMember -Identity "Villains" -Members lex.luthor
+New-ADGroup -Name "Staff-All" -SamAccountName "Staff-All" -GroupCategory Security -GroupScope Global -DisplayName "Staff-All" -Path "OU=Staff,DC=company,DC=example"
+Add-ADGroupMember -Identity "Staff-All" -Members alice.example
 
 # 4. Verifieer het resultaat
-Get-ADGroupMember -Identity "Villains"
+Get-ADGroupMember -Identity "Staff-All"
 #endregion scenario-2-stap-1

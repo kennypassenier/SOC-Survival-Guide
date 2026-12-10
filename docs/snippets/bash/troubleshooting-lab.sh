@@ -35,17 +35,17 @@ ping -c 4 google.com
 
 #region ts-names
 # Deel 3 (Linux-A): shares opvragen faalt, dus naamresolutie testen
-smbclient -L FILESERVER -U cybrary
+smbclient -L FILESERVER -U student
 ping -c 4 FILESERVER
 
 # Na het toevoegen van het A-record op de DNS-server
-ping -c 4 FILESERVER.clab.local
+ping -c 4 FILESERVER.office.example
 
 # Zoekdomein toevoegen (>> voegt toe) zodat de korte naam werkt
-echo "search clab.local" >> /etc/resolv.conf
+echo "search office.example" >> /etc/resolv.conf
 cat /etc/resolv.conf
 ping -c 4 FILESERVER
-smbclient -L FILESERVER -U cybrary
+smbclient -L FILESERVER -U student
 
 # Deel 4 (Linux-B): naam lokaal vastleggen in /etc/hosts in plaats van DNS over de VPN
 ping -c 4 FILESERVER

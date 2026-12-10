@@ -25,6 +25,9 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | [Network Detection Basics](/detection/network-detection-basics) | Detectie per laag, visibility, sensorpositie en encryptie |
 | [Network Observables](/detection/network-observables) | IOC's, IP's en domeinen beoordelen, VirusTotal, TLP, PAP en de Pyramid of Pain |
 | [Web Activity Logs](/detection/web-activity-logs) | Proxy-, DNS-, firewall-, IDS- en EDR-logs, het Squid-logformat en een dreigingsgroep opsporen in Wazuh |
+| [VPN & tunnelverkeer](/detection/vpn-traffic) | Poorten, protocollen en filters waarmee je WireGuard, IPsec, OpenVPN en andere tunnels herkent |
+| [C2 & beaconing](/detection/c2-beaconing) | Regelmatig terugkerend verkeer naar een aanvaller herkennen en onderzoeken |
+| [IOC](/detection/ioc) | Wat een Indicator of Compromise is, de soorten, de levensduur en hoe je er een verwerkt |
 
 ## Host
 
@@ -34,6 +37,7 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | [EDR Basics](/detection/edr-basics) | EDR, XDR en MDR, de Wazuh-componenten, een agent koppelen en een aanval simuleren met Atomic Red Team |
 | [Execution in Windows](/detection/execution-in-windows) | Executable, proces en DLL, de procesboom, Event ID 4688, Process Explorer en een proces zoeken in Wazuh |
 | [Persistence in Windows](/detection/persistence-in-windows) | Run-sleutels, services en geplande taken, met Sysmon 13, 7045 en 4698 in Wazuh |
+| [Lateral movement](/detection/lateral-movement) | Zijwaarts bewegen met RDP, SMB, WinRM en PsExec: de events en patronen op de doelhost |
 
 ## Phishing
 
@@ -57,6 +61,11 @@ Logs lezen, doorzoeken en omzetten in detecties: van een tekstlog op de commandl
 | Hoe herken ik een phishingmail in de headers? | [Headers die je leest](/detection/spearphishing-with-a-link#headers-die-je-leest) |
 | Welk Event ID toont een nieuwe service of geplande taak? | [Event IDs](/detection/persistence-in-windows#event-ids) |
 | Is dit IP of domein kwaadaardig? | [Observables onderzoeken](/guides/observable-research) |
+| Hoe herken ik een VPN of tunnel in verkeer? | [VPN & tunnelverkeer](/detection/vpn-traffic) |
+| Is er een nieuwe service of taak aangemaakt? | [Nieuwe service, taak of opstartitem](/guides/new-persistence) |
+| Wie probeerde in te loggen, en lukte het? | [Inlogpogingen onderzoeken](/guides/login-attempts) |
+| Is er een account bijgekomen? | [Nieuw of gewijzigd account](/guides/new-account) |
+| Een alert beoordelen? | [Alert in de SIEM of EDR beoordelen](/guides/siem-alert-triage) |
 | Wat mag ik met TLP AMBER of PAP RED? | [TLP en PAP](/detection/network-observables#tlp-en-pap) |
 | Welke commando's om een log te filteren en te tellen? | [grep, cut, sort & uniq](/scripting/bash#sh-log-analysis) |
 

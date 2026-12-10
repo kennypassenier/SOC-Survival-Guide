@@ -278,7 +278,7 @@ Promoveert een Windows Server tot de eerste **Domain Controller (DC)** van een v
 
 **Parameters & Opties**
 
-* `-DomainName "<fqdn>"`: De DNS-naam van het nieuwe root-domein (bijv. `"legionofdoom.local"`).
+* `-DomainName "<fqdn>"`: De DNS-naam van het nieuwe root-domein (bijv. `"company.example"`).
 * `-CreateDnsDelegation:$false`: Slaat het aanmaken van een DNS-delegatie naar een bovenliggende DNS-zone over.
 * `-DatabasePath "<pad>"`: Locatie van de AD-database (`NTDS.dit`, standaard `"C:\Windows\NTDS"`).
 * `-LogPath "<pad>"`: Locatie van de AD-transactielogboeken (standaard `"C:\Windows\NTDS"`).
@@ -315,8 +315,8 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 
 **Parameters & Opties**
 
-* `-Name "<naam>"`: De naam van de nieuwe OU (spaties zijn toegestaan, bijv. `"Hall of Doom"`).
-* `-Path "<DN>"`: De *Distinguished Name* van de bovenliggende container of OU (bijv. `"DC=legionofdoom,DC=local"`).
+* `-Name "<naam>"`: De naam van de nieuwe OU (spaties zijn toegestaan, bijv. `"Staff"`).
+* `-Path "<DN>"`: De *Distinguished Name* van de bovenliggende container of OU (bijv. `"DC=company,DC=example"`).
 * `-Filter ' Name -like "*" '`: Filterexpressie die alle OU's ophaalt.
 
 <<< @/snippets/ps/windows-active-directory.ps1#ad-new-adorganizationalunit-get-adorganizat{powershell}
@@ -328,19 +328,19 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 
 **Parameters & Opties**
 
-* `-Name "<volledige naam>"`: De weergave-/objectnaam in AD (bijv. `"Lex Luthor"`).
+* `-Name "<volledige naam>"`: De weergave-/objectnaam in AD (bijv. `"Alice Example"`).
 * `-DisplayName "<naam>"`, `-GivenName "<voornaam>"`, `-Surname "<achternaam>"`: Persoonsgegevens voor het gebruikersobject.
-* `-SamAccountName "<logon>"`: De klassieke pre-Windows 2000 logon name (bijv. `"lex.luthor"`).
-* `-UserPrincipalName "<upn>"`: De moderne logon name in e-mailformaat (`lex.luthor@legionofdoom.local`).
-* `-Path "<OU_DN>"`: De exacte locatie (OU) waarin het account wordt geplaatst (bijv. `"OU=Hall of Doom,DC=legionofdoom,DC=local"`).
+* `-SamAccountName "<logon>"`: De klassieke pre-Windows 2000 logon name (bijv. `"alice.example"`).
+* `-UserPrincipalName "<upn>"`: De moderne logon name in e-mailformaat (`alice.example@company.example`).
+* `-Path "<OU_DN>"`: De exacte locatie (OU) waarin het account wordt geplaatst (bijv. `"OU=Staff,DC=company,DC=example"`).
 * `-AccountPassword (Read-Host -AsSecureString "Input Password")`: Vraagt veilig en gemaskeerd naar het wachtwoord.
 * `-Enabled:$true`: Activeert het account direct (zonder deze vlag maakt `New-ADUser` standaard een uitgeschakeld account aan).
 
 <<< @/snippets/ps/windows-active-directory.ps1#ad-new-aduser-get-aduser{powershell}
 
 ::: warning SOC-triage & Extra User-cmdlets
-* `Get-ADUser -Identity lex.luthor -Properties *`: Toont alle attributen van een gebruiker (waaronder `LastLogonDate`, `PasswordLastSet`, `MemberOf` en `LockedOut`).
-* `Unlock-ADAccount -Identity lex.luthor` & `Disable-ADAccount -Identity lex.luthor`: Account ontgrendelen of bij een incident direct blokkeren.
+* `Get-ADUser -Identity alice.example -Properties *`: Toont alle attributen van een gebruiker (waaronder `LastLogonDate`, `PasswordLastSet`, `MemberOf` en `LockedOut`).
+* `Unlock-ADAccount -Identity alice.example` & `Disable-ADAccount -Identity alice.example`: Account ontgrendelen of bij een incident direct blokkeren.
 :::
 
 ### New-ADGroup, Get-ADGroup, Add-ADGroupMember & Get-ADGroupMember {#ps-new-adgroup-get-adgroup-add-adgroupmembe}
@@ -366,8 +366,8 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 
 ### Domeinscript importeren en OU-hiërarchie opbouwen {#ps-domeinscript-importeren-en-ou-hi-rarchie}
 
-* `Import-Module .\Install-AD.ps1`: Laadt een lokaal PowerShell-script of -module in de huidige sessie (zoals het hulpscript met `Invoke-ADInstaller -DomainName cybrary.local`).
-* `New-ADOrganizationalUnit`: Maakt een hiërarchie van Organizational Units (OU's) aan waarop domein-GPO's gekoppeld kunnen worden (bijv. `Cybrary` en een geneste sub-OU `Engineering`).
+* `Import-Module .\Install-AD.ps1`: Laadt een lokaal PowerShell-script of -module in de huidige sessie (zoals het hulpscript met `Invoke-ADInstaller -DomainName company.example`).
+* `New-ADOrganizationalUnit`: Maakt een hiërarchie van Organizational Units (OU's) aan waarop domein-GPO's gekoppeld kunnen worden (bijv. `Company` en een geneste sub-OU `Engineering`).
 * `Add-ADGroupMember` & `Get-ADGroupMember`: Voegt een gebruiker toe aan `"Domain Admins"` en controleert het groepslidmaatschap (vereist na aanpassing een *Sign out* en opnieuw inloggen voordat het nieuwe Kerberos-toegangstoken actief wordt).
 
 <<< @/snippets/ps/windows-group-policy.ps1#gpo-import-module-new-adorganizationalunit-a{powershell}
@@ -414,6 +414,40 @@ Vervangen `ipconfig`, `netstat`, `arp`, `route`, `nslookup` en `telnet`.
 :::
 
 <<< @/snippets/ps/network.ps1#firewall-profile{powershell}
+
+### SSH (OpenSSH) {#ps-ssh}
+
+De OpenSSH-client zit in Windows (Instellingen, Optionele onderdelen). Uitleg: [SSH-sleutels & bestanden](/linux/ssh-keys).
+
+| Commando | Betekenis |
+| :--- | :--- |
+| `Get-Command ssh, ssh-keygen, scp` | Controleert of de client aanwezig is. |
+| `ssh-keygen -t ed25519 -f "$HOME\.ssh\<naam>" -C <commentaar>` | Maakt een sleutelpaar. |
+| `Get-Content <naam>.pub \| ssh <gebruiker>@<host> "<commando>"` | Zet de public key op de server (Windows heeft geen `ssh-copy-id`). |
+| `Get-Service ssh-agent \| Set-Service -StartupType Automatic` | Laat de agent automatisch starten (als administrator). |
+| `Start-Service ssh-agent` | Start de agent. |
+| `ssh-add "$HOME\.ssh\<naam>"` / `ssh-add -l` | Laadt een sleutel in de agent, of toont wat er geladen is. |
+| `ssh-keygen -R <host>` / `ssh-keygen -F <host>` | Wist of zoekt een host key in `known_hosts`. |
+| `icacls <bestand> /inheritance:r` | Verwijdert overgeërfde rechten van een private key. |
+| `icacls <bestand> /grant:r "<gebruiker>:(R)"` | Geeft alleen jezelf leesrechten. |
+
+::: code-group
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-check{powershell} [Controle]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-keygen{powershell} [Sleutel maken]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-copy{powershell} [Op de server zetten]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-agent{powershell} [Agent]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-config{powershell} [Config]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-hostkey{powershell} [Host key]
+
+<<< @/snippets/ps/ssh.ps1#ps-ssh-perms{powershell} [Rechten]
+
+:::
 
 ### Versleutelen & Base64 {#ps-versleutelen-base64}
 

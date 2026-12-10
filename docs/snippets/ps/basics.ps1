@@ -28,7 +28,7 @@ $hello | Get-Member | Measure-Object | Select-Object Count
 
 #region basics-files
 # Ga naar een map (alias: cd)
-Set-Location C:\Users\cybrary\Desktop
+Set-Location C:\Users\student\Desktop
 # Zoek alle .dll-bestanden in System32 en tel ze
 Get-ChildItem C:\Windows\System32 *.dll | Measure-Object
 # Schrijf een bestand (overschrijft) en voeg daarna een regel toe
@@ -159,7 +159,7 @@ Foreach ($Computer in $Computers) {
 
 #region script-ping
 # ping.ps1: test per website of ze op ping antwoordt
-$Websites = 'google.com', 'microsoft.com', 'cybrary.it'
+$Websites = 'google.com', 'microsoft.com', 'company.example'
 
 Foreach ($Site in $Websites) {
     # -Quiet geeft True of False in plaats van de volledige uitvoer

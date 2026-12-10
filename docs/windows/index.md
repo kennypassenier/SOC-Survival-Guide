@@ -9,6 +9,7 @@ Windows is het meest voorkomende doelwit en tegelijk de belangrijkste bron van t
 | [Windows CLI Basics](/windows/windows-cli-basics) | CMD-commando's voor navigatie, bestanden, systeem en netwerk | Eerste verkenning van een systeem |
 | [Windows File System](/windows/windows-file-system-basics) | NTFS, standaardmappen, Alternate Data Streams, persistence-plekken | Forensische controle en triage |
 | [Windows Services](/windows/windows-services) | Servicebeheer en attack vectors zoals unquoted service paths | Privilege escalation en persistence |
+| [Belangrijke bestanden](/windows/important-files) | Per onderwerp welk bestand of welke sleutel waarvoor dient: `hosts`, SSH, logs, persistence, sporen van uitvoering | Snel opzoeken waar iets staat |
 | [Active Directory](/windows/active-directory-basics) | Forest, domein, OU's, groepen en AGDLP | Beheer en enumeratie-detectie |
 | [Group Policy](/windows/group-policy-basics) | GPO-hiërarchie, `gpresult`, hardening | Beleid afdwingen en troubleshooten |
 

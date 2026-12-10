@@ -11,7 +11,7 @@ egrep -i "success" *.log
 
 #region la-practice
 # Deel 1: naar de map met de oefenlogs
-cd /home/cybrary/Documents/Practice
+cd /home/student/Documents/Practice
 
 # Bestandstype van één of alle bestanden (ASCII of CSV = gewone tekst)
 file web.log.1
