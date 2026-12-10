@@ -40,7 +40,7 @@ De cursus zegt dat `type notasecret.txt:secret` de stream toont, maar spreekt zi
 
 ```txt :no-line-numbers
 # 102.54.94.97     rhino.acme.com          # source server
-10.10.10.10        www.happypuppy.com
+@@net1@@.10        www.happypuppy.com
 ```
 
 Eén regel per koppeling: IP-adres, spatie of tab, hostnaam. Regels met `#` doen niets. Het hosts-bestand gaat voor DNS: een actieve regel die een bekend domein naar een vreemd IP stuurt, is verdacht.

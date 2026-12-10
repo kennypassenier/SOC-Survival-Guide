@@ -81,9 +81,9 @@ De routeringstabel bepaalt hoe pakketten het lokale netwerk verlaten.
 ## Scenarios
 
 ### Statische Routes in pfSense
-Wanneer een nieuw subnet (`10.10.10.0/24`) achter een interne router wordt geplaatst, moet de centrale firewall (bijv. pfSense) hiervan op de hoogte zijn:
+Wanneer een nieuw subnet (`@@net1@@.0/24`) achter een interne router wordt geplaatst, moet de centrale firewall (bijv. pfSense) hiervan op de hoogte zijn:
 1. **Gateway aanmaken:** Voeg het IP van de interne router toe als nieuwe gateway op de LAN-interface.
-2. **Static Route:** Routeer het subnet `10.10.10.0/24` via deze nieuwe gateway.
+2. **Static Route:** Routeer het subnet `@@net1@@.0/24` via deze nieuwe gateway.
 3. **Firewall Regels:** Sta verkeer vanaf het nieuwe subnet toe op de LAN-interface (standaard staat dit vaak op `LAN net` alleen).
 
 ::: warning Asymmetrische Routering
@@ -103,14 +103,14 @@ De oefening gebruikt GNS3 met een pfSense-firewall (ook router en DHCP-server en
 | **Firewall > Rules > WAN** | Geen regels: alles inkomend wordt geweigerd |
 | **Firewall > Rules > LAN** | Anti-lockout (webinterface op poort 80), allow LAN net naar any voor IPv4 en IPv6 |
 | **System > Routing > Gateways** | Nieuwe gateway: interface LAN, naam Router, adres `192.168.1.254` |
-| **System > Routing > Static Routes** | `10.10.10.0/24` via gateway Router |
+| **System > Routing > Static Routes** | `@@net1@@.0/24` via gateway Router |
 
-Stappen om het subnet `10.10.10.0/24` achter de interne router bereikbaar te maken:
+Stappen om het subnet `@@net1@@.0/24` achter de interne router bereikbaar te maken:
 
-1. Router: `eth0` `192.168.1.254/24` met gateway `192.168.1.1`, `eth1` `10.10.10.1/24`.
-2. Linux-2: `10.10.10.100/24` met gateway `10.10.10.1`.
+1. Router: `eth0` `192.168.1.254/24` met gateway `192.168.1.1`, `eth1` `@@net1@@.1/24`.
+2. Linux-2: `@@net1@@.100/24` met gateway `@@net1@@.1`.
 3. Linux-2 pingt de router wel, de firewall niet: de firewall krijgt de ping, maar kent de weg terug niet.
-4. In pfSense: gateway **Router** toevoegen, statische route naar `10.10.10.0/24`, telkens **Apply Changes**.
+4. In pfSense: gateway **Router** toevoegen, statische route naar `@@net1@@.0/24`, telkens **Apply Changes**.
 5. LAN-regel: bron **LAN net** vervangen door **any** (in het lab; in productie een aparte regel voor het nieuwe subnet).
 6. Linux-2 bereikt nu de firewall en de webserver.
 

@@ -9,7 +9,7 @@ netstat -rn
 
 #region ndev-test
 # Van binnen naar buiten testen: router, firewall LAN, webserver buiten
-ping -c 4 10.10.10.1
+ping -c 4 @@net1@@.1
 ping -c 4 192.168.1.1
 ping -c 4 <ip-webserver>
 #endregion ndev-test

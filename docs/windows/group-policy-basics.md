@@ -154,7 +154,7 @@ Het demonstreren van de LSDOU-hiërarchie waarbij eerst een Domain-GPO een Local
    * **Geneste sub-OU (`Engineering`):** Maak en koppel op de OU `Engineering` de GPO **`Disable-Windows-Update`** en zet **Configure Automatic Updates** op **Disabled**.
 3. **Simuleer en controleer de winnende GPO met Group Policy Modeling:**
    * Klik in de GPMC met rechts op **Group Policy Modeling → Group Policy Modeling Wizard**.
-   * Selecteer bij *Computer Information* de container van de sub-OU (`OU=Engineering,OU=Company,DC=company,DC=example`) en rond de wizard af.
+   * Selecteer bij *Computer Information* de container van de sub-OU (`OU=Engineering,OU=Company,@@domain_dn@@`) en rond de wizard af.
 
    ::: info Resultaat
    In het *Group Policy Report* is **`Disable-Windows-Update`** de *Winning GPO* voor computers in `Engineering`, omdat een child-OU altijd voorrang heeft op een parent-OU (`Company-All-Desktops`).

@@ -10,7 +10,7 @@ Een **packet** (pakket) is de data-eenheid op layer 3, de Network-laag. Het best
 | Welke adressen? | Bron- en doel-IP-adres |
 | Hoe ver reist het? | End-to-end: van afzender tot bestemming, door alle routers |
 | Wat verandert onderweg? | De TTL gaat per router met 1 omlaag; bij NAT veranderen adressen en poorten |
-| Wireshark-filter | `ip`, `ip.addr == 10.10.10.10`, `ip.ttl < 5`, `ipv6` |
+| Wireshark-filter | `ip`, `ip.addr == @@net1@@.10`, `ip.ttl < 5`, `ipv6` |
 | Wie leest het? | Routers, firewalls, IDS, NAT |
 
 ## De IPv4-header
@@ -59,7 +59,7 @@ Een minimale IPv4-header is 20 bytes. Samen met 20 bytes TCP-header blijft er bi
 | De TTL in een ping bekijken | `ping <host>`: de regel `ttl=` in het antwoord |
 | Alleen pakketten met een lage TTL | Wireshark: `ip.ttl < 5` |
 | Gefragmenteerde pakketten | Wireshark: `ip.flags.mf == 1 or ip.frag_offset > 0` |
-| Pakketten tussen twee hosts | tcpdump: `host 10.10.10.10 and host 10.10.10.20` |
+| Pakketten tussen twee hosts | tcpdump: `host @@net1@@.10 and host @@net1@@.20` |
 | Per protocol | Wireshark: `ip.proto == 6` (TCP), `ip.proto == 17` (UDP) |
 
 ## SOC use

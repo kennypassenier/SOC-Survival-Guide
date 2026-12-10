@@ -142,7 +142,7 @@ Alle commando's uit het lab in volgorde staan bij [Network Troubleshooting Basic
 - **DHCP Server:** Controleer of de pool groot genoeg is en de juiste gateway/DNS meegeeft.
 - **DNS Resolver:** Zorg dat de service actief is en lokale hostnames (A-records) correct zijn geregistreerd.
 
-In het lab: **Services > DHCP Server > LAN**, *Enable DHCP server on LAN interface*, range 10.10.10.100 tot 10.10.10.110, DNS-server en gateway 10.10.10.1. Controleer daarna dat **Services > DNS Resolver** aanstaat.
+In het lab: **Services > DHCP Server > LAN**, *Enable DHCP server on LAN interface*, range @@net1@@.100 tot @@net1@@.110, DNS-server en gateway @@net1@@.1. Controleer daarna dat **Services > DNS Resolver** aanstaat.
 
 ::: info DNS resolver of DNS-server
 Een resolver doet DNS-opvragingen voor de lokale clients, maar host zelf geen zonebestanden. Een DNS-server met zones (zoals `office.example`) bevat de A-, NS- en SOA-records van een domein.

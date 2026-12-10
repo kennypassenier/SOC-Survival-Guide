@@ -7,7 +7,7 @@
 ```text
 Applicatiedata         GET /index.html HTTP/1.1
  + TCP-header          [src 51432 | dst 80 | seq | ack | flags]    -> segment
-  + IP-header          [src 10.10.10.10 | dst 203.0.113.80 | TTL]  -> packet
+  + IP-header          [src @@net1@@.10 | dst 203.0.113.80 | TTL]  -> packet
    + Ethernet          [dst MAC | src MAC | type] ... [FCS]        -> frame
     -> bits op de kabel
 ```

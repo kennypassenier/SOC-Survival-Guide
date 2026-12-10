@@ -4,7 +4,7 @@ outline: [2, 3]
 
 # SSH-sleutels & bestanden <Badge type="info" text="Linux" /> <Badge type="tip" text="Windows & macOS" />
 
-Inloggen met een sleutelpaar in plaats van een wachtwoord, en welk bestand op de client en op de server waarvoor dient. Wat tussen vierkante haken staat is een placeholder die je zelf invult: `[username]` is je gebruikersnaam op de server, `[hostname]` de naam van de server en `[host-alias]` de korte naam die je zelf kiest. `10.10.10.10` is een voorbeeldadres uit het voorbeeldnetwerk `10.10.10.0/24`. `id_ed25519` is de standaardnaam die ssh-keygen kiest voor een Ed25519-sleutel; gebruik je een sleutel per server, noem hem dan `id_ed25519_[server-name]`.
+Inloggen met een sleutelpaar in plaats van een wachtwoord, en welk bestand op de client en op de server waarvoor dient. Wat tussen vierkante haken staat is een placeholder die je zelf invult: `[username]` is je gebruikersnaam op de server, `[hostname]` de naam van de server en `[host-alias]` de korte naam die je zelf kiest. `@@net1@@.10` is een voorbeeldadres uit het voorbeeldnetwerk `@@net1@@.0/24`. `id_ed25519` is de standaardnaam die ssh-keygen kiest voor een Ed25519-sleutel; gebruik je een sleutel per server, noem hem dan `id_ed25519_[server-name]`.
 
 ## Quick reference
 
@@ -82,7 +82,7 @@ Een blok `Host` geeft een server een korte naam. De naam hoeft niet te bestaan: 
 
 ```txt :no-line-numbers
 Host [host-alias]
-    HostName 10.10.10.10
+    HostName @@net1@@.10
     User [username]
     IdentityFile ~/.ssh/id_ed25519
     IdentitiesOnly yes

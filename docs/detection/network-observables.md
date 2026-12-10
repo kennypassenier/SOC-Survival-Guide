@@ -99,7 +99,7 @@ Verschillen met IP's:
 
 1. Een domein kan naar meerdere IP's wijzen.
 2. Aanvallers veranderen de IP's achter een domein vaak (A-record aanpassen).
-3. Onder één domein bestaan meerdere hostnamen, zoals `box1.company.example` en `box2.company.example`.
+3. Onder één domein bestaan meerdere hostnamen, zoals `box1.@@domain@@` en `box2.@@domain@@`.
 
 Domeinen zijn vaker specifiek gelinkt aan een campagne, phishing of malware. Uit een advisory: zoek welke systemen dat domein proberen te resolven en onderzoek die eerst.
 

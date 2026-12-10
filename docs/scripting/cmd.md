@@ -77,7 +77,7 @@ Toont de lijst met commando's die tijdens de huidige CMD-sessie zijn uitgevoerd.
 
 **Parameters & Omgevingsvariabelen**
 
-* `%HOMEPATH%`: Windows-omgevingsvariabele die verwijst naar het pad van de persoonlijke gebruikersmap (bijv. `\Users\student`).
+* `%HOMEPATH%`: Windows-omgevingsvariabele die verwijst naar het pad van de persoonlijke gebruikersmap (bijv. `\Users\@@user@@`).
 
 <<< @/snippets/cmd/windows-cli-basics.bat#cli-cd{cmd}
 
@@ -147,7 +147,7 @@ Geeft de mappenstructuur van een pad visueel weer als boomdiagram.
 ### echo %PATH%, cd %HOMEPATH% & sysdm {#cmd-echo-path-cd-homepath-sysdm}
 
 * `echo %PATH%`: Toont alle mappen (gescheiden door puntkomma's `;`) waarin Windows automatisch zoekt naar uitvoerbare programma's en DLL's (gecombineerde Systeem- en Gebruikers-`PATH`).
-* `cd %HOMEPATH%`: Navigeert naar de persoonlijke home-directory van de ingelogde gebruiker (bijv. `\Users\student`, vergelijkbaar met `cd ~` in Linux).
+* `cd %HOMEPATH%`: Navigeert naar de persoonlijke home-directory van de ingelogde gebruiker (bijv. `\Users\@@user@@`, vergelijkbaar met `cd ~` in Linux).
 * `sysdm` (of `sysdm.cpl`): Opent het venster *System Properties* om via *Advanced → Environment Variables* de gebruikers- en systeemomgevingsvariabelen (zoals `Path`) te beheren.
 
 <<< @/snippets/cmd/windows-file-system.bat#fs-echo-path-cd-homepath-sysdm{cmd}
@@ -232,7 +232,7 @@ Leest het lokale Windows `hosts`-bestand om handmatige IP-naar-hostnaam-koppelin
 <<< @/snippets/cmd/windows-file-system.bat#fs-type-c-windows-system32-drivers-etc-host{cmd}
 
 ::: tip Tips & valkuilen
-* Regels die beginnen met `#` zijn commentaar en worden genegeerd. Actieve regels volgen het formaat `<IP-adres> <spatie/tab> <hostnaam>` (bijv. `10.10.10.10 www.happypuppy.com`).
+* Regels die beginnen met `#` zijn commentaar en worden genegeerd. Actieve regels volgen het formaat `<IP-adres> <spatie/tab> <hostnaam>` (bijv. `@@net1@@.10 www.happypuppy.com`).
 * Het `hosts`-bestand heeft **voorrang op DNS**. Aanvallers passen dit bestand soms aan (*hosts file hijacking*) om gebruikers naar kwaadaardige servers te sturen wanneer zij een vertrouwde domeinnaam bezoeken.
 * **OS-verschillen & PowerShell-equivalent:**
   * **Windows PowerShell:** `Get-Content C:\Windows\System32\drivers\etc\hosts`

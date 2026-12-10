@@ -1,0 +1,7 @@
+{
+  "user": "student",
+  "net1": "10.10.10",
+  "net2": "10.10.20",
+  "domain": "company.example",
+  "domain_dn": "DC=company,DC=example"
+}

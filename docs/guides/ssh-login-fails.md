@@ -46,7 +46,7 @@ De regel die begint met `SHA256:` van de server (via de console) moet gelijk zij
 
 ```cmd [CMD]
 :: Remove the stored host key of a server that was rebuilt
-ssh-keygen -R 10.10.10.10
+ssh-keygen -R @@net1@@.10
 ```
 
 :::

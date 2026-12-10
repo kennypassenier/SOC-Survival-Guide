@@ -19,14 +19,14 @@
 
 ## Hoe de vertaling werkt
 
-Een host `10.10.10.10` verbindt met `203.0.113.80:443`. De router heeft publiek adres `198.51.100.1`.
+Een host `@@net1@@.10` verbindt met `203.0.113.80:443`. De router heeft publiek adres `198.51.100.1`.
 
 | Stap | Bron | Doel |
 | :--- | :--- | :--- |
-| Client stuurt | `10.10.10.10:51432` | `203.0.113.80:443` |
+| Client stuurt | `@@net1@@.10:51432` | `203.0.113.80:443` |
 | Router stuurt door (SNAT) | `198.51.100.1:40001` | `203.0.113.80:443` |
 | Server antwoordt | `203.0.113.80:443` | `198.51.100.1:40001` |
-| Router zet terug (conntrack) | `203.0.113.80:443` | `10.10.10.10:51432` |
+| Router zet terug (conntrack) | `203.0.113.80:443` | `@@net1@@.10:51432` |
 
 De server ziet alleen `198.51.100.1`. Tien hosts achter de router zien er voor de buitenwereld identiek uit; alleen de bronpoort verschilt.
 
@@ -51,9 +51,9 @@ Een *stateful firewall* staat antwoorden alleen toe op verbindingen die van binn
 | Aantal entries tegenover het maximum | `sysctl net.netfilter.nf_conntrack_count net.netfilter.nf_conntrack_max` |
 | NAT-regels tonen | `iptables -t nat -L -n -v` of `nft list ruleset` |
 | Masquerade instellen | `iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE` |
-| Port forward instellen | `iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination 10.10.10.20:80` |
+| Port forward instellen | `iptables -t nat -A PREROUTING -p tcp --dport 8080 -j DNAT --to-destination @@net1@@.20:80` |
 | Doorsturen aanzetten | `sysctl -w net.ipv4.ip_forward=1` |
-| Een verbinding in de tabel zoeken | `conntrack -L -s 10.10.10.10` |
+| Een verbinding in de tabel zoeken | `conntrack -L -s @@net1@@.10` |
 
 ## Commando's (Windows)
 

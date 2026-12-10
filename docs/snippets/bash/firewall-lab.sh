@@ -19,7 +19,7 @@ sudo iptables -L
 #region fw-lab-test
 # Deel 2: interfacenaam opzoeken en een test-IP toevoegen (vervang <int>, bv. ens5)
 ip a
-sudo ip addr add 10.10.10.10/24 dev <int>
+sudo ip addr add @@net1@@.10/24 dev <int>
 
 # Simulated hosts mogen vensters openen; start Mininet en open h1 (10.0.0.1) en h2 (10.0.0.2)
 xhost +
@@ -31,7 +31,7 @@ sudo nc -klvp 21
 sudo nc -klvp 80
 
 # In de h1- en h2-vensters: welke poorten laat de firewall door?
-nmap -sT 10.10.10.10
+nmap -sT @@net1@@.10
 
 # Een regel achteraan toevoegen werkt niet: de DROP-regels erboven matchen eerst
 sudo iptables -A INPUT -s 10.0.0.2 -p tcp --dport 22 -j ACCEPT

@@ -72,16 +72,16 @@ Gebruik alleen `local.rules` (niet `snort.conf`) om nieuwe regels los van de res
 Een regel bestaat uit een header en opties tussen haakjes.
 
 ```txt :no-line-numbers
-alert tcp 10.10.10.1 any -> 10.10.10.100 21 (msg:"User has accessed FTP"; sid:1000001;)
+alert tcp @@net1@@.1 any -> @@net1@@.100 21 (msg:"User has accessed FTP"; sid:1000001;)
 ```
 
 | Deel | Voorbeeld | Betekenis |
 | :--- | :--- | :--- |
 | **Actie** | `alert` | Wat Snort doet bij een match |
 | **Protocol** | `tcp`, `udp`, `icmp`, `ip` | Welk verkeer |
-| **Bron** | `10.10.10.1 any` | IP-adres en poort links van de pijl |
+| **Bron** | `@@net1@@.1 any` | IP-adres en poort links van de pijl |
 | **Richting** | `->` of `<>` | Eenrichting (bron links) of beide richtingen |
-| **Bestemming** | `10.10.10.100 21` | IP-adres en poort rechts van de pijl |
+| **Bestemming** | `@@net1@@.100 21` | IP-adres en poort rechts van de pijl |
 | **msg** | `msg:"..."` | Tekst die in de alert verschijnt |
 | **content** | `content:"\|5a 4f 4f 4d\|"` | Zoekt deze bytes (hex tussen `\|`) of tekst in de payload |
 | **sid** | `sid:1000001;` | Uniek nummer per regel |

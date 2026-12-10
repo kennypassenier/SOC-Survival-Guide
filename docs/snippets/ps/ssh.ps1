@@ -38,9 +38,9 @@ Get-ChildItem "$HOME\.ssh\config*"
 
 #region ps-ssh-hostkey
 # Remove the stored host key of a server that was rebuilt
-ssh-keygen -R 10.10.10.10
+ssh-keygen -R @@net1@@.10
 # Is there still an entry for it?
-ssh-keygen -F 10.10.10.10
+ssh-keygen -F @@net1@@.10
 # The file itself, to remove a line by hand
 notepad "$HOME\.ssh\known_hosts"
 #endregion ps-ssh-hostkey

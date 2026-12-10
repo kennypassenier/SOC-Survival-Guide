@@ -4,7 +4,7 @@ cmd
 #endregion cli-cmd
 
 #region cli-whoami
-:: Toon de huidige gebruikerscontext (bijv. HOST01\student)
+:: Toon de huidige gebruikerscontext (bijv. HOST01\@@user@@)
 whoami
 #endregion cli-whoami
 
@@ -14,7 +14,7 @@ help dir
 #endregion cli-help
 
 #region cli-cd
-:: Navigeer naar de home-directory van de ingelogde gebruiker (C:\Users\student)
+:: Navigeer naar de home-directory van de ingelogde gebruiker (C:\Users\@@user@@)
 cd %HOMEPATH%
 #endregion cli-cd
 
@@ -196,5 +196,5 @@ netstat -ant
 #region scenario-2-stap-4
 :: Netwerkconfiguratie en een ping sweep om actieve hosts te vinden
 ipconfig
-for /L %a in (1,1,255) do @ping -n 1 -w 10 10.10.10.%a > nul && echo 10.10.10.%a is up!
+for /L %a in (1,1,255) do @ping -n 1 -w 10 @@net1@@.%a > nul && echo @@net1@@.%a is up!
 #endregion scenario-2-stap-4

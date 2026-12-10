@@ -11,7 +11,7 @@ De opbouw van Active Directory, het opzetten van een domein en het beheren van O
 | Niveau | Rol |
 | :--- | :--- |
 | **Forest** | Hoogste niveau en **security boundary**. Gedeeld schema, global catalog en configuratie |
-| **Tree** | Domeinen onder één DNS-naamruimte (`company.example`, `eu.company.example`) |
+| **Tree** | Domeinen onder één DNS-naamruimte (`@@domain@@`, `eu.@@domain@@`) |
 | **Domain** | Administratieve grens met eigen AD-database |
 | **OU** | Logische map voor users, groups en computers; GPO's koppelbaar |
 | **Container** | Standaardmap zoals *Users*; **geen** GPO's koppelbaar |
@@ -31,9 +31,9 @@ De opbouw van Active Directory, het opzetten van een domein en het beheren van O
 | First name | `-GivenName` | `Alice` |
 | Last name | `-Surname` | `Example` |
 | Full name | `-Name` | `Alice Example` |
-| User logon name | `-UserPrincipalName` | `alice.example@company.example` |
+| User logon name | `-UserPrincipalName` | `alice.example@@@domain@@` |
 | User logon name (pre-Windows 2000) | `-SamAccountName` | `COMPANY\alice.example` |
-| *(locatie)* | `-Path` | `OU=Staff,DC=company,DC=example` |
+| *(locatie)* | `-Path` | `OU=Staff,@@domain_dn@@` |
 
 ### Labcommando's
 
@@ -61,7 +61,7 @@ GUI: `dsa.msc` opent **Active Directory Users and Computers** (ADUC). Zie [dsa.m
 
 ```mermaid
 flowchart TD
-    F["Forest<br/>security boundary"] --> D1["Domein: company.example"]
+    F["Forest<br/>security boundary"] --> D1["Domein: @@domain@@"]
     F --> D2["Extra domein of tree"]
     D1 --> DC["Domain Controllers"]
     D1 --> OU1["OU: Staff"]
@@ -78,7 +78,7 @@ flowchart TD
   * **Gedeelde onderdelen binnen een forest:** Alle domeinen in een forest delen hetzelfde **Schema** (de blauwdruk van alle mogelijke objecttypen en hun attributen), dezelfde **Global Catalog** en dezelfde **Configuration Container**.
 * **Domain (Administratieve grens):**
   * Een logische groepering binnen een forest die fungeert als **administratieve grens** (*administrative boundary*).
-  * Elk domein beheert zijn eigen AD-database, groepsbeleid (GPO's), wachtwoordbeleid en beveiligingsinstellingen. Meerdere domeinen binnen een forest vormen samen een boomstructuur onder een gedeelde DNS-naamruimte (bijv. `company.example`, `eu.company.example` en `sa.company.example`).
+  * Elk domein beheert zijn eigen AD-database, groepsbeleid (GPO's), wachtwoordbeleid en beveiligingsinstellingen. Meerdere domeinen binnen een forest vormen samen een boomstructuur onder een gedeelde DNS-naamruimte (bijv. `@@domain@@`, `eu.@@domain@@` en `sa.@@domain@@`).
 * **Organizational Units (OUs) vs. Standaard Containers:**
   * Een domein wordt onderverdeeld in **Organizational Units (OUs)** om de structuur van een organisatie (afdelingen, locaties, rollen) logisch weer te geven.
   * **Cruciaal verschil:** Standaard aangemaakte mappen in AD (zoals *Users* en *Computers*) zijn **Containers**, geen OU's. **Group Policy Objects (GPO's) kunnen niet rechtstreeks aan Containers worden gekoppeld**, maar wél aan **OUs**. Plaats nieuwe gebruikers en computers daarom altijd in zelf aangemaakte OU's.
@@ -122,10 +122,10 @@ flowchart LR
 
 ### Distinguished Name
 
-Een **DN** beschrijft de plaats van een object in de directory, van specifiek naar algemeen: `OU=Staff,DC=company,DC=example`. `Get-ADDomain` toont de DN van het domein (`DC=company,DC=example`). Spaties in OU-namen zijn toegestaan.
+Een **DN** beschrijft de plaats van een object in de directory, van specifiek naar algemeen: `OU=Staff,@@domain_dn@@`. `Get-ADDomain` toont de DN van het domein (`@@domain_dn@@`). Spaties in OU-namen zijn toegestaan.
 
 ::: info Kleine fout in de cursus
-De laatste stap laat je `C:\Users\student\Desktop` typen om naar het bureaublad te gaan. Dat werkt pas met `cd` ervoor: `cd C:\Users\student\Desktop`.
+De laatste stap laat je `C:\Users\@@user@@\Desktop` typen om naar het bureaublad te gaan. Dat werkt pas met `cd` ervoor: `cd C:\Users\@@user@@\Desktop`.
 :::
 
 ## SOC use
@@ -149,7 +149,7 @@ De commando's voor dit onderwerp staan in de referentiepagina's, met parameters 
 ## Scenarios
 
 ### Scenario 1: Een Nieuw AD Forest & Domain Controller Opzetten via PowerShell
-Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`company.example`) inclusief DNS op een schone Windows Server:
+Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`@@domain@@`) inclusief DNS op een schone Windows Server:
 
 1. **Installeer de AD DS-rol en beheertools:**
 
@@ -165,7 +165,7 @@ Het geautomatiseerd uitrollen van een nieuw Active Directory-domein (`company.ex
 3. **Verifieer na herstart de domeinconfiguratie:**
 
    <<< @/snippets/ps/windows-active-directory.ps1#scenario-1-stap-3{powershell}
-   * Controleer de `DistinguishedName` (`DC=company,DC=example`) en controleer of de DNS- en AD-services draaien.
+   * Controleer de `DistinguishedName` (`@@domain_dn@@`) en controleer of de DNS- en AD-services draaien.
 
 ### Scenario 2: OU's, Gebruikers en Security Groups Inrichten (PowerShell vs. ADUC GUI)
 Het bouwen van een gestructureerde organisatie-eenheid met gebruikers en beveiligingsgroepen:

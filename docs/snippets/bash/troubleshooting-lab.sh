@@ -35,7 +35,7 @@ ping -c 4 google.com
 
 #region ts-names
 # Deel 3 (Linux-A): shares opvragen faalt, dus naamresolutie testen
-smbclient -L FILESERVER -U student
+smbclient -L FILESERVER -U @@user@@
 ping -c 4 FILESERVER
 
 # Na het toevoegen van het A-record op de DNS-server
@@ -45,7 +45,7 @@ ping -c 4 FILESERVER.office.example
 echo "search office.example" >> /etc/resolv.conf
 cat /etc/resolv.conf
 ping -c 4 FILESERVER
-smbclient -L FILESERVER -U student
+smbclient -L FILESERVER -U @@user@@
 
 # Deel 4 (Linux-B): naam lokaal vastleggen in /etc/hosts in plaats van DNS over de VPN
 ping -c 4 FILESERVER

@@ -41,7 +41,7 @@ data.win.system.severityValue:ERROR
 *fail* and @timestamp > "2023-11-21T00:00:00"
 data.win.system.eventID:4624 and data.win.eventdata.targetUserName:administrator
 data.win.system.eventID:4624 and not data.win.eventdata.targetUserName:SYSTEM
-data.win.system.eventID:4624 and data.win.eventdata.targetUserName:student
+data.win.system.eventID:4624 and data.win.eventdata.targetUserName:@@user@@
 rule.level > 5
 rule.level > 5 and not data.win.system.message:*terminated*
 ```

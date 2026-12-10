@@ -278,7 +278,7 @@ Promoveert een Windows Server tot de eerste **Domain Controller (DC)** van een v
 
 **Parameters & Opties**
 
-* `-DomainName "<fqdn>"`: De DNS-naam van het nieuwe root-domein (bijv. `"company.example"`).
+* `-DomainName "<fqdn>"`: De DNS-naam van het nieuwe root-domein (bijv. `"@@domain@@"`).
 * `-CreateDnsDelegation:$false`: Slaat het aanmaken van een DNS-delegatie naar een bovenliggende DNS-zone over.
 * `-DatabasePath "<pad>"`: Locatie van de AD-database (`NTDS.dit`, standaard `"C:\Windows\NTDS"`).
 * `-LogPath "<pad>"`: Locatie van de AD-transactielogboeken (standaard `"C:\Windows\NTDS"`).
@@ -316,7 +316,7 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 **Parameters & Opties**
 
 * `-Name "<naam>"`: De naam van de nieuwe OU (spaties zijn toegestaan, bijv. `"Staff"`).
-* `-Path "<DN>"`: De *Distinguished Name* van de bovenliggende container of OU (bijv. `"DC=company,DC=example"`).
+* `-Path "<DN>"`: De *Distinguished Name* van de bovenliggende container of OU (bijv. `"@@domain_dn@@"`).
 * `-Filter ' Name -like "*" '`: Filterexpressie die alle OU's ophaalt.
 
 <<< @/snippets/ps/windows-active-directory.ps1#ad-new-adorganizationalunit-get-adorganizat{powershell}
@@ -331,8 +331,8 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 * `-Name "<volledige naam>"`: De weergave-/objectnaam in AD (bijv. `"Alice Example"`).
 * `-DisplayName "<naam>"`, `-GivenName "<voornaam>"`, `-Surname "<achternaam>"`: Persoonsgegevens voor het gebruikersobject.
 * `-SamAccountName "<logon>"`: De klassieke pre-Windows 2000 logon name (bijv. `"alice.example"`).
-* `-UserPrincipalName "<upn>"`: De moderne logon name in e-mailformaat (`alice.example@company.example`).
-* `-Path "<OU_DN>"`: De exacte locatie (OU) waarin het account wordt geplaatst (bijv. `"OU=Staff,DC=company,DC=example"`).
+* `-UserPrincipalName "<upn>"`: De moderne logon name in e-mailformaat (`alice.example@@@domain@@`).
+* `-Path "<OU_DN>"`: De exacte locatie (OU) waarin het account wordt geplaatst (bijv. `"OU=Staff,@@domain_dn@@"`).
 * `-AccountPassword (Read-Host -AsSecureString "Input Password")`: Vraagt veilig en gemaskeerd naar het wachtwoord.
 * `-Enabled:$true`: Activeert het account direct (zonder deze vlag maakt `New-ADUser` standaard een uitgeschakeld account aan).
 
@@ -366,7 +366,7 @@ Gebruik `Get-ADForest` om het volledige forest (inclusief alle vertrouwde domein
 
 ### Domeinscript importeren en OU-hiërarchie opbouwen {#ps-domeinscript-importeren-en-ou-hi-rarchie}
 
-* `Import-Module .\Install-AD.ps1`: Laadt een lokaal PowerShell-script of -module in de huidige sessie (zoals het hulpscript met `Invoke-ADInstaller -DomainName company.example`).
+* `Import-Module .\Install-AD.ps1`: Laadt een lokaal PowerShell-script of -module in de huidige sessie (zoals het hulpscript met `Invoke-ADInstaller -DomainName @@domain@@`).
 * `New-ADOrganizationalUnit`: Maakt een hiërarchie van Organizational Units (OU's) aan waarop domein-GPO's gekoppeld kunnen worden (bijv. `Company` en een geneste sub-OU `Engineering`).
 * `Add-ADGroupMember` & `Get-ADGroupMember`: Voegt een gebruiker toe aan `"Domain Admins"` en controleert het groepslidmaatschap (vereist na aanpassing een *Sign out* en opnieuw inloggen voordat het nieuwe Kerberos-toegangstoken actief wordt).
 

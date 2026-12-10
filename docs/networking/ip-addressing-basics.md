@@ -19,7 +19,7 @@ Fundamenten van IPv4-adressering, routering en het Address Resolution Protocol (
 
 | Begrip | Waarde |
 | :--- | :--- |
-| **IPv4** | 32 bit, vier octetten van 0 tot 255, bijvoorbeeld `10.10.10.100` |
+| **IPv4** | 32 bit, vier octetten van 0 tot 255, bijvoorbeeld `@@net1@@.100` |
 | **IPv6** | 128 bit |
 | **Subnetmasker** | `255` = netwerkdeel, `0` = hostdeel; `255.255.255.0` is `/24` |
 | **MAC-adres** | 12 hexadecimale tekens, uniek op het lokale segment; hoofdletters maken niet uit |
@@ -131,16 +131,16 @@ De oefening gebruikt GNS3 met vier Linux-hosts, twee switches en een router tuss
 
 ## Routering {#routering}
 
-Een router heeft een IP-adres in elk netwerk dat hij verbindt, bijvoorbeeld `10.10.10.1` en `10.10.11.1`. Hosts in hetzelfde netwerk praten rechtstreeks (via ARP), hosts in een ander netwerk gaan via de gateway. Een router stuurt pakketten voor onbekende netwerken door naar zijn eigen gateway, bijvoorbeeld richting internet.
+Een router heeft een IP-adres in elk netwerk dat hij verbindt, bijvoorbeeld `@@net1@@.1` en `@@net2@@.1`. Hosts in hetzelfde netwerk praten rechtstreeks (via ARP), hosts in een ander netwerk gaan via de gateway. Een router stuurt pakketten voor onbekende netwerken door naar zijn eigen gateway, bijvoorbeeld richting internet.
 
 ```mermaid
 flowchart LR
-    A["10.10.10.10"] --- S1["Switch"]
-    B["10.10.10.20"] --- S1
-    S1 --- R["Router<br/>10.10.10.1 | 10.10.11.1"]
+    A["@@net1@@.10"] --- S1["Switch"]
+    B["@@net1@@.20"] --- S1
+    S1 --- R["Router<br/>@@net1@@.1 | @@net2@@.1"]
     R --- S2["Switch"]
-    S2 --- C["10.10.11.10"]
-    S2 --- D["10.10.11.20"]
+    S2 --- C["@@net2@@.10"]
+    S2 --- D["@@net2@@.20"]
 ```
 
 TCP, UDP en de bekende poorten staan op [Poorten & Protocollen](/networking/ports-and-protocols).

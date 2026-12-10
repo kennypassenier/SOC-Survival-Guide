@@ -42,7 +42,7 @@ flowchart LR
 scrape_configs:
   - job_name: node
     static_configs:
-      - targets: ['10.10.10.10:9100', '10.10.10.11:9100']
+      - targets: ['@@net1@@.10:9100', '@@net1@@.11:9100']
 ```
 
 Elke `job_name` groepeert targets. Na een wijziging: `promtool check config`, dan herstarten.

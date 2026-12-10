@@ -30,7 +30,7 @@ Een host- of poortscan op een netwerk dat je niet beheert, of waarvoor je geen s
 | Routeringstabel | `route print` | `ip route` |
 | Eigen MAC-adres | `ipconfig /all` (*Physical Address*) | `ip link` |
 
-Uit de configuratie volgt het subnet. Bij `10.10.10.15/24` is het netwerk `10.10.10.0/24`: 254 mogelijke hosts. Zie [IP-adressering](/networking/ip-addressing-basics). Heeft de host `169.254.x.x`, dan kreeg hij geen antwoord van een DHCP-server. Zie [DHCP](/networking/dhcp-basics).
+Uit de configuratie volgt het subnet. Bij `@@net1@@.15/24` is het netwerk `@@net1@@.0/24`: 254 mogelijke hosts. Zie [IP-adressering](/networking/ip-addressing-basics). Heeft de host `169.254.x.x`, dan kreeg hij geen antwoord van een DHCP-server. Zie [DHCP](/networking/dhcp-basics).
 
 ### 2. Test de bereikbaarheid {#stap-bereik}
 
@@ -78,7 +78,7 @@ Een DHCP-offer toont de DHCP-server, de gateway en het DNS-adres. Twee verschill
 Een *host discovery* stuurt een ARP-verzoek of ping naar elk adres in het subnet en toont wie antwoordt.
 
 ```bash
-nmap -sn 10.10.10.0/24
+nmap -sn @@net1@@.0/24
 ```
 
 `-sn` voert alleen host discovery uit, geen poortscan. In het eigen subnet gebruikt Nmap ARP, wat betrouwbaarder is dan ping. Zie [Nmap](/tools/nmap-basics).
@@ -88,7 +88,7 @@ nmap -sn 10.10.10.0/24
 Scan één host of een kleine groep, niet het hele netwerk.
 
 ```bash
-nmap -sV 10.10.10.20
+nmap -sV @@net1@@.20
 ```
 
 `-sV` probeert de dienst en versie te herkennen. Vergelijk de uitkomst met wat je verwacht: een onverwachte open poort, zoals Telnet of RDP, is een bevinding. Zie [Ports & protocols](/networking/ports-and-protocols).

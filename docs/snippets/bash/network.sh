@@ -4,7 +4,7 @@ ip a
 # -br: compact, één regel per interface
 ip -br a
 # Voeg een tijdelijk IP-adres toe aan interface ens5 (verdwijnt na een herstart)
-sudo ip addr add 10.10.10.10/24 dev ens5
+sudo ip addr add @@net1@@.10/24 dev ens5
 
 # Routeringstabel (verouderd commando, nog veel gebruikt)
 netstat -r

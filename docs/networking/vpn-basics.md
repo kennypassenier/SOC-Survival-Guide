@@ -24,10 +24,10 @@ Een Virtual Private Network (VPN) creëert een versleutelde tunnel over een onve
 | :--- | :--- | :--- | :--- |
 | Bereikbaarheid | **Diagnostics > Ping** | Ping 203.0.113.5 | |
 | Phase 1 | **VPN > IPsec > Add P1** | Remote Gateway 203.0.113.5, PSK, AES 256, Child SA Close Action *Restart/Reconnect* | Remote Gateway 198.51.100.3, PSK, AES 256, Life Time 31680, Child SA Start Action *None (Responder Only)*, Close Action *Close connection and clear SA* |
-| Phase 2 | **Show Phase 2 Entries > Add P2** | Remote Network 10.10.10.0/24, AES192-GCM | Remote Network 192.168.1.0/24, AES192-GCM, Life Time 5400 |
-| Firewallregel | **Firewall > Rules > IPsec > Add** | Any, bron 10.10.10.0/24, doel LAN net | Any, bron 192.168.1.0/24, doel LAN net |
+| Phase 2 | **Show Phase 2 Entries > Add P2** | Remote Network @@net1@@.0/24, AES192-GCM | Remote Network 192.168.1.0/24, AES192-GCM, Life Time 5400 |
+| Firewallregel | **Firewall > Rules > IPsec > Add** | Any, bron @@net1@@.0/24, doel LAN net | Any, bron 192.168.1.0/24, doel LAN net |
 | Activeren | **Status > IPsec > Connect P1 and P2s** | | |
-| Test | Console Linux-A / Linux-B | `ping -c 8 10.10.10.10` | `ping -c 8 192.168.1.10` |
+| Test | Console Linux-A / Linux-B | `ping -c 8 @@net1@@.10` | `ping -c 8 192.168.1.10` |
 
 Na **Save** altijd **Apply Changes**.
 
@@ -99,7 +99,7 @@ sequenceDiagram
 4. **Data Transfer:** Versleuteld verkeer tussen de gateways.
 5. **Termination:** De tunnel wordt verbroken bij inactiviteit of timeout.
 
-- **Trigger:** een router, firewall, VPN-appliance of VPN-client ziet *interesting traffic*, bijvoorbeeld verkeer van 192.168.1.0/24 naar 10.10.10.0/24. Bij site-to-site start de beheerder de tunnel meestal manueel.
+- **Trigger:** een router, firewall, VPN-appliance of VPN-client ziet *interesting traffic*, bijvoorbeeld verkeer van 192.168.1.0/24 naar @@net1@@.0/24. Bij site-to-site start de beheerder de tunnel meestal manueel.
 - **Twee tunnels:** Phase 1 is rekenintensief en gebeurt één keer; Phase 2 zit erin en doet de snelle versleuteling van de data. Beide heten **Security Associations (SA)**.
 - **Time-out:** zolang de SA geldig is, gaan pakketten door. Verloopt ze, dan wordt de tunnel afgebroken. Connectiviteitsproblemen kunnen een SA laten verlopen; bewaak de status van tunnels.
 

@@ -6,20 +6,20 @@ ip -s link show eth0
 
 #region nm-mtr
 # Path and loss per hop: -n no names, -c 2 two rounds, -r report
-mtr -n -c 2 -r 10.10.10.10
+mtr -n -c 2 -r @@net1@@.10
 #endregion nm-mtr
 
 #region nm-iperf
 # Server side: -s server, -1 one client then exit, -D run in the background
 iperf3 -s -1 -D
 # Client side: -c server address, -t seconds
-iperf3 -c 10.10.10.10 -t 5
+iperf3 -c @@net1@@.10 -t 5
 # Reverse direction: the server sends and the client receives
-iperf3 -c 10.10.10.10 -t 5 -R
+iperf3 -c @@net1@@.10 -t 5 -R
 # UDP at a fixed rate: -u UDP, -b bandwidth. Loss and jitter show at the receiver
-iperf3 -c 10.10.10.10 -u -b 10M -t 5
+iperf3 -c @@net1@@.10 -u -b 10M -t 5
 # Show the server's own report as well
-iperf3 -c 10.10.10.10 -u -b 10M -t 5 --get-server-output
+iperf3 -c @@net1@@.10 -u -b 10M -t 5 --get-server-output
 #endregion nm-iperf
 
 #region nm-tbf

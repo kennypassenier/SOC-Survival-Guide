@@ -14,7 +14,7 @@ Bewerken in `C:\Windows` vraagt een Kladblok dat als administrator draait. Maak 
 
 | Pad | Wat het doet | Aanpassen |
 | :--- | :--- | :--- |
-| `C:\Windows\System32\drivers\etc\hosts` | Vaste koppelingen van naam naar IP, gelezen vóór DNS. Geen extensie | Als administrator bewerken; een regel `10.10.10.10 [hostname]`. Daarna `ipconfig /flushdns` |
+| `C:\Windows\System32\drivers\etc\hosts` | Vaste koppelingen van naam naar IP, gelezen vóór DNS. Geen extensie | Als administrator bewerken; een regel `@@net1@@.10 [hostname]`. Daarna `ipconfig /flushdns` |
 | `C:\Windows\System32\drivers\etc\services`, `protocol` | Namen bij poort- en protocolnummers | Alleen lezen |
 | DNS-cache (geheugen) | Recente DNS-antwoorden | Bekijken met `ipconfig /displaydns` of `Get-DnsClientCache`; legen met `ipconfig /flushdns` |
 | `HKLM\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters` | IP-instellingen per interface in het register | Aanpassen via `ncpa.cpl`, `netsh` of PowerShell, niet met `regedit` |

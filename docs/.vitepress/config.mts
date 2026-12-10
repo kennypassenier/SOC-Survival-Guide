@@ -3,6 +3,22 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 import taskLists from 'markdown-it-task-lists'
 import abbr from 'markdown-it-abbr'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
+import exampleNames from './example-names.json'
+
+// Replaces at-sign tokens (two @ characters around a key) with the values from example-names.json, in prose, inline code and code blocks.
+const applyExampleNames = (text: string) =>
+    text.replace(/@@([a-z0-9_]+)@@/g, (match, key) => key === 'at' ? '@@' : (key in exampleNames ? (exampleNames as Record<string, string>)[key] : match))
+
+const exampleNamesPlugin = (md: any) => {
+    md.core.ruler.push('example_names', (state: any) => {
+        for (const token of state.tokens) {
+            if (['fence', 'code_block', 'html_block'].includes(token.type)) token.content = applyExampleNames(token.content)
+            for (const child of token.children ?? []) {
+                if (['text', 'code_inline', 'html_inline'].includes(child.type)) child.content = applyExampleNames(child.content)
+            }
+        }
+    })
+}
 
 const repo = 'https://github.com/kennypassenier/SOC-Survival-Guide'
 
@@ -45,7 +61,10 @@ export default withMermaid({
             md.use(taskLists, { enabled: true })
             md.use(abbr)
             md.use(groupIconMdPlugin)
+            md.use(exampleNamesPlugin)
         },
+        // Code blocks (including <<< snippet imports) are highlighted from their final source text.
+        codeTransformers: [{ preprocess: (code: string) => applyExampleNames(code) }],
         lineNumbers: true,
         image: { lazyLoading: true },
         container: {
@@ -118,7 +137,8 @@ export default withMermaid({
                     { text: 'Roadmap', link: '/roadmap' }
                 ]
             },
-            { text: 'Glossary', link: '/glossary' }
+            { text: 'Glossary', link: '/glossary' },
+            { text: 'Voorbeeldnamen', link: '/example-names' }
         ],
 
         sidebar: {

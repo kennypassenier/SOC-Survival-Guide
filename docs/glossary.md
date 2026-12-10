@@ -91,7 +91,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | **DHCP** | *Dynamic Host Configuration Protocol*: kent automatisch IP-adres, gateway en DNS-server toe. |
 | **Differential backup** | Back-up van alles wat gewijzigd is sinds de laatste full back-up. |
 | **Display filter** | Wireshark-filter die pakketten na de capture verbergt of toont, zoals `icmp or arp`. Zie [Wireshark](/tools/wireshark-basics). |
-| **Distinguished Name (DN)** | Volledige plaats van een object in AD, zoals `OU=Staff,DC=company,DC=example`. Zie [Active Directory](/windows/active-directory-basics). |
+| **Distinguished Name (DN)** | Volledige plaats van een object in AD, zoals `OU=Staff,@@domain_dn@@`. Zie [Active Directory](/windows/active-directory-basics). |
 | **DKIM** | *DomainKeys Identified Mail*: digitale handtekening waarmee een mail aan een domein wordt gekoppeld. Zie [Spearphishing with a Link](/detection/spearphishing-with-a-link). |
 | **DLP** | *Data Loss Prevention*: voorkomt dat gevoelige data ongeoorloofd de organisatie verlaat. |
 | **DMARC** | *Domain-based Message Authentication, Reporting and Conformance*: bepaalt wat er gebeurt als SPF of DKIM faalt. |
@@ -425,7 +425,7 @@ Afkortingen en vaktermen uit de kennisbank.
 | :--- | :--- |
 | **udhcpc** | Lichte DHCP-client van BusyBox, onder meer op Alpine Linux. |
 | **Unquoted service path** | Een service-pad met spaties zonder aanhalingstekens, waardoor een aanvaller een eigen programma kan laten starten. |
-| **UPN** | *User Principal Name*: aanmeldnaam in e-mailvorm, zoals `alice.example@company.example`. |
+| **UPN** | *User Principal Name*: aanmeldnaam in e-mailvorm, zoals `alice.example@@@domain@@`. |
 | **URLhaus** | Database van gemelde kwaadaardige URL's van abuse.ch, bruikbaar als CTI-bron in een SIEM. Zie [Web Activity Logs](/detection/web-activity-logs#stappen-in-wazuh). |
 | **UTM** | *Unified Threat Management*: een firewall met ingebouwde IPS, antivirus en filtering. |
 | **UTP** | *Unshielded Twisted Pair*: de gangbare netwerkkabel. |

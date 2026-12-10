@@ -9,7 +9,7 @@ ssh-add -l
 ssh -i "%USERPROFILE%\.ssh\id_ed25519" [username]@[hostname]
 ssh -v [username]@[hostname]
 :: Remove the stored host key of a server that was rebuilt
-ssh-keygen -R 10.10.10.10
+ssh-keygen -R @@net1@@.10
 :: Rights on the private key: remove inheritance, read access for yourself only
 icacls "%USERPROFILE%\.ssh\id_ed25519" /inheritance:r
 icacls "%USERPROFILE%\.ssh\id_ed25519" /grant:r "%USERNAME%:(R)"

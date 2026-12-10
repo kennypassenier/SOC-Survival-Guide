@@ -31,12 +31,12 @@ ssh-add -l
 
 #region ssh-hostkey
 # Remove the stored host key of a server after it was rebuilt (also keeps a backup in known_hosts.old)
-ssh-keygen -R 10.10.10.10
+ssh-keygen -R @@net1@@.10
 ssh-keygen -R [hostname]
 # Is there still an entry for this host?
-ssh-keygen -F 10.10.10.10
+ssh-keygen -F @@net1@@.10
 # Fingerprint of the host key the server offers right now (compare with the console of the server)
-ssh-keyscan -t ed25519 10.10.10.10 | ssh-keygen -lf -
+ssh-keyscan -t ed25519 @@net1@@.10 | ssh-keygen -lf -
 # On the server itself: fingerprint of its own host key
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 #endregion ssh-hostkey

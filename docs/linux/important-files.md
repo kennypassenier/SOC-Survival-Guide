@@ -15,7 +15,7 @@ Voor `sudo` en bewerken: gebruik `sudoedit <bestand>` of `sudo nano <bestand>`. 
 | Pad | Wat het doet | Aanpassen |
 | :--- | :--- | :--- |
 | `/etc/hostname` | De naam van de machine | `sudo hostnamectl set-hostname <naam>` |
-| `/etc/hosts` | Vaste koppelingen van naam naar IP, gelezen vóór DNS | Regel toevoegen als `10.10.10.10 [hostname]`. Werkt meteen |
+| `/etc/hosts` | Vaste koppelingen van naam naar IP, gelezen vóór DNS | Regel toevoegen als `@@net1@@.10 [hostname]`. Werkt meteen |
 | `/etc/nsswitch.conf` | De volgorde van naamopzoeking (regel `hosts:`) | `files dns` betekent eerst `/etc/hosts`, dan DNS |
 | `/etc/resolv.conf` | Welke DNS-servers en zoekdomeinen gebruikt worden | Vaak een **symlink** naar een bestand van systemd-resolved: controleer met `ls -l /etc/resolv.conf`. Handmatig bewerken wordt overschreven. Pas de bron aan (netplan, DHCP, NetworkManager) |
 | `/etc/netplan/*.yaml` | Netwerkconfiguratie op Ubuntu | Bewerk, test met `sudo netplan try`, activeer met `sudo netplan apply` |
