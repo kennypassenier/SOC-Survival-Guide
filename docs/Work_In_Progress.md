@@ -251,14 +251,14 @@ Application layer payload
 
 2. Which of the following is NOT available for inspection and detection in network monitoring?
 Binary data <>
-Application protocol wrappers <potentially corrected> 
+Application protocol wrappers &lt;potentially corrected&gt; 
 Network protocol structure
 User-transferred content
 
 3. What distinguishes normal activity from potentially malicious activity at the Application Layer?
 Uniformity of packet sizes
 Frequency of packet retransmissions
-Compliance with protocol standards and expected behavior <corrected>
+Compliance with protocol standards and expected behavior &lt;corrected&gt;
 Volume of network traffic <>
 
 4. What is the primary factor affecting network monitoring for high-speed and high-bandwidth links?
@@ -306,7 +306,7 @@ EDR Logs
 11. Which of the following sources of web activity telemetry would be the best choice for analyzing network communication events on the client system for connections to the desired destination?
 Web Proxy Logs
 DNS Logs
-Firewall Logs <corrected>
+Firewall Logs &lt;corrected&gt;
 EDR Logs <>
 
 12. What is the purpose of SPF and DKIM in email security?
@@ -396,4 +396,164 @@ Event ID 4698 indicates a new scheduled task was created. Created by Sysmon moni
 
 The actual program being executed as part of a task does not show as a separate field in event ID 4698. 
 If you want to find this, you have to expand the content of data.win.system.message and skim through the XML to 
-look for the full path withing the <Command></Command> tags.
+look for the full path withing the `<Command></Command>` tags.
+
+
+#### Certificate of Authority exercise
+
+##### SIEM 
+RDP logons and failed logons since januari 22 2024 upto januari 24 2024
+
+#### Host Based Detection Knowledge Check
+
+1. In the context of host-based detection, visibility refers to:
+Applying detection logic to target data.
+The ability to read static content and intercept activity on a host. <>
+Configuring a host to create its own telemetry.
+Installing an agent on a host.
+
+2. Which of the following is NOT a content access technique?
+Scanning
+Event Auditing <>
+Hooking
+Monitoring  
+
+3. Which of the following is common format for detection rules?
+Python
+YAML <>
+Yara
+XML
+
+4. Which of following is a commercial EDR solution?
+Nexpose
+Splunk <>
+Wazuh
+Carbon Black
+
+5. EDR solutions are primarily designed to:
+Detect insider threats.
+Monitor endpoint activity. <>
+Aggregate security data.
+Manage compliance requirements.
+
+6. A library is best defined as:
+A file that contains machine code for the computer.
+A software program designed to perform a specific task or set of tasks.
+The execution of a particular instance of an application.
+Files containing executable code that includes capabilities that may be leveraged by other executables. <>
+
+7. Which of the following accurately describes a simplified lifecycle of execution in Windows?
+Loader Operation, Memory Allocation, Linking Libraries, Process Creation, Execution, Interaction with OS Services, Termination <>
+Process Creation, Loader Operation, Linking Libraries, Memory Allocation, Execution, Interaction with OS Services, Termination
+Memory Allocation, Interaction with OS Services, Process Creation, Loader Operation, Linking Libraries, Execution, Termination
+Memory Allocation, Loader Operation, Process Creation, Linking Libraries, Interaction with OS Services, Execution, Termination
+
+8. Which of the following is NOT an element found in Windows process creation telemetry?
+Path <>
+Process ID
+Parent
+Child
+
+9. Which of the following is a type of persistence in Windows?
+Protocol Tunneling
+Registry Run Keys <>
+Forced Authentication
+File Permissions Modification
+
+10. Which of the following is not a startup type for Windows services?
+Scheduled <>
+Automatic
+Manual
+Disabled
+
+11. When locally authenticating to a Windows system, users will be validated against:
+The SAM database <>
+Active Directory Domain Services
+The etc file
+HKEY_USERS
+
+12. The Windows Event ID 4625 refers to which type of authentication activity?
+An account was successfully logged on.
+Logon failure. <>
+An account was logged off.
+User initiated logoff.
+
+13. A user has previously logged on to a Windows domain account, and is now attempting to access a file server within the domain. What type of ticket are they requesting?
+A ticket granting ticket <>
+A domain ticket
+A service ticket
+An authorization ticket
+
+14. What is the default authentication mechanism for Active Directory?
+SAML
+LDAP
+Shibboleth
+Keberos <>
+
+15. True or false: In a domain, logon events and authentication events both occur on the Domain Controller.
+TRUE
+FALSE <>
+
+##### Skill Check
+
+data.win.system.eventID:4625 
+1) administrator
+2) 21:25:21
+
+data.win.system.eventID:4768 and data.win.eventdata.targetUsername:cybrary
+3) 21:34:23
+data.win.system.eventID:7045
+4) HelperService
+data.win.eventdata.newProcessName: *net.exe*
+5) cmd.exe
+
+
+1) administrator
+2) 21:25:21
+3) 21:34:23
+4) HelperService
+5) cmd.exe
+
+### Splunk credentials
+username: admin
+password: L5yxjsRAbOpsE
+
+### Opdracht
+
+Traceroute naar asiatische website en leg de verschillende hops uit
+
+### Uit kunnen leggen
+
+#### uitleggen wie AS-nummers en adresblokken uitgeeft (IANA, RIR, LIR) en waarom AS 65000 tot en met 65002 uit het lab niet op het internet horen te verschijnen;
+
+IANA geeft AS-nummers en adresblokken uit aan een RIR en die geven ze verder door aan een LIR.
+IANA: Internet Assigned Numbers Authority.
+RIR: Regional Internet Registry.
+LIR: Local Internet Registry 
+65000 tot en met 65002 zijn gereserveerd voor privégebruik.
+
+#### transit, peering en een IXP uit elkaar houden;
+
+Transit is verkeer dat voor een klant via een provider het internet bereikt.
+Peering is verkeer dat twee netwerken met mekaar uitwisselen voor elkaars klanten. Hun routes worden niet gedeeld met andere netwerken.
+IXP of Internet Exchange Point is een aansluitpunt voor verschillende netwerken om via één kabel te verbinden met andere peers.
+
+#### vanaf de netlab-VM opzoeken welk AS een publiek adres aankondigt;
+
+dig +short TXT IP_ADDRESS.origin.asn.cymru.com geeft het AS-nummer, prefix, land, RIR en datum van aankondiging. Het IP moet je wel reversen om het juiste resultaat te krijgen hier. 1.2.3.4 wordt dan 4.3.2.1.origin.asn.cymru.com
+
+dig +short TXT ASNNUMMER.asn.cymru.com geeft de details van het opgegeven AS-nummer.
+
+#### een AS_PATH naar een publiek prefix lezen en vergelijken met A6;
+
+Vanuit een bepaald netwerk zie je via de looking glass van RIPE de AS_PATH naar een publiek prefix.
+Van links naar rechts lees je de opeenvolgende AS-nummers die het verkeer passeert om het publiek prefix te bereiken. Het laatste AS-nummer is het AS dat het publiek prefix aankondigt.
+
+#### in één zin zeggen wat RPKI en een route leak zijn, en waarom het lab geen BGP met DigitalOcean heeft.
+
+BGP: Border Gateway Protocol.
+RPKI: Resource Public Key Infrastructure.
+RPKI zorgt ervoor dat een AS alleen de prefixen kan aankondigen waar het voor geautoriseerd is zodat routers die kunnen verifiëren of het origin-AS klopt.
+Een route leak gebeurt als een BGP-route wordt doorgegeven aan een AS dat er eigenlijk geen recht op heeft.
+ 
+Verkeer tussen het lab en de DigitalOcean droplet verliep via een WireGuard-tunnel. DigitalOcean heeft op zich zelf niets te maken met die verbinding. BGP loopt dan enkel tussen de machine van het lab en de machine van de droplet.
