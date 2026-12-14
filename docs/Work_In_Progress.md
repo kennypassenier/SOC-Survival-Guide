@@ -557,3 +557,76 @@ RPKI zorgt ervoor dat een AS alleen de prefixen kan aankondigen waar het voor ge
 Een route leak gebeurt als een BGP-route wordt doorgegeven aan een AS dat er eigenlijk geen recht op heeft.
  
 Verkeer tussen het lab en de DigitalOcean droplet verliep via een WireGuard-tunnel. DigitalOcean heeft op zich zelf niets te maken met die verbinding. BGP loopt dan enkel tussen de machine van het lab en de machine van de droplet.
+
+### Traceroute naar een asiatische website
+
+We kijken de route naar www.yahoo.co.jp na.
+  
+1) Het IP van www.yahoo.co.jp opzoeken
+   ```
+   dig +short www.yahoo.co.jp
+   ```
+   We krijgen vier IP's terug. We kiezen voor het gemak het eerste IP-adres. 124.83.190.252
+
+2) Traceroute uitvoeren naar het gekozen IP-adres
+   ```
+   traceroute -A 124.83.190.252
+   ```
+traceroute -A 124.83.190.252
+traceroute to 124.83.190.252 (124.83.190.252), 30 hops max, 60 byte packets
+ 1  192.168.10.1 (192.168.10.1) [*]  0.286 ms  0.270 ms  0.261 ms
+ 2  192.168.1.1 (192.168.1.1) [*]  0.485 ms  0.474 ms  449.801 ms
+ 3  * * 192.168.0.254 (192.168.0.254) [*]  2.079 ms
+ 4  80.58-181-213.adsl-static.isp.belgacom.be (213.181.58.80) [AS5432]  3.034 ms  3.023 ms  2.995 ms
+ 5  * * *
+ 6  * * ae-28-1000.idrstr2.isp.proximus.be (91.183.245.174) [AS5432]  3.382 ms
+ 7  * * *
+ 8  * * *
+ 9  * * *
+10  ldn001bb10.iij.net (195.66.225.237) [AS0]  12.736 ms *  14.007 ms
+11  lax002bb00.IIJ.Net (58.138.83.186) [AS2497]  153.628 ms ldn001bb10.iij.net (195.66.225.237) [AS0]  13.984 ms  13.974 ms
+12  osk004bb01.IIJ.Net (58.138.88.117) [AS2497]  264.207 ms  258.961 ms lax002bb00.IIJ.Net (58.138.83.186) [AS2497]  154.323 ms
+13  osk011bb01.IIJ.Net (58.138.84.173) [AS2497]  300.482 ms  300.469 ms osk004ip56.IIJ.Net (58.138.106.154) [AS2497]  257.167 ms
+14  osk004ip56.IIJ.Net (58.138.81.66) [AS2497]  263.122 ms osk004ip57.IIJ.Net (58.138.81.74) [AS2497]  266.761 ms osk004ip56.IIJ.Net (58.138.106.186) [AS2497]  254.394 ms
+15  210.138.106.238 (210.138.106.238) [AS2497]  251.098 ms * *
+16  * * *
+17  * * *
+18  * * *
+19  * * *
+20  * * *
+21  * * *
+22  * * *
+23  * * *
+24  * * *
+25  * * *
+26  * * *
+27  * * *
+28  * * *
+29  * * *
+30  * * *
+
+3) dig +short TXT 
+
+dig +short TXT 80.58.181.213.origin.asn.cymru.com
+dig +short TXT 174.245.183.91.origin.asn.cymru.com
+dig +short TXT 237.225.66.195.origin.asn.cymru.com
+dig +short TXT 186.83.138.58.origin.asn.cymru.com
+dig +short TXT 117.88.138.58.origin.asn.cymru.com
+dig +short TXT 238.106.138.210.origin.asn.cymru.com
+
+Met als uitvoer:
+
+"5432 | 213.181.32.0/19 | BE | ripencc | 2001-01-19"
+"5432 | 91.183.0.0/16 | BE | ripencc | 2006-09-04"
+"5432 | 91.180.0.0/14 | BE | ripencc | 2006-09-04"
+"2497 | 58.138.0.0/17 | JP | apnic | 2005-05-24"
+"2497 | 58.138.0.0/17 | JP | apnic | 2005-05-24"
+"2497 | 210.138.0.0/16 | JP | apnic | 1996-10-14"
+
+4) De naam van de AS'en
+
+dig +short TXT AS5432.asn.cymru.com
+dig +short TXT AS2497.asn.cymru.com
+
+AS5432: Belgacom / Proximus (BE)
+AS2497: IIJ Internet Initiative Japan
