@@ -234,6 +234,242 @@ Als het commando's in CMD, PowerShell of BASH zijn, dan moet er uitgezocht worde
 
 Voor dat we deze skill effectief gaan aanpassen, wil ik dat je eerst zelf is kijkt wat er eventueel nog gemist is. 
 
+# Local auth in Windows
+
+4624 "An account was successfully logged on": This event is recorded when a successful authentication occurs.
+4625 "Logon failure": This event is recorded when a user fails to authenticate.
+4634 "An account was logged off": This event is recorded when a user exits an authenticated session.
+4647 "User initiated logoff": This event occurs when a user selects the option to sign out of Windows.
+4648 "A logon was attempted using explicit credentials": This event is recorded when an authentication action is attempted for one user account by a different user account that is already logged in.
+
+Wazuh 10.111.7.39
+Windows 10.111.7.38
+
+data.win.system.eventID:46* searches for most common logon and logoff events in Windows.
+
+Auth event
+data.win.eventdata.authenticationPackageName field is NTLM, which tells us this is a local Windows login (no domain).
+data.win.eventdata.ipaddress field is the address of the client system
+data.win.eventdata.targetUserSid field is the SID of the local user John on the EC2AMAZ-MVQDHPB server.
+
+Logon event
+data.win.eventdata.authenticationPackageName field is Negotiate.
+
+Signout event
+data.win.system.message field. Note that the message begins with "User Initiated logoff".
+When a user signs out, 4647 is logged first, then 4634. If the user disconnects, then only 4634 is logged.
+
+Logoff event
+
+## Domain auth on Windows
+
+data.win.eventdata.targetUserName:*$ 
+Event ID 4768 is logged whenever a system requests a Ticket Granting Ticket (TGT)
+data.win.system.eventID:4624 and data.win.eventdata.logonProcessName:User32 You should see successful logon events related to users. 
+data.win.system.eventID:4625 and data.win.eventdata.logonProcessName:User32 You should see failed logon events related to users. 
+
+0x6  Client not found in Kerberos database (bad username)
+0x7  Server not found in Kerberos database
+0xC  KDC policy rejects request
+0x12 Client's credentials have been revoked
+0x17 Password has expired
+0x18 Pre-authentication information was invalid (bad password)
+0x25 Clock skew too great
+
+data.win.system.eventID:4768 and not data.win.eventdata.targetUserName:*$ and data.win.system.severityValue:AUDIT_SUCCESS
+data.win.system.eventID:4768 and not data.win.eventdata.targetUserName:*$ and data.win.system.severityValue:AUDIT_FAILURE
+data.win.eventdata.targetUserName:john* and data.win.system.eventID:4* and data.win.systemlcomputer :** helpt om dingen te highlighten
+
+# Wazuh: Windows Authentication Cheat Sheet
+
+Index pattern: `wazuh-alerts-*` (Discover). Query language: DQL.
+Always set the time range first. Replace values such as `john` or `Server2`.
+
+## Logons
+
+```text
+# All successful logons
+data.win.system.eventID:4624
+
+# All failed logons
+data.win.system.eventID:4625
+
+# User logons through the Windows logon UI (console, RDP)
+data.win.system.eventID:4624 and data.win.eventdata.logonProcessName:User32
+
+# Failed user logons through the Windows logon UI
+data.win.system.eventID:4625 and data.win.eventdata.logonProcessName:User32
+
+# Computer (machine) account logons: names end in "$"
+data.win.system.eventID:4624 and data.win.eventdata.targetUserName:*$
+
+# User logons only (exclude machine accounts)
+data.win.system.eventID:4624 and not data.win.eventdata.targetUserName:*$
+```
+
+## RDP
+
+```text
+# Successful RDP logons
+data.win.system.eventID:4624 and data.win.eventdata.logonType:10
+
+# All RDP logon attempts by one user (success and failure)
+data.win.eventdata.targetUserName:john* and data.win.eventdata.logonType:10
+
+# RDP session reconnected (4778) or disconnected (4779)
+# These events use accountName, not targetUserName
+data.win.system.eventID:(4778 or 4779) and data.win.eventdata.accountName:john*
+```
+
+With Network Level Authentication, failed RDP attempts are often logged as logon type 3.
+
+## Logoffs
+
+```text
+# User initiated logoff (the user actually signed out)
+data.win.system.eventID:4647 and data.win.eventdata.targetUserName:john*
+
+# Logon session destroyed (can be much later than 4647)
+data.win.system.eventID:4634 and data.win.eventdata.targetUserName:john*
+
+# Real server logoffs, without Domain Controller noise
+data.win.eventdata.targetUserName:john* and data.win.system.eventID:(4634 or 4647) and not data.win.system.computer:DC*
+
+# Pair a logon with its logoff using the Logon ID
+data.win.eventdata.targetLogonId:0x11da5d and data.win.system.eventID:**
+```
+
+Logon IDs are only unique per computer, between reboots.
+
+## Kerberos (on the Domain Controller)
+
+```text
+# TGT requests by users
+data.win.system.eventID:4768 and not data.win.eventdata.targetUserName:*$
+
+# TGT requests by computers
+data.win.system.eventID:4768 and data.win.eventdata.targetUserName:*$
+
+# Successful TGT requests
+data.win.system.eventID:4768 and data.win.system.severityValue:AUDIT_SUCCESS
+
+# Failed TGT requests
+data.win.system.eventID:4768 and data.win.system.severityValue:AUDIT_FAILURE
+
+# Kerberos pre-authentication failures (often a bad password)
+data.win.system.eventID:4771
+```
+
+## Build a user timeline
+
+```text
+# Highlights user, event ID and computer in the Data Table
+data.win.eventdata.targetUserName:john* and data.win.system.eventID:** and data.win.system.computer:**
+
+# Authentication events only (all IDs starting with 4)
+data.win.eventdata.targetUserName:john* and data.win.system.eventID:4* and data.win.system.computer:**
+```
+
+Read the table from bottom (oldest) to top (newest).
+
+## Search syntax
+
+| Syntax | Meaning |
+|---|---|
+| `john*` | Matches `john` and `john@domain.local` |
+| `field:*` | Field exists (normally no highlighting) |
+| `field:**` | Any value, and highlights the field |
+| `field:(A or B)` | Either value |
+| `not field:value` | Exclude |
+
+Wildcard searches can be case-sensitive: `John*` may return nothing where `john*` works.
+
+## Event IDs
+
+| ID | Meaning |
+|---|---|
+| 4624 | Successful logon |
+| 4625 | Failed logon |
+| 4634 | Logon session destroyed |
+| 4647 | User initiated logoff |
+| 4648 | Logon with explicit credentials |
+| 4672 | Special privileges assigned to new logon |
+| 4720 | User account created |
+| 4725 | User account disabled |
+| 4740 | User account locked out |
+| 4768 | Kerberos TGT requested |
+| 4769 | Kerberos service ticket requested |
+| 4771 | Kerberos pre-authentication failed |
+| 4776 | NTLM credential validation |
+| 4778 | Session reconnected |
+| 4779 | Session disconnected |
+
+## Logon types
+
+| Type | Meaning |
+|---|---|
+| 2 | Interactive (console) |
+| 3 | Network (shares, remote access) |
+| 4 | Batch (scheduled task) |
+| 5 | Service |
+| 7 | Unlock |
+| 8 | Network cleartext |
+| 9 | New credentials (`runas /netonly`) |
+| 10 | Remote interactive (RDP) |
+| 11 | Cached interactive |
+
+## Failure codes
+
+### 4625 Sub Status (`data.win.eventdata.subStatus`)
+
+| Code | Reason |
+|---|---|
+| 0xC0000064 | User does not exist |
+| 0xC000006A | Wrong password |
+| 0xC0000071 | Password expired |
+| 0xC0000072 | Account disabled |
+| 0xC000015B | Logon type not granted |
+| 0xC0000234 | Account locked out |
+| 0xC0000418 | NTLM blocked |
+
+### Kerberos result codes (`data.win.eventdata.status`)
+
+| Code | Reason |
+|---|---|
+| 0x0 | Success |
+| 0x6 | Username not found |
+| 0xC | KDC policy rejects request |
+| 0x12 | Account disabled, expired or locked out |
+| 0x17 | Password expired |
+| 0x18 | Pre-authentication failed (bad password) |
+| 0x25 | Clock skew too great |
+
+## Useful fields
+
+| Field | Content |
+|---|---|
+| `data.win.eventdata.targetUserName` | Account involved |
+| `data.win.eventdata.targetLogonId` | Session ID |
+| `data.win.eventdata.logonType` | Logon type |
+| `data.win.eventdata.ipAddress` | Source IP |
+| `data.win.eventdata.workstationName` | Workstation name |
+| `data.win.system.computer` | Host that logged the event |
+| `data.win.system.severityValue` | `AUDIT_SUCCESS` or `AUDIT_FAILURE` |
+| `data.win.system.message` | Full details, including failure reason |
+
+## Tips
+
+- Expand a document, hover over a field and use **Filter for** or **Filter out**.
+- Clear old filters before starting a new search.
+- Use the **Time** column for timestamps; `systemTime` can differ slightly.
+- No results? Check the time range, spelling, capitals and leftover filters.
+
+## Process profiles in courage exercise
+
+around 18:19 on 16 januari 2024
+
+## Certificate of Authenticity exercise
+
 ### Details
 
 Weird email
