@@ -866,3 +866,17 @@ dig +short TXT AS2497.asn.cymru.com
 
 AS5432: Belgacom / Proximus (BE)
 AS2497: IIJ Internet Initiative Japan
+
+# NAT
+
+## Skills check
+
+- [] laten zien dat een host zonder route terug het antwoord op een doorgestuurd pakket verliest, en dat masquerade dat oplost.
+- [] een NAT-tabel met een postrouting- en een prerouting-keten schrijven (masquerade en dnat to);
+- [] in /proc/net/nf_conntrack lezen welke vertaling de kernel onthoudt, en waarom het antwoord geen eigen regel nodig heeft;
+- [] uitleggen waarom de NAT-regel één pakket per stroom telt;
+- [] een forward-filter met policy drop zo schrijven dat NAT blijft werken, en het verschil tussen ct state en ct status uitleggen;
+- [] (verdieping) uitleggen waarom DNAT op verkeer van de router zelf en op verkeer van binnen een extra regel vraagt.
+
+
+
