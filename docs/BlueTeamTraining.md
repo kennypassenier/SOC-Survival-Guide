@@ -4,15 +4,18 @@
 EDR alert fired and cleared itself. 
 
 ## Your task
-- Which commands and programs were run? Is there a theme?
-Purpleshark, cmd.exe, powershell, net.exe, net1. Allemaal command-line tools
-- Is there a story to be told when linking individual events together?
+Which commands and programs were run? Is there a theme?
+
+:::info Purpleshark, cmd.exe, powershell, net.exe, net1. Allemaal command-line tools
+:::
+
+### Is there a story to be told when linking individual events together?
 Het was de bedoeling om informatie te vergaren over user accounts, groupen, domein info en netwerkadapters
-- What was the actor interested in? The machine? Domain accounts? Privileged groups? Other machines? The network?
+### What was the actor interested in? The machine? Domain accounts? Privileged groups? Other machines? The network?
 Alles uit de vraag
-- Do the signs point at a human that is typing commands, or are we dealing with an automated process?
+### Do the signs point at a human that is typing commands, or are we dealing with an automated process?
 Het is een automated proces, tussen sommige commando's die uitgevoerd worden is minder dan een seconde verschil.
-- What stage of intrusion is this? What do we expect to happen in a future stage?
+### What stage of intrusion is this? What do we expect to happen in a future stage?
 Detection/reconnaissance fase. Er wordt informatie vergaard om mogelijk in een later stadium misbruikt te worden. 
 
 ## Results
@@ -160,23 +163,23 @@ You have full access to the company’s logs in Splunk. Only the domain controll
 ## Your task
 Investigate whether anything suspicious happened to user logons in the last few days, and write up what you find. Specifically, try to answer:
 
-Is there a pattern in the authentication activity that looks like an attack rather than normal day-to-day logins? If so, describe it in your own words.
+### Is there a pattern in the authentication activity that looks like an attack rather than normal day-to-day logins? If so, describe it in your own words.
 
 De snelheid van de inlogpogingen en het feit dat ze allemaal vanuit dezelfde (al verdachte) account kwamen wees erop dat het geen normale loginpogingen waren. 
 
-Where did the activity come from (which host / address)?
+### Where did the activity come from (which host / address)?
 
 Ze kwamen van de REALVICTIM host (10.10.12.16)
 
-Which user accounts were targeted, and — more importantly — were any of them actually compromised? How can you tell the difference between a failed attempt and a successful one?
+### Which user accounts were targeted, and — more importantly — were any of them actually compromised? How can you tell the difference between a failed attempt and a successful one?
 
-Er waren een heleboel accounts targeted, waarschijnljk alle accounts die hij uit Assignment 1 opgelijst heeft gekregen. Er waren er twee die succesvol waren. Die hadden EventCode 4624 (succesful login) en beide logins werden geïnitieerd door de gverstraeten AccountName
+Er waren een heleboel accounts targeted, waarschijnljk alle accounts die hij uit Assignment 1 opgelijst heeft gekregen. Er waren er twee die succesvol waren. Die hadden EventCode 4624 (succesful login) en beide logins werden geïnitieerd door de gverstraeten AccountName (hdeclercq en ylemmens)
 
-Roughly when did it happen, and over what period?
+### Roughly when did it happen, and over what period?
 
 Rond 12:58 over een periode van ruwweg 1 minuut.
 
-If this were real, what would you recommend the company do next?
+### If this were real, what would you recommend the company do next?
 
 Wachtwoorden veranderen van alle betrokken accounts. 
 
@@ -229,20 +232,223 @@ Dit toont aan dat gverstraeten binnen de seconde toegang heeft verkregen tot de 
 # Assignment 3: Ticket harvest
 
 ## Scenario
+Domain: lab.local. You’re on the SOC team.
+
+A threat-intel bulletin landed in your inbox warning that attackers in your sector have been going after service accounts — the accounts that run databases, web apps and scheduled jobs — because their passwords are often old, weak, and rarely changed. Your manager wants to know: has anything like that happened in our environment recently?
+
+There was no alert. You’re hunting, not responding to one. Only the domain controller and the user’s workstation forward their logs to Splunk.
 
 ## Your task
+Determine whether anyone has been harvesting Kerberos service tickets in a way that looks like an attempt to crack service-account passwords. Write up what you find. Try to answer:
+
+
+### Did any single user request an unusual number or variety of service tickets in a short period? Normal users need a few; what would “too many” look like?
+
+Er waren wel enkele account die veel logs over service tickets genereerden. gverstraeten was uit vorige oefeningen al bekend. Maar ook labadmin (22 + 19) en DC01 (21 + 6) maakten behoorlijk wat requests. Van gewone users maakte de REALVICTIM machine account ook wel redelijk wat requests (16 + 8)
+
+Voor normale gebruikers waren er ook request, maar vaak maar 1.
+
+### Is there anything about how the tickets were requested that stands out — for example the encryption type used? Why would an attacker care about that? Which account made the requests, and from which host?
+
+Voor gverstraeten@LAB.LOCAL zagen we een Service ticket request die het verouderde RC4-HMAC (RC4-HMAC-MD5) encryptieprotocol in zijn request had gezet.
+
+Bij RC4-HMAC is de NT-hash hetzelfde als de NTLM hash. Een gestolen hash via het verouderde NTLM kan dus gebruikt worden om een geldig Kerberos-ticket op te vragen
+
+### Which services / accounts were targeted? Were any of them the kind of high-value service account the bulletin warned about?
+
+
+
+### This technique is deliberately quiet. Why is it hard to detect, and what could the company do to make these accounts harder to crack?
+
+# Analyse
+Alle logs ivm Kerberos
+
+```Splunk
+index=* (EventCode=4768 OR EventCode=4769 OR EventCode=4770 OR EventCode=4771 OR EventCode=4772 OR EventCode=4773) Keywords="Audit Failure" OR Keywords="Audit Success" 
+| eval Kerberos=case(
+    EventCode="4768", "Ticket-Granting Ticket requested (4768)",
+    EventCode="4769", "Service ticket requested (4769)",
+    EventCode="4770", "Service ticket renewed (4770)",
+    EventCode="4771", "Pre-authentication failed (4771)",
+    EventCode="4772", "Authentication ticket request failed (4772)",
+    EventCode="4773", "Service ticket request failed (4773)"
+  )
+| eval LogonTypeVal=coalesce(Logon_Type, LogonType)
+| table _time, host, ComputerName, EventCode, Kerberos, Account_Name, Account_Domain, LogonTypeName, Source_Network_Address, Workstation_Name, Keywords, Failure_Reason, Error_Code
+| sort + _time
+```
+
+Aantal gegenereerde logs per account
+```Splunk
+index=* (EventCode=4768 OR EventCode=4769 OR EventCode=4770 OR EventCode=4771 OR EventCode=4772 OR EventCode=4773) (Keywords="Audit Failure" OR Keywords="Audit Success")
+| eval Kerberos=case(
+    EventCode="4768", "Ticket-Granting Ticket requested (4768)",
+    EventCode="4769", "Service ticket requested (4769)",
+    EventCode="4770", "Service ticket renewed (4770)",
+    EventCode="4771", "Pre-authentication failed (4771)",
+    EventCode="4772", "Authentication ticket request failed (4772)",
+    EventCode="4773", "Service ticket request failed (4773)"
+  )
+| eval LogonTypeVal=coalesce(Logon_Type, LogonType)
+| stats count Account_Name
+```
+Kijken welke encryptiemethode er gebruikt is bij aanvraag van het ticket
+
+```Splunk
+index=* (EventCode=4768 OR EventCode=4769 OR EventCode=4770 OR EventCode=4771 OR EventCode=4772 OR EventCode=4773) Keywords="Audit Success"
+| eval Kerberos=case(
+    EventCode="4768", "Ticket-Granting Ticket requested (4768)",
+    EventCode="4769", "Service ticket requested (4769)",
+    EventCode="4770", "Service ticket renewed (4770)",
+    EventCode="4771", "Pre-authentication failed (4771)",
+    EventCode="4772", "Authentication ticket request failed (4772)",
+    EventCode="4773", "Service ticket request failed (4773)"
+  )
+| eval EncryptionType=case(
+    Ticket_Encryption_Type="0x12", "AES256 Modern",
+    Ticket_Encryption_Type="0x17", "RC4 Verouderd"
+)
+| eval LogonTypeVal=coalesce(Logon_Type, LogonType)
+| sort - _time
+```
+```Splunk
+
+```
+```Splunk
+
+```
 
 # Assignment 4: Staying power
 
 ## Scenario
+Domain: lab.local. You’re on the SOC team.
+
+During a routine review, an IT admin noticed a service on one of the workstations they didn’t recognise — “Windows Update Helper” — and it didn’t look quite right. They’re busy and punted it to the SOC: “probably nothing, can you check?”
+
+You suspect it might not be nothing. Only the domain controller and the workstation forward their logs to Splunk.
 
 ## Your task
+Figure out what happened on that workstation and whether an attacker has set themselves up to keep access to it. Write up your findings. Try to answer:
+
+Zoeken naar nieuwe services
+```Splunk
+index=* EventCode=7045
+```
+
+C:\Windows\Temp\superlegit.exe is geinstalleerd om 13:03 op ComputerName realvictim.lab.local
+host = REALVICTIM
+
+### Around the time that service appeared, what else changed on the host? Look beyond the one service the admin spotted.
+
+
+
+### Did anyone create a new account, a new scheduled task, or change anything that makes a program run automatically at startup or logon?
+
+Scheduled events
+```Splunk
+index=main host=REALVICTIM EventCode=4702
+```
+Er is een nieuwe scheduled task op host REALVICTIM aangemaakt door user REALVICTIM$ (computer account) genaamd: "\Microsoft\Windows\UpdateOrchestrator\Schedule Work" met als argument "StartWork"
+
+Windows Registry
+```Splunk
+index=main host=REALVICTIM
+source="XmlWinEventLog:Microsoft-Windows-Sysmon/Operational" EventCode=13
+(
+  TargetObject="*\\CurrentVersion\\Run*" OR
+  TargetObject="*\\CurrentVersion\\RunOnce*" OR
+  TargetObject="*\\CurrentVersion\\RunServices*" OR
+  TargetObject="*\\CurrentVersion\\Policies\\Explorer\\Run*"
+)
+| table _time, host, EventCode, User, Image, TargetObject, Details
+| sort + _time
+```
+Er zijn geen sporen dat er iets aan het registry is toegevoegd
+
+### Several of these mechanisms share a purpose. What is it, and why would an attacker bother planting more than one?
+
+Hoe meer mechanismen die je kan uitbuiten, hoe minder kans dat ze allemaal gedetecteerd worden en heo meer kans op slagen van je intenties.
+
+### Is there anything suspicious about what the service or task actually launches when it runs?
+
+Ze worden uitgevoerd als NT AUTHORITY\SYSTEM, die heeft de hoogste lokale rechten
+
+### Who/what set these up, under what privileges, and when? What should the company remove to fully evict the attacker?
+
+Services verwijderen, enkel moderne encryptie toelaten voor Kerberos, accounts resetten, scheduled tasks herbekijken 
+
+```Splunk
+A service was installed in the system.
+
+Subject:
+	Security ID:		S-1-5-21-443695801-2074337805-2016147458-1140
+	Account Name:		labadmin
+	Account Domain:		LAB
+	Logon ID:		0x292B5C
+
+Service Information:
+	Service Name: 		UpdaterService
+	Service File Name:	C:\Windows\Temp\superlegit.exe
+	Service Type: 		0x10
+	Service Start Type:	2
+	Service Account: 		LocalSystem
+```
 
 # Assignment 5: Reaching the crown jewels
 
 ## Scenario
+Domain: lab.local. You’re on the SOC team, and this one is serious.
 
+Over the past days you’ve seen odd activity on a workstation. Now a senior analyst thinks the attacker may have stopped messing around on the client and gone after the domain controller itself — the server that holds the keys to the entire domain. If they’ve got a foothold there, every account in the company is at risk.
+
+Your job is to confirm or rule it out. Only the domain controller and the workstation forward their logs to Splunk. This investigation will take you across more than one machine.
 ## Your task
+Trace what happened and determine whether the attacker reached the domain controller and what they tried to do there. Write up your findings. Try to answer:
+
+### Can you find activity that starts on the workstation and ends up on the domain controller? How are the two connected?
+
+```Splunk
+index=* (EventCode=4624 OR EventCode=4625 OR EventCode=4648 OR EventCode=4672) Account_Name="*labadmin"
+| eval Status=case(
+    EventCode="4624", "SUCCESSFUL (4624)",
+    EventCode="4625", "FAILED (4625)",
+    EventCode="4648", "EXPLICIT CREDENTIALS (4648)",
+    EventCode="4672", "ADMIN/SPECIAL PRIVILEGES (4672)"
+  )
+| eval LogonTypeVal=coalesce(Logon_Type, LogonType)
+| eval LogonTypeName=case(
+    LogonTypeVal="2", "Interactive (local)",
+    LogonTypeVal="3", "Network (SMB/share/WinRM/LDAP)",
+    LogonTypeVal="4", "Batch",
+    LogonTypeVal="5", "Service",
+    LogonTypeVal="7", "Unlock",
+    LogonTypeVal="8", "NetworkCleartext",
+    LogonTypeVal="9", "NewCredentials (runas /netonly)",
+    LogonTypeVal="10", "RemoteInteractive (RDP)",
+    LogonTypeVal="11", "CachedInteractive",
+    1=1, LogonTypeVal
+  )
+| table _time, host, ComputerName, EventCode, Status, Account_Name, Account_Domain, LogonTypeVal, LogonTypeName, Source_Network_Address, Workstation_Name, Failure_Reason, Error_Code
+| sort + _time
+```
+
+Ja, er zijn records waarbij labadmin vanop een workstation (10.10.12.13) succesvol inlogt op de DC01
+
+
+### How did code get executed on the server remotely — what mechanism, and what account was used? Should that account have been doing this?
+
+
+
+### Once on the DC, what did the attacker go after? There’s a particularly sensitive process on Windows that holds credentials in memory — is there any sign someone tried to touch it?
+
+LSASS.exe (Local Security Authority Subsystem Service)
+
+### Did the attempt succeed, or was it blocked by a defense on the server? How can you tell, and does it change how serious this is?
+
+
+
+### Why is a domain controller the worst possible place for this to happen, and what’s your recommended response?
+
 
 
 ## Analysis
